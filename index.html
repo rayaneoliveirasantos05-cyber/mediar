@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MEDIAR · Educação permanente e saúde digital na APS</title><meta name="description" content="MEDIAR: portal de educação permanente e saúde digital na Atenção Primária à Saúde. Protótipo de autoria de Rayane Oliveira dos Santos."><meta name="author" content="Rayane Oliveira dos Santos"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0E3B4F"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><style>@font-face{font-family:"Lato";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lato-400-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lato-700-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:normal;font-weight:900;font-display:swap;src:url(fonts/lato-900-normal.woff2) format("woff2")}@font-face{font-family:"Lato";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/lato-400-italic.woff2) format("woff2")}</style><style>:root{
+  --bg:#F4F8F9;--surface:#FFFFFF;--surface2:#EBF2F4;--fg:#10303D;--muted:#4B6773;--line:#D3E0E5;--head:#0E3B4F;--focus:#2563A8;
+  --btn-bg:#0E3B4F;--btn-fg:#FFFFFF;--roof:#0E3B4F;--off:#D3DEE3;--off2:#C5D2D8;--ok:#1B6E3A;--warn:#8A5A00;--bad:#B3261E;
+  --glow1:#FFF3C4;--glow2:#F2F7F9;--teal:#157F6E;--blue:#2563A8;--purple:#5B4BA8;--orange:#B85C00;--magenta:#B03A64;--green:#2E7D32;--pet:#0E3B4F;
+  --font:'Lato',Carlito,Calibri,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0A2431;--surface:#0F3144;--surface2:#123A4F;--fg:#E4EEF1;--muted:#9DB6C0;--line:#1D4358;--head:#EAF4F7;--focus:#8DBBF2;--btn-bg:#E4EEF1;--btn-fg:#0E3B4F;--roof:#1D5873;--off:#1D4358;--off2:#27526A;--ok:#7FD39B;--warn:#F0C070;--bad:#FF9C94;--glow1:#3B6A7F;--glow2:#143A4D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A2431;--surface:#0F3144;--surface2:#123A4F;--fg:#E4EEF1;--muted:#9DB6C0;--line:#1D4358;--head:#EAF4F7;--focus:#8DBBF2;--btn-bg:#E4EEF1;--btn-fg:#0E3B4F;--roof:#1D5873;--off:#1D4358;--off2:#27526A;--ok:#7FD39B;--warn:#F0C070;--bad:#FF9C94;--glow1:#3B6A7F;--glow2:#143A4D;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+h1,h2,h3,h4{color:var(--head);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(24px,5vw,34px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(20px,3.4vw,25px);font-weight:900}
+h3{font-size:17px;font-weight:900}
+p{margin:0}
+.wrap{max-width:900px;margin:0 auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.top .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.logo{background:none;border:0;padding:0;cursor:pointer;display:block;flex:none}
+.logo svg{height:34px;width:auto;display:block}
+.logo-w{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-c{display:none}:root:not([data-theme="light"]) .logo-w{display:block}}
+:root[data-theme="dark"] .logo-c{display:none}:root[data-theme="dark"] .logo-w{display:block}
+.search{flex:1;display:flex;gap:8px;min-width:0}
+.search input{flex:1;min-width:0}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn{font:inherit;font-weight:900;font-size:15px;background:var(--btn-bg);color:var(--btn-fg);border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:14.67px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.icon{padding:9px 11px}
+main{padding-top:22px;display:grid;gap:26px;min-width:0}
+main:focus{outline:none}
+.eyebrow{font-size:14.67px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:66ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14.67px}
+.pill{font:inherit;font-size:14.67px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 13px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg);font-weight:900}
+.chip{display:inline-block;font-size:14.67px;border:1px solid var(--line);background:var(--surface2);border-radius:7px;padding:1px 8px;color:var(--fg)}
+.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}
+.tag{display:inline-block;font-size:14.67px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;border:1px dashed var(--muted);border-radius:6px;padding:1px 7px;color:var(--muted)}
+/* UBS */
+.ubs{max-width:520px;margin:0 auto;width:100%}
+.roof{height:58px;background:var(--roof);clip-path:polygon(0 100%,50% 0,100% 100%);display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,5vw,30px);padding-bottom:9px}
+.roof i{width:11px;height:11px;border-radius:50%;background:var(--off);border:1.5px solid rgba(255,255,255,.7);display:block}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--roof);padding:5px;border-radius:0 0 6px 6px}
+.room{--c:var(--teal);font:inherit;text-align:center;border:0;cursor:pointer;color:var(--fg);background:color-mix(in srgb,var(--c) 15%,var(--surface));border-bottom:6px solid var(--c);padding:14px 4px 10px;display:grid;gap:5px;justify-items:center;min-height:118px;text-decoration:none;align-content:start}
+.room:hover{background:color-mix(in srgb,var(--c) 24%,var(--surface))}
+.room svg{width:34px;height:34px;color:var(--c)}
+.room b{font-size:14.67px;line-height:1.1;overflow-wrap:anywhere}
+.room small{font-size:14.67px;color:var(--muted);line-height:1.2}
+.room.obra{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 10%,var(--surface)) 0 7px,color-mix(in srgb,var(--c) 24%,var(--surface)) 7px 10px)}
+.ground{height:8px;border-radius:4px;background:var(--line);margin-top:4px}
+/* nav */
+nav.main{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav.main ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,1fr);max-width:620px}
+nav.main a{display:grid;justify-items:center;gap:2px;text-decoration:none;font-size:14.67px;color:var(--muted);padding:4px 2px;border-radius:8px}
+nav.main a svg{width:22px;height:22px}
+nav.main a[aria-current="page"]{color:var(--head);font-weight:900}
+/* sala */
+.sala{--c:var(--orange);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sala-h{background:var(--c);color:#fff;padding:16px;display:flex;gap:12px;align-items:center}
+.sala-h svg{width:34px;height:34px;flex:none}
+.sala-h h1{color:#fff;font-size:24px}
+.sala-h small{display:block;opacity:.94;font-size:14.67px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);background:var(--surface)}
+.tabs a{text-align:center;padding:12px 4px;text-decoration:none;color:var(--muted);font-size:14.67px}
+.tabs a[aria-current="page"]{color:var(--fg);font-weight:900;box-shadow:inset 0 -4px 0 var(--c)}
+.sala-b{padding:18px;display:grid;gap:18px}
+/* generic lists */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+details.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+details.acc>summary{cursor:pointer;padding:12px 14px;font-weight:900;list-style:none;display:flex;gap:10px;align-items:center;justify-content:space-between}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"+";font-size:20px;color:var(--muted);line-height:1}
+details.acc[open]>summary::after{content:"−"}
+details.acc .body{padding:0 14px 14px;display:grid;gap:10px;color:var(--fg)}
+.src{font-size:14.67px;color:var(--muted)}
+.src a{color:var(--focus)}
+.note{border-left:4px solid var(--warn);background:var(--surface2);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.67px}
+.note.info{border-left-color:var(--focus)}
+.rules{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--magenta) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--magenta) 35%,var(--surface));font-size:14.67px}
+.rules ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--off);display:block}
+.dots i.on{background:var(--c,var(--orange))}.dots i.cur{outline:2.5px solid var(--focus);outline-offset:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer;background:var(--surface)}
+.opt input{width:auto;margin-top:4px;accent-color:var(--focus)}
+.opt.sel{border-color:var(--focus)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.fb{border-radius:12px;padding:12px 14px;background:var(--surface2);border:1px solid var(--line)}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--bad)}
+.locks{display:flex;gap:8px;margin:2px 0}
+.lock{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;color:var(--muted);background:var(--surface)}
+.lock.open{border-color:var(--ok);color:var(--ok)}.lock.cur{border-color:var(--focus);color:var(--fg)}
+.lock svg{width:18px;height:18px}
+.fridge{display:grid;place-items:center}
+.fridge svg{width:150px;height:auto}
+/* arquivo */
+.filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.item{display:grid;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+/* painel */
+.bar{display:grid;grid-template-columns:minmax(0,150px) 1fr 36px;gap:10px;align-items:center;font-size:14.67px}
+.bar span.t{height:14px;border-radius:7px;background:var(--off);overflow:hidden;display:block}
+.bar span.t i{display:block;height:100%;background:var(--teal);border-radius:7px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.mt{width:min(100%,220px);height:auto;display:block;margin:0 auto}
+.ed fieldset{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px 12px;display:grid;gap:8px;margin:0}
+.ed legend{font-weight:900;padding:0 6px;font-size:14.67px}
+.ed label{display:grid;gap:3px;font-size:14.67px;color:var(--muted)}
+.edbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:15;background:color-mix(in srgb,var(--warn) 20%,var(--surface));border:1.5px solid var(--warn);border-radius:10px;padding:8px 12px;font-size:14.67px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer.foot{margin-top:10px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px;font-size:14.67px;color:var(--muted)}
+footer.foot .links{display:flex;gap:14px;flex-wrap:wrap}
+footer.foot button.lnk,footer.foot a{background:none;border:0;padding:0;font:inherit;color:var(--focus);text-decoration:underline;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero h1{max-width:20ch}
+.hero{display:grid;gap:12px}
+@media (min-width:760px){nav.main{position:sticky;top:calc(env(safe-area-inset-top,0px) + 55px);bottom:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px;padding:4px}body{padding-block:0 40px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+h1:focus,h1:focus-visible,main:focus{outline:none}
+
+/* ===== v2: portas ===== */
+.ubs{max-width:660px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--roof);padding:6px;border-radius:0 0 8px 8px}
+.door{--c:var(--teal);display:grid;justify-items:center;align-content:start;gap:8px;text-decoration:none;color:var(--fg);padding:12px 6px 12px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border-bottom:6px solid var(--c);text-align:center;cursor:pointer;min-width:0}
+.door .sign{font-size:14.67px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;background:var(--c);color:#fff;padding:2px 10px;border-radius:5px;max-width:100%;overflow-wrap:anywhere}
+.door small{font-size:14.67px;color:var(--muted);line-height:1.25}
+.arch{position:relative;width:min(86px,23vw);aspect-ratio:3/4.3;border-radius:999px 999px 3px 3px;overflow:hidden;border:4px solid var(--c);background:var(--surface);perspective:520px;display:block}
+.arch .in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 88%,var(--glow1) 0,var(--glow2) 78%)}
+.arch .in svg{width:50%;height:auto;color:var(--c)}
+.arch .leaf{position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 70%,#000),var(--c));transform-origin:left center;transition:transform .55s cubic-bezier(.3,.7,.2,1);border-radius:inherit;box-shadow:inset -6px 0 10px rgba(0,0,0,.18)}
+.arch .leaf::before{content:"";position:absolute;inset:14% 17% 26% 17%;border:2px solid rgba(255,255,255,.38);border-radius:999px 999px 4px 4px}
+.arch .leaf::after{content:"";position:absolute;right:12%;top:56%;width:8px;height:8px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 0 2px rgba(0,0,0,.28)}
+.door:hover .leaf,.door:focus-visible .leaf,.door.opening .leaf{transform:rotateY(-78deg)}
+.door:hover .in svg,.door:focus-visible .in svg,.door.opening .in svg{transform:scale(1.12)}
+.in svg{transition:transform .5s}
+.door.obra .leaf{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 55%,#000) 0 7px,var(--c) 7px 14px)}
+.door.obra .leaf::before,.door.obra .leaf::after{display:none}
+.door.done .arch{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent)}
+.door .led{width:10px;height:10px;border-radius:50%;background:var(--off);display:inline-block}
+.door.done .led{background:var(--c)}
+/* sala hero */
+.sala-h{position:relative;overflow:hidden;align-items:flex-end;min-height:190px;padding:18px 18px 0;gap:18px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 62%,#000))}
+.sala-h .txt{padding-bottom:18px;min-width:0}
+.sala-h .txt small{display:block;margin-top:4px;opacity:.95;font-size:14.67px}
+.hero-door{flex:none;width:118px;aspect-ratio:3/4.3;border-radius:999px 999px 0 0;position:relative;overflow:hidden;border:5px solid rgba(255,255,255,.9);border-bottom:0;perspective:600px;background:var(--surface)}
+.hero-door .in{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 90%,#FFF6D4 0,#FFE7A0 38%,color-mix(in srgb,var(--c) 40%,#fff) 90%);animation:lightin 1.4s .2s both}
+.hero-door .in svg{width:46%;height:auto;color:var(--c);stroke:var(--c)}
+.hero-door .leaf{position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 60%,#000),color-mix(in srgb,var(--c) 85%,#000));transform-origin:left center;border-radius:inherit;animation:dooropen 1.1s .25s cubic-bezier(.3,.7,.2,1) both}
+.hero-door .leaf::before{content:"";position:absolute;inset:14% 17% 26% 17%;border:2px solid rgba(255,255,255,.32);border-radius:999px 999px 4px 4px}
+.hero-door .leaf::after{content:"";position:absolute;right:12%;top:56%;width:9px;height:9px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 0 2px rgba(0,0,0,.28)}
+@keyframes dooropen{from{transform:rotateY(0)}to{transform:rotateY(-80deg)}}
+@keyframes lightin{from{opacity:.2;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero-door .leaf{animation:none;transform:rotateY(-80deg)}.hero-door .in{animation:none}.arch .leaf,.in svg{transition:none}}
+/* trilha */
+.pathmap{position:relative;display:grid;gap:12px;padding-left:6px}
+.pathmap::before{content:"";position:absolute;left:29px;top:18px;bottom:18px;width:4px;border-radius:2px;background:var(--off)}
+.st{--c:var(--teal);position:relative;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;text-decoration:none;color:var(--fg)}
+.st:hover{border-color:var(--c)}
+.st .num{width:48px;height:48px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;z-index:1;border:3px solid var(--surface)}
+.st.done .num{background:var(--ok)}
+.st b{display:block;font-size:16px;line-height:1.2}
+.st small{color:var(--muted);font-size:14.67px}
+.st .go{color:var(--muted);font-size:20px}
+.st svg.mi{width:20px;height:20px;color:var(--c);vertical-align:-4px;margin-right:4px}
+/* modulo */
+.mod{--c:var(--teal);display:grid;gap:16px}
+.mod-h{display:flex;gap:14px;align-items:center}
+.mod-h .badge{width:56px;height:56px;border-radius:16px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.mod-h .badge svg{width:30px;height:30px}
+.mod-h h1{font-size:clamp(22px,4.5vw,28px)}
+.mod-h small{color:var(--muted);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:14.67px}
+.minuto{border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:0 12px 12px 0;padding:12px 16px;font-size:17px}
+.minuto b{display:block;font-size:14.67px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.viz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.viz h3{margin-bottom:8px}
+.viz svg{width:100%;height:auto;display:block}
+.viz text{font-family:var(--font);fill:var(--fg)}
+.pontos{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.pontos li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.pontos li i{width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--c) 22%,var(--surface));display:grid;place-items:center;font-style:normal;font-size:14.67px;font-weight:900;margin-top:2px}
+.pg{display:inline-block;font-size:14.67px;font-weight:900;border-radius:6px;padding:0 7px;background:color-mix(in srgb,var(--c) 20%,var(--surface));color:var(--fg);white-space:nowrap;margin-left:4px;vertical-align:1px}
+.callout{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 14px;border:1.5px solid var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.callout svg{width:24px;height:24px;flex:none;color:var(--warn)}
+.callout b{display:block;font-size:14.67px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.callout.info{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 10%,var(--surface))}.callout.info svg{color:var(--focus)}
+.desafio{border:2px solid var(--c);border-radius:14px;padding:16px;display:grid;gap:12px;background:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.desafio .tg{font-size:14.67px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.modnav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.zone{border-radius:12px;padding:12px 14px;font-weight:700;border:2px solid var(--line)}
+.z-cold{background:color-mix(in srgb,var(--blue) 18%,var(--surface));border-color:var(--blue)}
+.z-edge{background:color-mix(in srgb,var(--warn) 16%,var(--surface));border-color:var(--warn)}
+.z-safe{background:color-mix(in srgb,var(--ok) 16%,var(--surface));border-color:var(--ok)}
+.z-hot{background:color-mix(in srgb,var(--bad) 16%,var(--surface));border-color:var(--bad)}
+input[type=range]{padding:0;border:0;accent-color:var(--c);background:transparent;height:34px}
+.calc{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.calc label{display:grid;gap:3px;font-size:14.67px;color:var(--muted)}
+.big{font-size:44px;font-weight:900;line-height:1;color:var(--head)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
+.ord{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ord li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.ord li.ok{border-color:var(--ok)}.ord li.no{border-color:var(--bad)}
+.ord .mv{display:flex;gap:4px}
+.hunt{position:relative}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px dashed var(--bad);background:rgba(255,255,255,.15);cursor:pointer;padding:0}
+.hs.found{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 30%,transparent)}
+.chk{display:grid;gap:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--surface);cursor:pointer}
+.chk label.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.chk input{width:auto;margin-top:4px;accent-color:var(--ok)}
+.prog{height:12px;border-radius:6px;background:var(--off);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:6px}
+.ncards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.ncard{border-radius:14px;border:1.5px solid var(--line);background:var(--surface);padding:12px;display:grid;gap:3px;border-top:5px solid var(--c)}
+.ncard .v{font-size:26px;font-weight:900;color:var(--head);line-height:1.1}
+.ncard span{font-size:14.67px;color:var(--muted)}
+.cart{--c:var(--teal);border:1.5px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.cart>summary{display:flex;gap:12px;align-items:center;padding:12px 16px;background:color-mix(in srgb,var(--c) 14%,var(--surface));border-bottom:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line))}
+.cart>summary svg{width:26px;height:26px;color:var(--c)}
+.cart>div{padding:14px 16px;display:grid;gap:10px}
+.gl{display:grid;gap:8px}
+.gl div{border-left:4px solid var(--c);padding:2px 0 2px 12px}
+.gl b{display:block}
+@media (max-width:420px){.sala-h{min-height:170px}.hero-door{width:96px}.big{font-size:38px}}
+/* v2 extras */
+.sala-h{border-radius:14px}.sala .sala-h{border-radius:0}
+.sala-h .eyebrow-w{font-size:14.67px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;opacity:.9;margin:0 0 4px;color:#fff}
+.still .hero-door .leaf{animation:none;transform:rotateY(-78deg)}.still .hero-door .in{animation:none}
+.crumb{font-size:14.67px;color:var(--muted)}.crumb a{color:var(--muted)}
+.flow{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));counter-reset:f}
+.flow>div{counter-increment:f;border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--surface);display:grid;gap:6px;align-content:start}
+.flow>div::before{content:counter(f);width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
+.hunt-pad{position:absolute;inset:0;cursor:crosshair;background:transparent;border:0;padding:0;width:100%}
+.hunt .hs{pointer-events:none;display:grid;place-items:center;font-weight:900;color:var(--ok);font-size:20px}
+.hs-note{min-height:24px}
+.viz .sub{color:var(--muted);font-size:14.67px;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14.67px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.fridge.cam{max-width:170px;margin:0 auto}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.opt.wrong{border-color:var(--bad)}
+
+.cart>summary{cursor:pointer;list-style:none}
+.cart>summary::-webkit-details-marker{display:none}
+.cart>summary h3{flex:1;min-width:0}
+.cart>summary::after{content:"+";font-size:24px;font-weight:900;color:var(--c);line-height:1;margin-left:auto}
+.cart[open]>summary::after{content:"\2212"}
+.cart:not([open])>summary{border-bottom:0}
+.cart>summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.steps li>span,.flow>div>span{min-width:0}
+.steps li>span .pg,.flow .pg{margin-left:4px}
+@media (max-width:480px){.door .sign{font-size:14.67px;letter-spacing:.02em;padding:2px 6px}}
+.ncard .v{font-size:clamp(20px,5.6vw,26px)}
+@media (min-width:900px){.hero h1{max-width:26ch;font-size:clamp(32px,3.2vw,40px)}.ubs{max-width:760px}.arch{width:96px}}
+
+.foot .autoria{font-size:14.67px;color:var(--fg);margin-bottom:8px}
+.foot .autoria a{color:var(--fg)}
+
+@media (max-width:560px){.doors{grid-template-columns:repeat(2,1fr)}.arch{width:min(104px,30vw)}}
+.door .sign{letter-spacing:.03em}
+nav.main a{letter-spacing:-.01em;overflow-wrap:anywhere}
+@media (max-width:380px){nav.main a{font-size:13.5px;letter-spacing:-.02em;padding:4px 0}}
+</style>
+</head><body><header class="top"><div class="in"><button class="logo" data-act="go" data-r="inicio" aria-label="MEDIAR, ir ao início"><span class="logo-c"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 364.40000000000003 125.2"  role="img" aria-label="MEDIAR"><title>MEDIAR</title><g transform="translate(0 0) scale(0.36) translate(43.5 137)"><path d="M98.04 -126.83A125 125 0 0 1 196.33 -70.08" fill="none" stroke="#157F6E" stroke-width="10"/><path d="M202.88 -58.75A125 125 0 0 1 202.88 54.75" fill="none" stroke="#2563A8" stroke-width="10"/><path d="M196.33 66.08A125 125 0 0 1 98.04 122.83" fill="none" stroke="#5B4BA8" stroke-width="10"/><path d="M84.96 122.83A125 125 0 0 1 -13.33 66.08" fill="none" stroke="#B85C00" stroke-width="10"/><path d="M-19.88 54.75A125 125 0 0 1 -19.88 -58.75" fill="none" stroke="#B03A64" stroke-width="10"/><path d="M-13.33 -70.08A125 125 0 0 1 84.96 -126.83" fill="none" stroke="#2E7D32" stroke-width="10"/><g transform="translate(0 0) scale(1.0)" fill="none" stroke-width="20" stroke-linecap="butt"><path d="M0.00 46.00 L0.00 0 A40 40 0 0 1 18.68 -33.85" stroke="#157F6E"/><path d="M21.34 -35.38 A40 40 0 0 1 58.66 -35.38" stroke="#2563A8"/><path d="M61.32 -33.85 A40 40 0 0 1 80.00 0 L80.00 46.00" stroke="#5B4BA8"/><path d="M103.00 46.00 L103.00 0 A40 40 0 0 1 121.68 -33.85" stroke="#B85C00"/><path d="M124.34 -35.38 A40 40 0 0 1 161.66 -35.38" stroke="#B03A64"/><path d="M164.32 -33.85 A40 40 0 0 1 183.00 0 L183.00 46.00" stroke="#2E7D32"/></g></g><g transform="translate(113.2 28.6) scale(0.4)"><g transform="translate(0 0)"><path d="M10 100V36A26 26 0 0 1 62 36V100M62 36A26 26 0 0 1 114 36V100" fill="none" stroke="#0E3B4F" stroke-width="20"/></g><g transform="translate(142 0)"><rect x="0" y="0" width="20" height="100" fill="#0E3B4F"/><rect x="0" y="0" width="64" height="20" fill="#0E3B4F"/><rect x="0" y="40" width="54" height="20" fill="#0E3B4F"/><rect x="0" y="80" width="64" height="20" fill="#0E3B4F"/></g><g transform="translate(222 0)"><rect x="0" y="0" width="20" height="100" fill="#0E3B4F"/><path d="M10 10H36A40 40 0 0 1 36 90H10" fill="none" stroke="#0E3B4F" stroke-width="20"/></g><g transform="translate(326 0)"><rect x="0" y="0" width="20" height="100" fill="#0E3B4F"/></g><g transform="translate(358 0)"><path d="M0 100L38 0L62 0L100 100L77 100L69 80L31 80L23 100ZM50 26L39 60L61 60Z" fill="#0E3B4F" fill-rule="evenodd"/></g><g transform="translate(466 0)"><rect x="0" y="0" width="20" height="100" fill="#0E3B4F"/><path d="M10 10H34A24 24 0 0 1 34 58H10" fill="none" stroke="#0E3B4F" stroke-width="20"/><path d="M30 56L56 56L92 100L65 100Z" fill="#0E3B4F" fill-rule="evenodd"/></g></g></svg></span><span class="logo-w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 364.40000000000003 125.2"  role="img" aria-label="MEDIAR"><title>MEDIAR</title><g transform="translate(0 0) scale(0.36) translate(43.5 137)"><path d="M98.04 -126.83A125 125 0 0 1 196.33 -70.08" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="M202.88 -58.75A125 125 0 0 1 202.88 54.75" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="M196.33 66.08A125 125 0 0 1 98.04 122.83" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="M84.96 122.83A125 125 0 0 1 -13.33 66.08" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="M-19.88 54.75A125 125 0 0 1 -19.88 -58.75" fill="none" stroke="#FFFFFF" stroke-width="10"/><path d="M-13.33 -70.08A125 125 0 0 1 84.96 -126.83" fill="none" stroke="#FFFFFF" stroke-width="10"/><g transform="translate(0 0) scale(1.0)" fill="none" stroke-width="20" stroke-linecap="butt"><path d="M0.00 46.00 L0.00 0 A40 40 0 0 1 18.68 -33.85" stroke="#FFFFFF"/><path d="M21.34 -35.38 A40 40 0 0 1 58.66 -35.38" stroke="#FFFFFF"/><path d="M61.32 -33.85 A40 40 0 0 1 80.00 0 L80.00 46.00" stroke="#FFFFFF"/><path d="M103.00 46.00 L103.00 0 A40 40 0 0 1 121.68 -33.85" stroke="#FFFFFF"/><path d="M124.34 -35.38 A40 40 0 0 1 161.66 -35.38" stroke="#FFFFFF"/><path d="M164.32 -33.85 A40 40 0 0 1 183.00 0 L183.00 46.00" stroke="#FFFFFF"/></g></g><g transform="translate(113.2 28.6) scale(0.4)"><g transform="translate(0 0)"><path d="M10 100V36A26 26 0 0 1 62 36V100M62 36A26 26 0 0 1 114 36V100" fill="none" stroke="#FFFFFF" stroke-width="20"/></g><g transform="translate(142 0)"><rect x="0" y="0" width="20" height="100" fill="#FFFFFF"/><rect x="0" y="0" width="64" height="20" fill="#FFFFFF"/><rect x="0" y="40" width="54" height="20" fill="#FFFFFF"/><rect x="0" y="80" width="64" height="20" fill="#FFFFFF"/></g><g transform="translate(222 0)"><rect x="0" y="0" width="20" height="100" fill="#FFFFFF"/><path d="M10 10H36A40 40 0 0 1 36 90H10" fill="none" stroke="#FFFFFF" stroke-width="20"/></g><g transform="translate(326 0)"><rect x="0" y="0" width="20" height="100" fill="#FFFFFF"/></g><g transform="translate(358 0)"><path d="M0 100L38 0L62 0L100 100L77 100L69 80L31 80L23 100ZM50 26L39 60L61 60Z" fill="#FFFFFF" fill-rule="evenodd"/></g><g transform="translate(466 0)"><rect x="0" y="0" width="20" height="100" fill="#FFFFFF"/><path d="M10 10H34A24 24 0 0 1 34 58H10" fill="none" stroke="#FFFFFF" stroke-width="20"/><path d="M30 56L56 56L92 100L65 100Z" fill="#FFFFFF" fill-rule="evenodd"/></g></g></svg></span></button><form class="search" data-form="busca" role="search"><label class="sr" for="q1">Buscar fichas, normas e dúvidas</label><input id="q1" name="q" placeholder="Buscar fichas, normas e dúvidas"><button class="btn icon" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg></button></form></div></header>
+<nav class="main" aria-label="Navegação principal"><ul><li><a href="#inicio" data-r="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Portas</span></a></li><li><a href="#consulta" data-r="consulta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Consulta</span></a></li><li><a href="#arquivo" data-r="arquivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Arquivo</span></a></li><li><a href="#duvidas" data-r="duvidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M10 8.3a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5M12 13.6h.01"/></svg><span>Dúvidas</span></a></li><li><a href="#conquistas" data-r="conquistas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.8L8 21l4-2.2 4 2.2-1-7.2"/></svg><span>Conquistas</span></a></li></ul></nav>
+<div class="wrap"><main id="app" tabindex="-1"></main></div>
+<script>window.MEDIAR_SITE=1;</script>
+<script>const FONTE_RF = "Manual de Rede de Frio do PNI, 6ª ed. (2025)";
+const MANUAL_RF = "https://goias.gov.br/saude/wp-content/uploads/sites/34/vigilancia-em-saude/infopefi/Manual%20de%20Rede%20de%20Frio%202025.pdf";
+const AVISO_FONTE = "Conteúdo extraído do " + FONTE_RF + ", com a página indicada (numeração impressa). Conferência técnica pendente: responsável da CAF ou da imunização.";
+const DEFAULTS = {
+avisos: [
+ {id:"a1",tag:"Norma",titulo:"Formação e educação permanente fazem parte do trabalho na APS",texto:"A Portaria GM/MS nº 8.284/2025 inclui a formação e a educação permanente no processo de trabalho das equipes de APS e prevê a liberação de profissionais por até 16 horas mensais da carga horária, desde que a gestão local avalie e evite desassistência à população.",fonte:"Portaria GM/MS nº 8.284/2025",link:"https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt8284_03_10_2025.html"},
+ {id:"a2",tag:"Norma",titulo:"SUS Digital: formação e educação permanente em saúde digital",texto:"O Programa SUS Digital (Portaria GM/MS nº 3.232/2024) organiza as ações em três eixos. O Eixo 1 trata da cultura de saúde digital, da formação e da educação permanente em saúde.",fonte:"Portaria GM/MS nº 3.232/2024",link:"https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2024/U_PT-MS-GM-3232_010324.pdf"},
+ {id:"a3",tag:"Rede de frio",titulo:"Teste o plano de contingência da sua sala",texto:"O Manual de Rede de Frio diz que a equipe deve ser treinada regularmente e que o plano de contingência deve ser testado e revisado periodicamente. Que tal jogar o \"Plantão na Sala de Vacina\" em equipe e conferir a checklist da unidade?",fonte:FONTE_RF+", p. 120",link:MANUAL_RF}
+],
+faq: [
+ {id:"q1",sala:"vacina",exemplo:true,pergunta:"Pergunta reescrita pela equipe responsável",resposta:"Resposta curta, com o trecho da fonte. Só entram aqui respostas aprovadas por quem responde pela rede.",fonte:"documento · item",respondidoPor:"perfil · data"}
+],
+cartoes: [
+ {id:"c1",tipo:"numeros",icone:"termometro",cor:"teal",titulo:"Números-chave da sala",itens:[
+  "2 a 8 °C || faixa de armazenamento da câmara refrigerada || 61",
+  "3 e 7 °C || limites do alarme programado || 61",
+  "+5 °C || set point desejável no mapa ilustrativo || 209",
+  "2× por dia || leitura e registro no mínimo: início e final da jornada || 67",
+  "15 cm || espaço mínimo ao redor da câmara || 66",
+  "12 L || capacidade mínima da caixa térmica de uso diário || 81",
+  "0 °C || temperatura das bobinas ambientadas || 81",
+  "1 °C || mínimo no centro da caixa antes de colocar as vacinas || 81",
+  "7 °C || trocar as bobinas ao atingir a máxima || 81",
+  "2 anos || guarda mínima dos registros de temperatura || 57",
+  "−0,5 °C || o indicador de congelamento alerta abaixo disso || 60",
+  "12 meses || revisão do POP, no mínimo || 117"]},
+ {id:"c2",tipo:"passos",icone:"registro",cor:"purple",titulo:"A rotina do dia",itens:[
+  "Início da jornada: checar a temperatura e registrar no mapa de monitoramento diário || 67",
+  "Preparar a caixa térmica de uso diário: bobinas ambientadas (0 °C), barreira, sensor no centro || 81",
+  "Ao longo do dia: com o termômetro de máxima e mínima, ler preferencialmente a cada hora, registrar as três temperaturas e dar reset || 58",
+  "Trocar as bobinas quando necessário ou quando a máxima chegar a 7 °C || 81",
+  "Final da jornada: checar e registrar a temperatura || 67",
+  "Verificar porta, alarmes e alimentação elétrica da câmara || 67",
+  "Devolver os imunizantes à câmara, avaliando o prazo do frasco aberto e as condições dos fechados || 81",
+  "Lavar as bobinas, enxugar e congelar; lavar e secar as caixas, guardando-as abertas || 81"]},
+ {id:"c3",tipo:"passos",icone:"energia",cor:"orange",titulo:"Queda de energia: passo a passo",itens:[
+  "Manter o equipamento fechado e monitorar a temperatura interna. Se o visor apagar, monitorar pelo datalogger de backup externo || 118",
+  "Avisar imediatamente o responsável técnico. Se ele estiver ausente, ou for fim de semana, feriado ou noite, contatá-lo por telefone || 118",
+  "Contatar a concessionária de energia e verificar a previsão de retorno || 118",
+  "Se a energia não voltar ou a temperatura se aproximar de +7 °C, transferir imediatamente para outro equipamento adequado (câmara científica refrigerada) ou caixa térmica, monitorando sempre a temperatura || 119",
+  "Se for levar à unidade mais próxima ou à Central de Rede de Frio, listar imunobiológicos, frascos e lotes, evitar choques e monitorar no transporte || 119",
+  "O local que recebe confere a temperatura de chegada, guarda separado do seu estoque e identifica corretamente || 119",
+  "Comunicar a ocorrência à instância superior imediata || 119"]},
+ {id:"c4",tipo:"passos",icone:"excursao",cor:"magenta",titulo:"Excursão de temperatura",itens:[
+  "Excursão é qualquer variação fora do intervalo recomendado pelo fabricante, mantida por determinado período, capaz de comprometer qualidade, eficácia e segurança || 29",
+  "Segregar os imunobiológicos envolvidos e identificá-los de forma clara || 31",
+  "Mantê-los sob a temperatura de conservação recomendada até a decisão final de liberação ou descarte || 31",
+  "Notificar às Coordenações Estaduais de Imunização, pelo formulário oficial do Ministério da Saúde || 30",
+  "A análise segue a Nota Técnica nº 351/2025-CGGI/DPNI/SVSA/MS e a NT-PB/INCQS/Fiocruz || 30",
+  "Os períodos de exposição são cumulativos. Quem foi avaliado e liberado tem prioridade de uso || 31"]},
+ {id:"c5",tipo:"glossario",icone:"livro",cor:"blue",titulo:"Glossário",itens:[
+  "Excursão de temperatura || variação fora do intervalo recomendado pelo fabricante, mantida por determinado período || 29",
+  "PVPS || Primeiro que Vence, Primeiro que Sai: o prazo mais curto fica na frente e sai primeiro || 108",
+  "MFV || Monitor de Frascos de Vacina: etiqueta que muda de cor conforme o calor acumulado || 31",
+  "Datalogger || registrador que grava a temperatura em intervalos programados e mostra o histórico || 58",
+  "Perda física || ocorre com a embalagem primária ainda fechada || 107",
+  "Perda técnica || ocorre após a abertura da embalagem primária, essencialmente nas salas de vacinação || 108",
+  "POP || Procedimento Operacional Padrão, revisado no mínimo a cada 12 meses || 116",
+  "Mapa ilustrativo || quadro do equipamento com nome, lote, laboratório, validade, quantidade e fluxo de entrada e saída || 67"]}
+],
+mods: [
+ {id:"m1",cor:"teal",icone:"termometro",viz:"faixa",titulo:"A faixa de temperatura",
+  min:"Os imunobiológicos ficam entre +2 °C e +8 °C. O alarme da câmara refrigerada é programado entre +3 °C e +7 °C: uma margem de segurança que avisa antes de a temperatura sair da faixa.",
+  pontos:[
+   {t:"A câmara científica refrigerada armazena em temperaturas positivas, entre 2 °C e 8 °C.",p:"61"},
+   {t:"O alarme deve ser programado entre 3 °C e 7 °C, para dar margem de segurança contra flutuações e prevenir a excursão de temperatura.",p:"61"},
+   {t:"No mapa ilustrativo do equipamento, os valores desejáveis são set point de +5 °C, máxima de +7 °C e mínima de +3 °C.",p:"209"},
+   {t:"O indicador de congelamento alerta se a vacina foi exposta a temperatura inferior a −0,5 °C.",p:"60"}],
+  atencao:{t:"Os imunobiológicos exigem condições específicas de armazenamento, manuseio e transporte. Siga sempre as recomendações dos fabricantes e as diretrizes do Ministério da Saúde.",p:"29"},
+  desafio:{pergunta:"O alarme da câmara refrigerada deve ser programado entre quais valores?",opcoes:["2 °C e 8 °C","3 °C e 7 °C","4 °C e 6 °C","0 °C e 10 °C"],correta:2,feedback:"Entre 3 °C e 7 °C: uma margem de segurança dentro da faixa de 2 °C a 8 °C.",p:"61"}},
+ {id:"m2",cor:"blue",icone:"camara",viz:"camara",titulo:"O equipamento e a organização",
+  min:"Vacina só em câmara científica refrigerada de uso exclusivo. Refrigerador doméstico e frigobar são proibidos. Longe do sol, com 15 cm de espaço ao redor e a porta sempre bem fechada.",
+  pontos:[
+   {t:"Na sala de vacinação, a câmara de armazenamento é de uso exclusivo para imunobiológicos (RDC nº 197/2017).",p:"66"},
+   {t:"É proibido usar refrigerador doméstico ou frigobar: a espessura não isola bem, e a temperatura interna oscila.",p:"66"},
+   {t:"Posicionar longe da luz solar direta, em local ventilado, com no mínimo 15 cm de espaço ao redor.",p:"66"},
+   {t:"A cada abertura, conferir se a porta fechou direito.",p:"66"},
+   {t:"Organizar sem diferenciar por tipo ou prateleira: a câmara refrigerada tem temperatura uniforme no interior.",p:"67"},
+   {t:"PVPS: prazo de validade mais curto na frente. Manter um mapa ilustrativo com nome, lote, laboratório, validade, quantidade e fluxo de entrada e saída.",p:"67"},
+   {t:"Entre as falhas mais comuns está guardar vacinas junto a medicamentos, alimentos, bebidas ou materiais biológicos.",p:"30"}],
+  atencao:{t:"Caso algum refrigerador doméstico seja identificado no armazenamento de imunobiológicos, a substituição por equipamento apropriado deve ser feita imediatamente.",p:"66"},
+  desafio:{pergunta:"Qual equipamento pode guardar vacinas na sala de vacinação?",opcoes:["Refrigerador doméstico em bom estado","Frigobar, desde que bem regulado","Câmara científica refrigerada, regularizada na Anvisa e de uso exclusivo","Qualquer geladeira, se houver termômetro"],correta:3,feedback:"Só a câmara regularizada na Anvisa e de uso exclusivo para imunobiológicos. Refrigerador doméstico e frigobar são proibidos.",p:"66"}},
+ {id:"m3",cor:"purple",icone:"registro",viz:"registro",titulo:"Ler e registrar a temperatura",
+  min:"Checar e registrar no mínimo duas vezes ao dia: no início e no final da jornada. No fim do expediente, conferir porta, alarmes e energia. Os registros ficam guardados por no mínimo dois anos.",
+  pontos:[
+   {t:"Checar a temperatura e registrar diariamente no mapa de monitoramento, no mínimo duas vezes ao dia, no início e ao final da jornada de trabalho.",p:"67"},
+   {t:"Ao final do expediente, verificar o funcionamento: fechamento da porta, alarmes e alimentação elétrica.",p:"67"},
+   {t:"O equipamento de monitoramento tem certificado de calibração, e os registros ficam arquivados no mínimo dois anos.",p:"57"},
+   {t:"A calibração é feita por laboratório da Rede Brasileira de Calibração (Inmetro).",p:"67"},
+   {t:"Recomenda-se datalogger para monitorar de forma contínua: se houver falha, dá para saber por quanto tempo a vacina ficou fora do padrão.",p:"182"},
+   {t:"Não limpar o equipamento na véspera de feriado prolongado nem ao final da jornada.",p:"67"}],
+  atencao:{t:"Falhas na leitura e no registro das temperaturas estão entre as deficiências mais frequentes na conservação de vacinas.",p:"30"},
+  desafio:{pergunta:"Quantas vezes ao dia, no mínimo, a temperatura da câmara refrigerada da sala de vacina deve ser checada e registrada?",opcoes:["Uma vez, pela manhã","Duas vezes: no início e ao final da jornada","Três vezes, só em feriados","Só quando o alarme tocar"],correta:2,feedback:"No mínimo duas vezes ao dia: no início e ao final da jornada, no mapa de monitoramento.",p:"67"}},
+ {id:"m4",cor:"orange",icone:"energia",viz:"energia",titulo:"Quando falta energia",
+  min:"Manter a câmara fechada, monitorar, avisar o responsável técnico, acionar a concessionária e, se a energia não voltar ou a temperatura se aproximar de +7 °C, transferir os imunobiológicos. O plano precisa existir antes da crise.",
+  pontos:[
+   {t:"O plano de contingência começa pela identificação dos riscos, segue com a avaliação do impacto e das estratégias, e termina num plano de ação ou POP.",p:"118"},
+   {t:"A norma da Anvisa (RDC nº 430/2020, art. 80) exige planos para proteger os termolábeis em caso de falha de energia ou dos equipamentos.",p:"118"},
+   {t:"No quadro de distribuição, a chave do circuito da Rede de Frio leva o aviso em destaque: NÃO DESLIGAR.",p:"119"},
+   {t:"Ter o contato de mais de uma pessoa da unidade, da concessionária e da empresa de manutenção dos equipamentos e do gerador.",p:"118"},
+   {t:"Ter bobinas reutilizáveis congeladas e caixas térmicas em quantidade suficiente, dimensionadas pelo mês de maior armazenamento.",p:"119"},
+   {t:"Treinar a equipe regularmente, testar o plano periodicamente e revisá-lo. Planos e procedimentos escritos são revisados no mínimo anualmente.",p:"120"}],
+  atencao:{t:"Finais de semana, feriados e período noturno são os momentos críticos: o responsável técnico deve poder ser contatado por telefone, e quem faz a vigilância deve saber identificar o problema e avisar.",p:"118"},
+  desafio:{tipo:"ordem",pergunta:"Coloque em ordem as primeiras ações diante de uma queda de energia.",passos:["Manter o equipamento fechado e monitorar a temperatura","Avisar imediatamente o responsável técnico","Contatar a concessionária e verificar a previsão de retorno","Se a energia não voltar ou a temperatura chegar perto de +7 °C, transferir os imunobiológicos"],feedback:"Fechado e monitorando, depois avisar o responsável, acionar a concessionária e, se preciso, transferir.",p:"118"}},
+ {id:"m5",cor:"magenta",icone:"excursao",viz:"excursao",titulo:"Excursão de temperatura",
+  min:"Houve variação fora do intervalo recomendado? Segregar e identificar os frascos, mantê-los sob a temperatura de conservação e notificar pelo formulário oficial. A decisão de liberar ou descartar vem da análise.",
+  pontos:[
+   {t:"Excursão de temperatura é qualquer variação fora do intervalo recomendado pelo fabricante, mantida por determinado período, capaz de comprometer qualidade, eficácia e segurança.",p:"29"},
+   {t:"Enquanto aguardam a análise, os imunobiológicos são segregados, identificados de forma clara e mantidos sob a temperatura de conservação recomendada, até a decisão de liberação ou descarte.",p:"31"},
+   {t:"A ocorrência é notificada pela instância local às Coordenações Estaduais de Imunização, pelo formulário oficial do Ministério da Saúde. A análise segue a NT nº 351/2025-CGGI/DPNI/SVSA/MS e a NT-PB/INCQS/Fiocruz.",p:"30"},
+   {t:"Os períodos de exposição são cumulativos, e o tempo máximo permitido é limitado. Quem foi avaliado e liberado tem prioridade de distribuição e uso.",p:"31"},
+   {t:"Se houver queixa técnica (falsificação suspeita, alteração física, defeito de embalagem), registrar no Notivisa ou conforme a orientação estadual.",p:"31"}],
+  atencao:{t:"Ocorrendo excursão de temperatura, independente da mudança de cor do MFV, a instância de referência deve ser comunicada.",p:"32"},
+  desafio:{pergunta:"Enquanto se aguarda a análise de uma excursão, o que se faz com os frascos envolvidos?",opcoes:["Aplicar primeiro, para não perder","Segregar, identificar claramente e manter sob a temperatura de conservação recomendada","Descartar imediatamente todos","Misturar aos demais para não perder o controle"],correta:2,feedback:"Segregados, identificados de forma clara e mantidos sob a temperatura recomendada, até a decisão final de liberação ou descarte.",p:"31"}},
+ {id:"m6",cor:"green",icone:"caixa",viz:"caixa",titulo:"A caixa térmica de uso diário",
+  min:"Caixa de poliuretano de no mínimo 12 litros, bobinas ambientadas a 0 °C nas laterais, no fundo e sob a tampa, barreira entre bobinas e vacinas, sensor no centro e longe do sol.",
+  pontos:[
+   {t:"Na sala de vacinação, recomenda-se caixa de poliuretano com capacidade mínima de 12 litros.",p:"81"},
+   {t:"Bobinas reutilizáveis ambientadas (0 °C) no fundo, nas laterais e entre as vacinas e a tampa. Barreira (plástico bolha, papelão, berço) entre as vacinas e as bobinas.",p:"81"},
+   {t:"Sensor do termômetro no centro da caixa, entre os imunobiológicos, nunca em contato direto com as bobinas. Monitorar até atingir o mínimo de 1 °C.",p:"57,81"},
+   {t:"Trocar as bobinas quando necessário ou quando a temperatura máxima atingir 7 °C. Manter a caixa longe do sol e de fontes de calor.",p:"81"},
+   {t:"Termômetro de momento, máxima e mínima: reiniciar antes do uso, ler preferencialmente a cada hora, registrar as três temperaturas e dar reset após cada leitura.",p:"57,58"},
+   {t:"Ao final: avaliar o prazo do frasco aberto e as condições dos fechados, devolver à câmara, lavar as bobinas e congelar, lavar e secar as caixas abertas.",p:"81"}],
+  atencao:{t:"Nunca complete a bobina com água e sal: o sal baixa o ponto de congelamento e pode submeter os imunobiológicos a temperatura negativa.",p:"79"},
+  desafio:{pergunta:"Onde o sensor do termômetro deve ficar na caixa térmica?",opcoes:["Encostado nas bobinas","No centro da caixa, entre os imunobiológicos, sem tocar as bobinas","Do lado de fora da caixa","No fundo, sob as vacinas"],correta:2,feedback:"No centro, entre os imunobiológicos, e nunca em contato direto com as bobinas de gelo.",p:"57"}},
+ {id:"m7",cor:"blue",icone:"perdas",viz:"perdas",titulo:"Perdas de vacinas",
+  min:"Perda física é com o frasco fechado. Perda técnica é depois de abrir o frasco, e acontece quase só nas salas de vacinação. A conta é simples, e toda perda é registrada no Sies.",
+  pontos:[
+   {t:"Perdas físicas: com a embalagem primária fechada. Vêm de armazenamento, conservação, manipulação ou transporte inadequados, como frasco quebrado, validade vencida ou excursão por falha do equipamento.",p:"107"},
+   {t:"Perdas técnicas: depois de abrir a embalagem primária. São essencialmente das salas de vacinação, em grande parte pelo curto prazo de validade após a abertura.",p:"108"},
+   {t:"Ajudam a evitar perdas: PVPS, controle de estoque, equipamentos qualificados, fonte de energia alternativa, plano de contingência, monitorar a temperatura continuamente e acondicionar bem os imunobiológicos.",p:"108"},
+   {t:"O inventário do estoque é feito no último dia de cada mês, com contagem das doses, conferência de lote e validade e das condições das embalagens.",p:"109"},
+   {t:"Toda perda deve ser registrada no Sies ou em sistema integrado aos sistemas do Ministério da Saúde.",p:"109"}],
+  atencao:{t:"Frascos abertos submersos em água e frascos com agulha acoplada expõem o produto a contaminantes externos e aumentam a perda.",p:"108"},
+  desafio:{pergunta:"A perda técnica é a que acontece quando?",opcoes:["O frasco chegou quebrado ao laboratório","Depois da abertura da embalagem primária, na própria sala de vacina","Durante o transporte da central estadual","Antes de a vacina ser produzida"],correta:2,feedback:"Perda técnica é a que ocorre após a abertura da embalagem primária, essencialmente nas salas de vacinação.",p:"108"}}
+],
+enigmas: [
+ {id:"e1",titulo:"Cadeado 1 · O visor apagou",texto:"Sexta-feira, 15h. A energia da unidade cai e o visor da câmara refrigerada apaga.",pergunta:"Qual é a primeira atitude?",opcoes:["Abrir a câmara para conferir os frascos","Manter a câmara fechada e monitorar a temperatura pelo datalogger de backup externo","Transferir tudo para um refrigerador doméstico","Esperar até segunda-feira"],correta:2,feedback:"Manter o equipamento fechado e monitorar rigorosamente a temperatura interna. Com o visor desligado, monitorar pelo datalogger de backup externo.",p:"118"},
+ {id:"e2",titulo:"Cadeado 2 · Quem avisar",texto:"A temperatura ainda está boa, mas a energia não voltou. O responsável técnico não está na unidade.",pergunta:"O que a equipe faz?",opcoes:["Avisa só no próximo dia útil","Avisa imediatamente o responsável técnico, por telefone, pois é fim de semana","Avisa apenas a recepção","Não avisa enquanto a temperatura estiver boa"],correta:2,feedback:"Avisar imediatamente o responsável técnico. Se ele estiver ausente ou for fim de semana, feriado ou noite, contatá-lo por telefone.",p:"118"},
+ {id:"e3",titulo:"Cadeado 3 · A previsão",texto:"É preciso saber quanto tempo a unidade pode ficar sem energia.",pergunta:"Quem a equipe contata para saber a previsão de retorno?",opcoes:["A concessionária de energia","O laboratório produtor","A vigilância sanitária","Ninguém: deve-se esperar"],correta:1,feedback:"Contatar a concessionária de energia e verificar a previsão de retorno. É por isso que o contato dela precisa estar à mão.",p:"118"},
+ {id:"e4",titulo:"Cadeado 4 · +6,8 °C",texto:"Passaram-se as horas. A energia não voltou e o termômetro de máxima e mínima mostra +6,8 °C, subindo.",pergunta:"O que fazer agora?",opcoes:["Aguardar mais uma hora","Transferir imediatamente para outro equipamento adequado ou para caixa térmica, monitorando a temperatura","Desligar o equipamento","Colocar gelo comum diretamente sobre os frascos"],correta:2,feedback:"Se a energia não voltar ou a temperatura se aproximar de +7 °C, transferir imediatamente para outro equipamento com temperatura recomendada (câmara científica refrigerada) ou caixa térmica, monitorando sempre.",p:"119"},
+ {id:"e5",titulo:"Cadeado 5 · Montar a caixa",texto:"As bobinas congeladas estão prontas. É hora de montar a caixa térmica.",pergunta:"Como montar?",opcoes:["Bobinas ambientadas (0 °C) no fundo, nas laterais e sob a tampa, barreira entre bobinas e vacinas e sensor no centro","Vacinas encostadas nas bobinas congeladas, com o sensor junto delas","Vacinas soltas na caixa, sem bobinas","Só bobinas, sem termômetro"],correta:1,feedback:"Bobinas ambientadas, barreira entre as bobinas e as vacinas e o sensor no centro, entre os imunobiológicos. A temperatura é monitorada o tempo todo.",p:"81"},
+ {id:"e6",titulo:"Cadeado 6 · O monitor de frasco",texto:"A energia voltou. Num frasco, o quadrado central do monitor (MFV) está com a mesma cor do círculo externo.",pergunta:"O que isso indica?",opcoes:["A vacina ainda pode ser utilizada","A vacina foi comprometida pelo calor e deve ser descartada; o responsável deve ser informado imediatamente","Basta aplicar primeiro esse frasco","O monitor não tem valor"],correta:2,feedback:"Quadrado igual ou mais escuro que o círculo externo: a vacina foi comprometida pela exposição ao calor e deve ser descartada. Comunique imediatamente o responsável.",p:"32"},
+ {id:"e7",titulo:"Cadeado 7 · Os frascos expostos",texto:"Último cadeado. Houve exposição fora do intervalo recomendado, e a análise ainda vai acontecer.",pergunta:"Enquanto isso, o que a equipe faz?",opcoes:["Aplica primeiro os frascos expostos","Segrega e identifica os frascos, mantém sob a temperatura de conservação e notifica pelo formulário oficial, para a análise","Descarta tudo imediatamente, sem notificar","Mistura aos demais para não perder a conta"],correta:2,feedback:"Segregados, identificados de forma clara e mantidos sob a temperatura recomendada até a decisão. A ocorrência é notificada às Coordenações Estaduais pelo formulário oficial.",p:"30,31"}
+],
+arquivo: [
+ {id:"g1",titulo:"Portaria GM/MS nº 8.284, de 30 de setembro de 2025",tipo:"Portaria",orgao:"Ministério da Saúde",ano:2025,sala:"geral",link:"https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt8284_03_10_2025.html",resumo:"Inclui a formação e a educação permanente no processo de trabalho das equipes de APS e prevê a liberação de até 16 horas mensais, desde que a gestão local avalie e evite desassistência."},
+ {id:"g2",titulo:"Nota Técnica Conjunta nº 425/2025-CGESCO/DESF/SAPS/MS",tipo:"Nota técnica",orgao:"SAPS/MS",ano:2025,sala:"geral",link:"https://www.gov.br/saude/pt-br/composicao/saps/notas-tecnicas-e-informativas/nota-tecnica-conjunta-no-425-2025-cgesco-desf-saps-ms",resumo:"Cita o limite de 16 horas mensais previsto na Portaria GM/MS nº 8.284."},
+ {id:"g3",titulo:"Portaria GM/MS nº 3.232, de 1º de março de 2024 (Programa SUS Digital)",tipo:"Portaria",orgao:"Ministério da Saúde",ano:2024,sala:"geral",link:"https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2024/U_PT-MS-GM-3232_010324.pdf",resumo:"O Eixo 1 trata da cultura de saúde digital, da formação e da educação permanente em saúde."},
+ {id:"g4",titulo:"Portaria GM/MS nº 3.632/2020 (Estratégia de Saúde Digital para o Brasil 2020-2028)",tipo:"Portaria",orgao:"Ministério da Saúde",ano:2020,sala:"geral",link:"https://bvsms.saude.gov.br/bvs/saudelegis/gm/2020/prt3632_22_12_2020.html",resumo:"Institui a Estratégia de Saúde Digital para o Brasil 2020-2028 (ESD28). A data da portaria varia entre as fontes (21 ou 22/12/2020): conferir no Diário Oficial."},
+ {id:"g5",titulo:"Portaria GM/MS nº 278, de 27 de fevereiro de 2014 (diretrizes da PNEPS)",tipo:"Portaria",orgao:"Ministério da Saúde",ano:2014,sala:"geral",link:"https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2014/U_PT-MS-GM-278_270214.pdf",resumo:""},
+ {id:"g6",titulo:"Política de formação e educação permanente em saúde no Brasil: bases legais e referências teóricas (Gigante; Campos)",tipo:"Artigo",orgao:"Trabalho, Educação e Saúde",ano:2016,sala:"geral",link:"https://www.redalyc.org/journal/4067/406765101006/406765101006.pdf",resumo:""},
+ {id:"g7",titulo:"Parecer COREN-SP 005/2015 – CT",tipo:"Parecer",orgao:"COREN-SP",ano:2015,sala:"geral",link:"https://ouvidoria.cofen.gov.br/coren-sp/transparencia/19123/download/PDF",resumo:""},
+ {id:"g8",titulo:"Parecer Técnico COREN-DF nº 02/2019",tipo:"Parecer",orgao:"COREN-DF",ano:2019,sala:"geral",link:"https://coren-df.gov.br/wp-content/uploads/2019/04/parecer_n2_ubs.pdf",resumo:""},
+ {id:"v1",titulo:"Manual de normas e procedimentos para vacinação, 2ª ed. rev.",tipo:"Manual",orgao:"Ministério da Saúde",ano:2024,sala:"vacina",link:"https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2024/manual-de-normas-e-procedimentos-para-vacinacao.pdf",resumo:""},
+ {id:"v2",titulo:"Manual de Rede de Frio do Programa Nacional de Imunizações, 6ª ed.",tipo:"Manual",orgao:"Ministério da Saúde",ano:2025,sala:"vacina",link:MANUAL_RF,resumo:"Fonte da Sala de Vacina deste portal. Os módulos, os cartões e o jogo foram escritos a partir do texto do manual, com as páginas indicadas (numeração impressa)."},
+ {id:"v3",titulo:"Manual de vigilância epidemiológica de eventos adversos pós-vacinação, 4ª ed.",tipo:"Manual",orgao:"Ministério da Saúde",ano:2020,sala:"vacina",link:"https://sbim.org.br/images/files/manual-vigilancia-epidemiologica-eventos-vacinacao-4ed.pdf",resumo:""},
+ {id:"v4",titulo:"Manual dos Centros de Referência para Imunobiológicos Especiais, 6ª ed.",tipo:"Manual",orgao:"Ministério da Saúde",ano:2023,sala:"vacina",link:"https://goias.gov.br/saude/wp-content/uploads/sites/34/2019/12/manual-crie-6-edicao-f97.pdf",resumo:""},
+ {id:"v5",titulo:"Formulário de registro de desvio de qualidade em imunobiológicos",tipo:"Formulário",orgao:"SUVISA/GO",ano:null,sala:"vacina",link:"https://goias.gov.br/saude/wp-content/uploads/sites/34/2012/05/formulariopni-8ca.pdf",resumo:"Modelo de Goiás, citado na proposta. O formulário a usar é o do município."},
+
+ {id:"v8",titulo:"Nota Técnica nº 351/2025-CGGI/DPNI/SVSA/MS e NT-PB/INCQS/Fiocruz (análise e notificação de excursões de temperatura)",tipo:"Nota técnica",orgao:"DPNI/SVSA/MS e INCQS",ano:2025,sala:"vacina",link:"https://www.gov.br/saude/pt-br/vacinacao/rede-de-frio",resumo:"Citada no Manual de Rede de Frio (p. 30) como a diretriz para análise e notificação de excursões. O documento em si não foi lido: localizar na página da Rede de Frio."},
+ {id:"v9",titulo:"Formulários de notificação de desvio de qualidade (Ministério da Saúde)",tipo:"Formulário",orgao:"Ministério da Saúde",ano:null,sala:"vacina",link:"https://www.gov.br/saude/pt-br/vacinacao/rede-de-frio/formularios-e-sistemas-de-registro",resumo:"Link indicado no Manual (p. 30) para os formulários oficiais de notificação. As ocorrências locais são notificadas às Coordenações Estaduais de Imunização."},
+ {id:"v6",titulo:"Nota Técnica nº 101/2026-CGGI/DPNI/SVSA/MS",tipo:"Nota técnica",orgao:"DPNI/SVSA/MS",ano:2026,sala:"vacina",link:"https://www.gov.br/saude/pt-br/composicao/svsa/pni/notas-tecnicas/2026/nota-tecnica-no-101-2026-cggi-dpni-svsa-ms",resumo:"Trata da construção do plano de contingência da rede de frio. Consultada em trecho; ainda não lida por inteiro."},
+ {id:"v7",titulo:"Nota Técnica nº 34/2024 (SES-ES): notificação de desvio de qualidade por excursão de temperatura",tipo:"Nota técnica",orgao:"SES-ES",ano:2024,sala:"vacina",link:"https://saude.es.gov.br/Media/sesa/Orient.%20Cidadão/INFORMES_TECNICOS_IMUNIZACOES/NOTA_TÉCNICA_34_-_2024_-_REDCAP.docx.pdf",resumo:"Nota de outro estado, consultada antes de o manual ser lido. O Manual (p. 30) remete à Nota Técnica nº 351/2025 para a análise e a notificação."},
+ {id:"r1",titulo:"Nota Técnica nº 77/2025-CGGI/DPNI/SVSA/MS (movimentação e perdas de imunobiológicos no SIES e no SIPNI)",tipo:"Nota técnica",orgao:"DPNI/SVSA/MS",ano:2025,sala:"registro",link:"https://www.gov.br/saude/pt-br/vacinacao/notas-tecnicas/nota-tecnica-no-77-2025-cggi-dpni-svsa-ms",resumo:""},
+ {id:"r2",titulo:"Ofício-Circular nº 137/2022/SVS/MS (citado na proposta para o e-SUS Notifica)",tipo:"Ofício",orgao:"SVS/MS",ano:2022,sala:"registro",link:"https://www.cosemssc.org.br/wp-content/uploads/2022/08/OFICIO-CIRCULAR-No-137-conasems.pdf",resumo:""},
+ {id:"r3",titulo:"Websérie explica novos indicadores de cofinanciamento federal da APS",tipo:"Apresentação",orgao:"Conasems",ano:2025,sala:"registro",link:"https://portal.conasems.org.br/noticias/1116_webserie-explica-novos-indicadores-de-cofinanciamento-federal-da-aps",resumo:""},
+ {id:"r4",titulo:"Financiamento federal e estadual da APS",tipo:"Apresentação",orgao:"COSEMS/SP",ano:null,sala:"registro",link:"https://www.cosemssp.org.br/wp-content/uploads/2025/01/Financiamnto-federal-e-estadual-da-APS.pdf",resumo:""},
+ {id:"r5",titulo:"Caderno de ações para qualificação dos registros no PEC e-SUS APS: componente de qualidade",tipo:"Caderno",orgao:"SES-DF",ano:2025,sala:"registro",link:"https://info.saude.df.gov.br/wp-content/uploads/2025/10/Caderno_de_acoes_Componente_Qualidade___Versao_1___Publicacao.pdf",resumo:""},
+ {id:"p1",titulo:"Diretriz Brasileira de Hipertensão Arterial – 2025",tipo:"Diretriz",orgao:"SBC, SBH e SBN",ano:2025,sala:"procedimentos",link:"https://abccardiol.org/wp-content/uploads/2025/09/2025-0624_Diretriz_Hipertensao_2025_port.x66747.pdf",resumo:""},
+ {id:"p2",titulo:"PCDT da Hipertensão Arterial Sistêmica (Portaria SECTICS/MS nº 49/2025)",tipo:"PCDT",orgao:"Ministério da Saúde",ano:2025,sala:"procedimentos",link:"https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-hipertensao-arterial-sistemica.pdf/@@download/file",resumo:""},
+ {id:"p3",titulo:"PCDT do Diabete Melito Tipo 2 (Portaria SCTIE/MS nº 13/2026)",tipo:"PCDT",orgao:"Ministério da Saúde",ano:2026,sala:"procedimentos",link:"https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2",resumo:""},
+ {id:"p4",titulo:"Caderneta brasileira da pessoa idosa",tipo:"Caderneta",orgao:"Ministério da Saúde",ano:2026,sala:"procedimentos",link:"https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa/@@download/file",resumo:""},
+ {id:"p5",titulo:"Nota Informativa nº 2/2025-COPID/DGCI/SAPS/MS (IVCF-20)",tipo:"Nota informativa",orgao:"SAPS/MS",ano:2025,sala:"procedimentos",link:"https://www.gov.br/saude/pt-br/composicao/saps/notas-tecnicas-e-informativas/nota-informativa-no-2-2025-copid-dgci-saps-ms",resumo:""},
+ {id:"p6",titulo:"Nota Informativa nº 1/2026-COPID/DGCI/SAPS/MS",tipo:"Nota informativa",orgao:"SAPS/MS",ano:2026,sala:"procedimentos",link:"https://www.gov.br/saude/pt-br/centrais-de-conteudo/estudos-e-notas-informativas/2026/nota-informativa-no-1-2026-copid-dgci-saps-ms.pdf",resumo:""},
+ {id:"p7",titulo:"Manual de uso: módulo de atendimento à pessoa idosa, com IVCF-20 no PEC e-SUS APS",tipo:"Manual",orgao:"Ministério da Saúde",ano:2025,sala:"procedimentos",link:"https://saude.rs.gov.br/upload/arquivos/202502/05144907-manual-de-uso-ivcf-20-no-pec.pdf",resumo:""},
+ {id:"p8",titulo:"Estratégias para o cuidado da pessoa com doença crônica: obesidade (Cadernos de Atenção Básica nº 38)",tipo:"Caderno",orgao:"Ministério da Saúde",ano:2014,sala:"procedimentos",link:"https://goias.gov.br/saude/wp-content/uploads/sites/34/2012/12/caderno_38-533.pdf",resumo:""},
+ {id:"p9",titulo:"Registro de dados antropométricos e consumo alimentar no e-SUS APS",tipo:"Manual",orgao:"SES-DF",ano:null,sala:"procedimentos",link:"https://www.saude.df.gov.br/documents/37101/55263/Manual__dados_antropometricos_e_consumo_alimentar_no_e_sus.pdf",resumo:""},
+ {id:"p10",titulo:"Posicionamento da DAPS/SES/SC sobre atualização dos parâmetros de hipertensão arterial 2025",tipo:"Posicionamento",orgao:"SES-SC",ano:2025,sala:"procedimentos",link:"https://saude.sc.gov.br/index.php/pt/atencao-primaria-a-saude/gerencias-da-aps/gapps/posicionamento-sobre-valores-de-pressao-arterial-atualizacoes-2025/download",resumo:""}
+].map(x=>Object.assign({status:"a confirmar",conferencia:""},x))
+};
+const MODULOS = {
+ vacina:[
+  {t:"Vacinas do PNI",b:"Manual de normas e procedimentos para vacinação, 2ª ed. (2024)"},
+  {t:"Segurança e ESAVI",b:"Manual de vigilância epidemiológica de eventos adversos pós-vacinação, 4ª ed. (2020)"},
+  {t:"Urgência e emergência vacinal",b:"Capítulos de anafilaxia do manual de EAPV (2020); protocolo local, a definir"},
+  {t:"Registro de vacinação e CRIE",b:"Manual dos CRIE, 6ª ed. (2023); fluxo de solicitação a confirmar com o CRIE"},
+  {t:"Triagem pré-vacinal",b:"Manual de normas e procedimentos para vacinação, seção de triagem e contraindicações (2024)"}
+ ],
+ registro:[
+  {t:"Sistemas: SIES, SIPNI, PEC e e-SUS Notifica",b:"Nota Técnica nº 77/2025; Ofício-Circular nº 137/2022"},
+  {t:"Indicadores C1 a C7",b:"Caderno de ações (SES-DF, 2025); Conasems (2025)"}
+ ],
+ procedimentos:[
+  {t:"Sinais vitais e antropometria",b:"Diretriz Brasileira de Hipertensão 2025; PCDT da HAS (2025); PCDT do DM2 (2026); protocolo municipal"},
+  {t:"Saúde da pessoa idosa: IVCF-20",b:"Nota Informativa nº 2/2025; Caderneta brasileira da pessoa idosa (2026)"},
+  {t:"Marcadores de consumo alimentar",b:"Manual de registro no e-SUS APS (SES-DF)"}
+ ],
+ novas:[
+  {t:"Administração de medicamentos",b:"Protocolos institucionais, a definir"},
+  {t:"Educação em saúde: vacina COVID",b:"Informes vigentes do PNI"}
+ ]
+};
+const TEMAS = ["Vacinas do PNI","Rede de frio","Segurança e ESAVI","Urgência e emergência vacinal","Registro de vacinação e CRIE","Triagem pré-vacinal","Sistemas (SIES, SIPNI, PEC, e-SUS Notifica)","Indicadores C1 a C7","Sinais vitais e antropometria","Saúde da pessoa idosa: IVCF-20","Marcadores de consumo alimentar","Administração de medicamentos","Educação em saúde"];
+
+const MPATHS = ["M0.00 46.00 L0.00 0 A40 40 0 0 1 18.68 -33.85", "M21.34 -35.38 A40 40 0 0 1 58.66 -35.38", "M61.32 -33.85 A40 40 0 0 1 80.00 0 L80.00 46.00", "M103.00 46.00 L103.00 0 A40 40 0 0 1 121.68 -33.85", "M124.34 -35.38 A40 40 0 0 1 161.66 -35.38", "M164.32 -33.85 A40 40 0 0 1 183.00 0 L183.00 46.00"];
+const COL = ['#157F6E','#2563A8','#5B4BA8','#B85C00','#B03A64','#2E7D32'];
+const ICON = {
+ arquivo:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+ registro:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 10l2.6 2.6L16 7.5M9 20h6M12 16v4"/>',
+ procedimentos:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8 13h2l1.4-3 2.2 6L15 13h1"/>',
+ vacina:'<path d="M9 3h6M10 3v2.5M14 3v2.5"/><path d="M8.5 5.5h7v13a2.5 2.5 0 0 1-2.5 2.5h-2a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 12h7"/>',
+ duvidas:'<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M10 8.3a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.5M12 13.6h.01"/>',
+ novas:'<rect x="4" y="4" width="16" height="16" rx="3" stroke-dasharray="3 3"/><path d="M12 8.5v7M8.5 12h7"/>',
+ termometro:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v8"/>',
+ camara:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 10h14M8.5 5.5v2M8.5 13v3"/>',
+ energia:'<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+ excursao:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',
+ caixa:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M10 8V6a2 2 0 0 1 4 0v2"/>',
+ perdas:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+ livro:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+ alerta:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+};
+const ico=(n,sw=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]||''}</svg>`;
+const ROOMS=[
+ {id:'arquivo',nome:'Arquivo',cor:'teal',sub:'Normas e manuais'},
+ {id:'registro',nome:'Registro',cor:'blue',sub:'Em elaboração'},
+ {id:'procedimentos',nome:'Procedimentos',cor:'purple',sub:'Em elaboração'},
+ {id:'vacina',nome:'Vacina',cor:'orange',sub:'Trilha e jogo prontos'},
+ {id:'duvidas',nome:'Dúvidas',cor:'magenta',sub:'Perguntas e respostas'},
+ {id:'novas',nome:'Novas salas',cor:'green',sub:'Em obras',obra:true}
+];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toLocaleDateString('pt-BR');
+const $=(s,r=document)=>r.querySelector(s);
+const pgs=p=>p?`<span class="pg">p. ${esc(String(p).split(',').map(x=>x.trim()).join(', '))}</span>`:'';
+const REDUCED=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const AUTORIA={
+ nome:'Enfa. Esp. Rayane Oliveira dos Santos',
+ ano:'2026',
+ vinculos:['Dados e Sistemas de Informação para o SUS (ICICT / Fiocruz)','Saúde Coletiva com Área de Concentração em Monitoramento e Avaliação em Saúde (ISC / UFBA)','Saúde Digital no SUS (UNASUS / UFMA)','Tecnologias Educacionais (IFCE)'],
+ contatos:['rayoliveira@aluno.fiocruz.br','rayane.santos07@aluno.ifce.edu.br'],
+ ia:'Desenvolvido com apoio de IA (Claude), com conferência da autora.'
+};
+const KEY='mediar.proto.v2';
+function defS(){return {perfil:'',mods:{},trilha:{done:false},jogo:{i:-1,ans:{},done:false},visited:{arquivo:false},perguntas:[],escuta:[],reflex:{},checks:{},hunt:[],order:{},data:{},editMode:false,demoAll:false};}
+function loadS(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(defS(),JSON.parse(r));}catch(e){}return defS();}
+let S=loadS();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const UI={q:'',arq:{q:'',sala:'',tipo:'',status:''},sel:null,msg:'',prefill:null,temp:5,mfv:25,calc:[100,200,250,30],ordChk:null};
+if(!DEFAULTS.config)DEFAULTS.config={formPerguntas:'',formEscuta:'',planilha:''};
+let PUB={};
+const getD=k=>S.data[k]||PUB[k]||DEFAULTS[k];
+const ownD=k=>{if(!S.data[k])S.data[k]=JSON.parse(JSON.stringify(PUB[k]||DEFAULTS[k]));return S.data[k];};
+const getCfg=()=>Object.assign({formPerguntas:'',formEscuta:'',planilha:''},DEFAULTS.config,PUB.config||{},S.data.config||{});
+const okUrl=u=>/^https:\/\/[^\s]+$/.test(String(u||'').trim());
+const SHEET_KEY='mediar.sheet.v1';
+let SHEETMETA=null;
+const hkey=h=>norm(h).replace(/[^a-z0-9_]/g,'');
+let GV_N=0;
+function gviz(id,tab,ms){
+ return new Promise((resolve,reject)=>{
+  const cb='__mediarGv'+(++GV_N)+'_'+Date.now().toString(36);let done=false;
+  const s=document.createElement('script');
+  const end=(fn,v)=>{if(done)return;done=true;clearTimeout(t);try{delete window[cb];}catch(_){window[cb]=undefined;}s.remove();fn(v);};
+  const t=setTimeout(()=>end(reject,new Error('sem resposta do Google (internet ou bloqueio)')),ms||8000);
+  window[cb]=j=>end(resolve,j);
+  s.onerror=()=>end(reject,new Error('o Google não entregou a planilha: confira se ela está compartilhada para leitura'));
+  s.onload=()=>setTimeout(()=>end(reject,new Error('a planilha não está compartilhada para leitura (o Google devolveu uma página de login)')),80);
+  s.src='https://docs.google.com/spreadsheets/d/'+encodeURIComponent(id)+'/gviz/tq?tqx=out:json;responseHandler:'+cb+'&headers=1&sheet='+encodeURIComponent(tab)+'&_='+Date.now();
+  document.head.appendChild(s);
+ });
+}
+function gvObjs(j,must){
+ if(!j||j.status==='error'){const e=(j&&j.errors&&j.errors[0])||{};throw new Error(e.detailed_message||e.message||'erro do Google');}
+ const t=j.table||{cols:[],rows:[]};let hdr=(t.cols||[]).map(c=>hkey(c.label||''));
+ let rows=(t.rows||[]).map(r=>(r.c||[]).map(c=>c&&c.v!=null?String(c.v):''));
+ if(!hdr.includes(must)){const i=rows.findIndex((r,ix)=>ix<2&&r.some(c=>hkey(c)===must));if(i<0)return null;hdr=rows[i].map(hkey);rows=rows.slice(i+1);}
+ return rows.filter(r=>r.some(c=>c.trim())).map(r=>{const o={};hdr.forEach((h,k)=>{if(h)o[h]=String(r[k]==null?'':r[k]).trim();});return o;});
+}
+const yes=v=>norm(v)==='sim';
+function mapTab(name,objs){
+ if(name==='avisos')return objs.filter(o=>yes(o.publicar)&&o.titulo).map((o,i)=>({id:'sa'+i,tag:o.etiqueta||'Aviso',titulo:o.titulo,texto:o.texto||'',fonte:o.fonte||'',link:o.link||''}));
+ if(name==='faq')return objs.filter(o=>yes(o.publicar)&&o.pergunta).map((o,i)=>({id:'sf'+i,sala:o.sala||'geral',exemplo:yes(o.exemplo),pergunta:o.pergunta,resposta:o.resposta||'',fonte:o.fonte||'',respondidoPor:o.respondido_por||'',data:o.data||''}));
+ if(name==='arquivo')return objs.filter(o=>yes(o.publicar)&&o.titulo).map((o,i)=>({id:'sr'+i,titulo:o.titulo,tipo:o.tipo||'',orgao:o.orgao||'',ano:o.ano&&Number(o.ano)?Number(o.ano):null,sala:o.sala||'geral',status:o.status||'a confirmar',link:o.link||'',resumo:o.resumo||'',conferencia:o.conferencia||''}));
+ const c={};objs.forEach(o=>{if(o.chave&&o.valor)c[o.chave]=o.valor;});return c;}
+function applySheet(res){['avisos','faq','arquivo'].forEach(k=>{if(Array.isArray(res[k]))PUB[k]=res[k];});const c=res.config||{},cfg=Object.assign({},PUB.config||{});['formPerguntas','formEscuta'].forEach(k=>{if(c[k])cfg[k]=c[k];});PUB.config=cfg;}
+async function loadSheet(){
+ const id=String(getCfg().planilha||'').trim();if(!id){SHEETMETA=null;return;}
+ try{
+  const [ja,jf,jr,jc]=await Promise.all(['avisos','faq','arquivo','config'].map(t=>gviz(id,t)));
+  const oa=gvObjs(ja,'publicar'),of=gvObjs(jf,'publicar'),or=gvObjs(jr,'publicar'),oc=gvObjs(jc,'chave');
+  if(!oa||!of||!or)throw new Error('não achei a linha de cabeçalhos ("publicar") em alguma aba');
+  const res={avisos:mapTab('avisos',oa),faq:mapTab('faq',of),arquivo:mapTab('arquivo',or),config:oc?mapTab('config',oc):{}};
+  applySheet(res);SHEETMETA={ok:true,at:Date.now(),counts:{avisos:res.avisos.length,faq:res.faq.length,arquivo:res.arquivo.length}};
+  try{localStorage.setItem(SHEET_KEY,JSON.stringify({res,meta:SHEETMETA}));}catch(_){}
+ }catch(err){
+  let c=null;try{c=JSON.parse(localStorage.getItem(SHEET_KEY)||'null');}catch(_){}
+  if(c&&c.res){applySheet(c.res);SHEETMETA=Object.assign({},c.meta,{ok:true,cache:true,err:String(err.message||err)});}
+  else SHEETMETA={ok:false,err:String(err.message||err)};
+ }
+}
+const sheetSig=()=>JSON.stringify([PUB.avisos,PUB.faq,PUB.arquivo,PUB.config]);
+const hhmm=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function sheetLine(){if(!SHEETMETA||!SHEETMETA.ok)return '';return `<p class="src">Conteúdo lido da planilha em ${hhmm(SHEETMETA.at)}${SHEETMETA.cache?' (última leitura salva: sem conexão com a planilha agora)':''}.</p>`;}
+function allContent(){const o={};Object.keys(DEFAULTS).forEach(k=>{o[k]=k==='config'?getCfg():getD(k);});return o;}
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach(k=>{if(a[k]==null)a[k]={};a=a[k];});a[ks[ks.length-1]]=v;};
+
+function modsDone(){const L=getD('mods');return L.filter(m=>S.mods[m.id]&&S.mods[m.id].ok).length;}
+function lights(){
+ if(S.demoAll)return [true,true,true,true,true,true];
+ return [!!S.visited.arquivo,false,false,!!S.trilha.done,S.perguntas.length>0,S.perguntas.some(p=>p.tipo==='sugestão de tema')];
+}
+function ring(L,w=11){
+ const R=125,cx=91.5,cy=-2;let g='';
+ for(let i=0;i<6;i++){const t0=(90-60*i-3)*Math.PI/180,t1=(90-60*(i+1)+3)*Math.PI/180;
+  g+=`<path d="M${(cx+R*Math.cos(t0)).toFixed(2)} ${(cy-R*Math.sin(t0)).toFixed(2)}A${R} ${R} 0 0 1 ${(cx+R*Math.cos(t1)).toFixed(2)} ${(cy-R*Math.sin(t1)).toFixed(2)}" fill="none" stroke="${L[i]?COL[i]:'var(--off)'}" stroke-width="${w}"/>`;}
+ const all=L.every(Boolean);
+ MPATHS.forEach((d,i)=>{g+=`<path d="${d}" fill="none" stroke="${all?COL[i]:'var(--off2)'}" stroke-width="20"/>`;});
+ return `<svg class="mt" viewBox="-52 -145 286 286" role="img" aria-label="${L.filter(Boolean).length} de 6 segmentos acesos">${g}</svg>`;
+}
+/* ---------- chrome ---------- */
+function edbar(){return S.editMode?`<div class="edbar"><span><b>Modo edição ligado.</b> Protótipo sem senha: no site final, só as responsáveis editam.</span><span><a class="btn sm" href="#editar">Abrir editor</a> <button class="btn sm ghost" data-act="edit-off">Desligar</button></span></div>`:'';}
+function foot(){return `<footer class="foot">${sheetLine()}<p class="autoria"><b>MEDIAR</b> · idealização e autoria: ${esc(AUTORIA.nome)}. © ${AUTORIA.ano}, todos os direitos reservados. <a href="#sobre">Créditos</a></p><div class="links"><a href="#escuta">Escuta da equipe</a><a href="#painel">Painel da gestão</a><a href="#sobre">Sobre este protótipo</a><button class="lnk" data-act="${S.editMode?'edit-off':'edit-on'}">${S.editMode?'Desligar modo edição':'Ligar modo edição'}</button></div><p>Material educativo baseado em fontes oficiais. Não substitui protocolo municipal nem supervisão do enfermeiro. Este é um protótipo: nada aqui foi avaliado ou aprovado pelo Ministério da Saúde.</p></footer>`;}
+function pills(){return `<div class="who" role="group" aria-label="Seu perfil"><span>Sou:</span>${[['tecnico','Técnico(a) de enfermagem'],['enfermeiro','Enfermeiro(a)'],['outro','Outro profissional da APS']].map(([v,t])=>`<button class="pill" data-act="pill" data-v="${v}" aria-pressed="${S.perfil===v}">${t}</button>`).join('')}</div>`;}
+function perfilNote(){
+ if(S.perfil==='enfermeiro')return `<div class="note info">Para enfermeiros, a trilha própria (supervisionar a sala de vacina, ler os indicadores da equipe e conduzir a educação permanente) está em elaboração. Enquanto isso, use tudo o que está aberto.</div>`;
+ if(S.perfil==='tecnico')return `<div class="note info">Comece pela porta laranja: a Sala de Vacina tem trilha de sete módulos, cartões de consulta e o jogo "Plantão na Sala de Vacina".</div>`;
+ if(S.perfil==='outro')return `<div class="note info">Você pode consultar, jogar e perguntar. Trilhas para outras categorias entram conforme a equipe pedir.</div>`;
+ return '';
+}
+function doorHTML(r,done){return `<a class="door${r.obra?' obra':''}${done?' done':''}" style="--c:var(--${r.cor})" href="#${r.id}" data-door aria-label="Abrir a porta da sala ${esc(r.nome)}"><span class="sign">${r.nome}</span><span class="arch" aria-hidden="true"><span class="in">${ico(r.id,1.9)}</span><span class="leaf"></span></span><small><i class="led"></i> ${r.sub}</small></a>`;}
+function ubs(){const L=lights();return `<div class="ubs"><div class="roof" aria-hidden="true">${L.map((o,i)=>`<i style="${o?`background:${COL[i]}`:''}"></i>`).join('')}</div><div class="doors">${ROOMS.map((r,i)=>doorHTML(r,L[i])).join('')}</div><div class="ground"></div></div>`;}
+function avisoCard(a){return `<article class="card"><div class="meta"><span class="tag">${esc(a.tag)}</span></div><h3 style="margin-top:6px">${esc(a.titulo)}</h3><p style="margin-top:4px">${esc(a.texto)}</p><p class="src" style="margin-top:6px">Fonte: ${a.link?`<a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.fonte)} ↗</a>`:esc(a.fonte)}</p></article>`;}
+function modHref(m){return '#vacina-mod-'+m.id;}
+function continueCard(){
+ const L=getD('mods'),n=modsDone();
+ if(S.trilha.done)return `<div class="card" style="display:grid;gap:8px"><h3>Trilha da Sala de Vacina concluída</h3><p class="lead">Você passou pelos ${L.length} módulos. Agora jogue o "Plantão na Sala de Vacina" em equipe.</p><p><a class="btn" href="#vacina-jogar">Jogar o Plantão</a></p></div>`;
+ const nx=L.find(m=>!(S.mods[m.id]&&S.mods[m.id].ok))||L[0];
+ return `<div class="card" style="display:grid;gap:8px"><h3>${n?'Continue de onde parou':'Comece pela Sala de Vacina'}</h3><p class="lead">${n} de ${L.length} módulos concluídos. Próximo: <b>${esc(nx.titulo)}</b>.</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(n/L.length*100)}%"></i></div><p><a class="btn" href="${modHref(nx)}">Abrir o módulo</a></p></div>`;
+}
+function vInicio(){const L=lights();
+ return `${edbar()}<section class="hero"><p class="eyebrow">MEDIAR · educação permanente e saúde digital na Atenção Primária à Saúde</p><h1>Uma porta entre a prática que conhecemos e o cuidado que podemos construir.</h1><p class="lead">Cada sala tem uma porta. Abra a que você precisa: consulte, aprenda em módulos curtos, jogue em equipe e pergunte a quem responde pela rede. Protótipo para demonstração.</p>${pills()}${perfilNote()}</section>
+ <section aria-label="Planta da UBS"><h2 style="text-align:center;margin-bottom:12px">Abra uma porta</h2>${ubs()}</section>
+ <section>${continueCard()}</section>
+ <section><h2>Quadro de avisos</h2><div class="list" style="margin-top:12px">${getD('avisos').map(a=>`<div>${avisoCard(a)}</div>`).join('')}</div></section>
+ <section class="card" style="display:grid;gap:10px;justify-items:center;text-align:center"><h2>Meu caminho</h2>${ring(L)}<p class="lead">${L.filter(Boolean).length} de 6 salas acesas. Nenhum ranking: só você vê o seu anel, e ele fica neste aparelho.</p><a class="btn ghost" href="#conquistas">Ver minhas conquistas</a></section>${foot()}`;}
+function snippet(t,n=150){t=String(t||'');return esc(t.length>n?t.slice(0,n).trim()+'…':t);}
+/* ---------- cartoes ---------- */
+const parts=s=>String(s).split('||').map(x=>x.trim());
+function cartaoHTML(c,open){
+ let b='';
+ if(c.tipo==='numeros')b=`<div class="ncards">${c.itens.map(it=>{const [v,l,p]=parts(it);return `<div class="ncard" style="--c:var(--${c.cor})"><div class="v">${esc(v)}</div><span>${esc(l)}${pgs(p)}</span></div>`;}).join('')}</div>`;
+ else if(c.tipo==='glossario')b=`<div class="gl">${c.itens.map(it=>{const [t,d,p]=parts(it);return `<div><b>${esc(t)}</b>${esc(d)}${pgs(p)}</div>`;}).join('')}</div>`;
+ else b=`<ol class="steps">${c.itens.map(it=>{const [t,p]=parts(it);return `<li><span>${esc(t)} ${pgs(p)}</span></li>`;}).join('')}</ol>`;
+ return `<details class="cart" style="--c:var(--${c.cor})" ${open?'open':''}><summary>${ico(c.icone,1.9)}<h3>${esc(c.titulo)}</h3></summary><div>${b}</div></details>`;
+}
+function corpus(){
+ const c=[];
+ getD('cartoes').forEach(f=>c.push({tipo:'Cartão',t:f.titulo,x:f.itens.join(' '),r:'vacina'}));
+ getD('mods').forEach(f=>c.push({tipo:'Módulo',t:f.titulo,x:f.min+' '+f.pontos.map(p=>p.t).join(' ')+' '+f.atencao.t+' '+f.desafio.pergunta,r:'vacina-mod-'+f.id}));
+ getD('enigmas').forEach(f=>c.push({tipo:'Jogo',t:f.titulo,x:f.texto+' '+f.pergunta+' '+f.feedback,r:'vacina-jogar'}));
+ getD('avisos').forEach(f=>c.push({tipo:'Aviso',t:f.titulo,x:f.texto,r:'inicio'}));
+ getD('faq').forEach(f=>c.push({tipo:'Dúvida',t:f.pergunta,x:f.resposta,r:'duvidas'}));
+ getD('arquivo').forEach(f=>c.push({tipo:'Arquivo',t:f.titulo,x:(f.orgao||'')+' '+(f.resumo||''),r:'arquivo',q:f.titulo}));
+ Object.entries(MODULOS).forEach(([k,a])=>a.forEach(m=>c.push({tipo:'Módulo em elaboração',t:m.t,x:m.b,r:k})));
+ return c;
+}
+const STOP=new Set(['de','da','do','das','dos','a','o','as','os','e','em','na','no','nas','nos','para','por','com','um','uma','que','se','ao']);
+function vConsulta(){
+ const q=norm(UI.q).trim();let body='';
+ if(q){const all=q.split(/\s+/),sig=all.filter(t=>!STOP.has(t)),toks=sig.length?sig:all;const res=corpus().map(e=>{const h=norm(e.t+' '+e.x),ht=norm(e.t);return {e,s:toks.filter(t=>h.includes(t)).length+(toks.some(t=>ht.includes(t))?.5:0)};}).filter(r=>r.s>=1).sort((a,b)=>b.s-a.s).map(r=>r.e);
+  body=`<h2>${res.length} resultado${res.length===1?'':'s'} para "${esc(UI.q)}"</h2><div class="list">${res.map(e=>`<article class="card"><span class="chip">${esc(e.tipo)}</span><h3 style="margin-top:6px">${esc(e.t)}</h3><p class="src" style="margin-top:3px">${snippet(e.x)}</p><p style="margin-top:8px"><button class="btn sm ghost" data-act="go" data-r="${e.r}" ${e.q?`data-q="${esc(e.q)}"`:''}>Abrir</button></p></article>`).join('')||'<p class="lead">Nada encontrado. Tente outra palavra ou pergunte na sala de Dúvidas.</p>'}</div>`;
+ } else {
+  body=`<h2>Cartões de consulta rápida</h2><p class="lead">Da Sala de Vacina, extraídos do Manual de Rede de Frio, com a página de cada informação.</p><div class="list">${getD('cartoes').map((c,i)=>`<div>${cartaoHTML(c,i<2)}</div>`).join('')}</div><h2 style="margin-top:8px">Módulos em elaboração</h2>${Object.entries(MODULOS).filter(([k])=>k!=='novas').map(([k,a])=>`<div class="card" style="margin-top:10px"><h3>Sala ${ROOMS.find(r=>r.id===k).nome}</h3><ul class="list" style="margin-top:8px">${a.map(m=>`<li><b>${esc(m.t)}</b><br><span class="src">Base técnica: ${esc(m.b)}</span></li>`).join('')}</ul></div>`).join('')}`;}
+ return `${edbar()}<section><p class="eyebrow">Consulta rápida</p><h1>Buscar fichas, normas e dúvidas</h1></section><section><form data-form="busca" class="search" role="search"><label class="sr" for="q2">Buscar</label><input id="q2" name="q" value="${esc(UI.q)}" placeholder="Ex.: queda de energia, MFV, alarme"><button class="btn" type="submit">Buscar</button></form></section><section style="display:grid;gap:12px">${body}</section>${foot()}`;
+}
+/* ---------- arquivo ---------- */
+function arqFiltered(){const f=UI.arq,q=norm(f.q).trim().split(/\s+/).filter(Boolean);
+ return getD('arquivo').filter(a=>(!f.sala||a.sala===f.sala)&&(!f.tipo||a.tipo===f.tipo)&&(!f.status||a.status===f.status)&&q.every(t=>norm(a.titulo+' '+a.orgao+' '+(a.resumo||'')).includes(t)));}
+const SALAS={geral:'Educação permanente e saúde digital',vacina:'Vacina',registro:'Registro',procedimentos:'Procedimentos'};
+function arqItem(a){return `<details class="acc"><summary><span>${esc(a.titulo)}<br><span class="meta" style="margin-top:4px"><span class="chip">${esc(a.tipo)}</span><span class="chip">${esc(a.orgao)}${a.ano?' · '+a.ano:''}</span><span class="chip">${esc(SALAS[a.sala]||a.sala)}</span><span class="chip ${a.status==='a confirmar'?'warn':'ok'}">${esc(a.status)}</span></span></span></summary><div class="body"><p><b>O que muda na prática:</b> ${a.resumo?esc(a.resumo):'<span class="src">A preencher pela responsável técnica.</span>'}</p><p><a class="btn sm ghost" href="${esc(a.link)}" target="_blank" rel="noopener">Abrir o documento oficial ↗</a></p><p class="src">Última conferência: ${esc(a.conferencia||'—')}. O portal guarda o link, não uma cópia do documento.</p></div></details>`;}
+function arqList(){const r=arqFiltered();return `<p class="src" aria-live="polite">${r.length} documento${r.length===1?'':'s'}</p><div class="list" style="margin-top:8px">${r.map(arqItem).join('')||'<p class="lead">Nenhum documento com esses filtros.</p>'}</div>`;}
+function vArquivo(){
+ if(!S.visited.arquivo){S.visited.arquivo=true;save();}
+ const tipos=[...new Set(getD('arquivo').map(a=>a.tipo))].sort();
+ const opt=(v,t,cur)=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(t)}</option>`;
+ return `${edbar()}${salaHead('arquivo','Sala Arquivo','Normas, manuais e notas técnicas, com link para a fonte oficial')}
+ <section class="filters"><label>Buscar<input id="arq-q" data-filter="q" value="${esc(UI.arq.q)}" placeholder="Palavra do título"></label><label>Sala<select data-filter="sala">${opt('','Todas',UI.arq.sala)}${Object.entries(SALAS).map(([k,t])=>opt(k,t,UI.arq.sala)).join('')}</select></label><label>Tipo<select data-filter="tipo">${opt('','Todos',UI.arq.tipo)}${tipos.map(t=>opt(t,t,UI.arq.tipo)).join('')}</select></label><label>Status<select data-filter="status">${opt('','Todos',UI.arq.status)}${['a confirmar','vigente','substituído'].map(t=>opt(t,t,UI.arq.status)).join('')}</select></label></section>
+ <section id="arq-list">${arqList()}</section>${foot()}`;}
+/* ---------- duvidas ---------- */
+function faqCard(f){return `<article class="card"><div class="meta">${f.exemplo?'<span class="tag">Exemplo de formato</span>':''}<span class="chip">${esc(SALAS[f.sala]||f.sala||'Geral')}</span></div><h3 style="margin-top:6px">${esc(f.pergunta)}</h3><p style="margin-top:4px">${esc(f.resposta)}</p><p class="src" style="margin-top:6px">Fonte: ${esc(f.fonte)}${f.respondidoPor?` · Respondido por: ${esc(f.respondidoPor)}${f.data?' · '+esc(f.data):''}`:''}</p></article>`;}
+const RULES=`<div class="rules"><b>Antes de perguntar</b><ul><li>Não serve para urgência. Siga o protocolo da unidade.</li><li>Não envie nome, foto ou dado de paciente.</li><li>Dúvida sobre conduta em caso individual: protocolo municipal e enfermeiro. O canal responde sobre norma e procedimento.</li></ul></div>`;
+function vDuvidas(){
+ const mine=S.perguntas.length?`<section><h2>Minhas perguntas neste navegador</h2><div class="list" style="margin-top:10px">${S.perguntas.slice().reverse().map(p=>`<div class="card"><div class="meta"><span class="chip">${esc(p.tipo)}</span><span class="chip">${esc(SALAS[p.sala]||p.sala)}</span><span class="chip ${p.pub?'ok':'warn'}">${p.pub?'respondida':'aguardando resposta'}</span></div><p style="margin-top:6px">${esc(p.texto)}</p><p class="src">${esc(p.quando)}</p></div>`).join('')}</div></section>`:'';
+ return `${edbar()}${salaHead('duvidas','Sala Dúvidas','Só as respostas aprovadas aparecem aqui. A pergunta original nunca fica pública.')}<section>${RULES}</section><section><a class="btn" href="#perguntar">Fazer uma pergunta</a></section><section><h2>Dúvidas frequentes</h2><div class="list" style="margin-top:10px">${getD('faq').map(f=>`<div>${faqCard(f)}</div>`).join('')}</div></section>${mine}${foot()}`;}
+function vPerguntar(){
+ const p=UI.prefill||{};UI.prefill=null;
+ if(UI.msg==='enviada'){UI.msg='';return `${edbar()}<section class="card" style="display:grid;gap:10px"><h1>Pergunta enviada</h1><p class="lead">No site final, a pergunta chega às responsáveis técnicas, e só a resposta aprovada é publicada. No protótipo, ela fica apenas neste navegador.</p><p><a class="btn" href="#duvidas">Voltar às Dúvidas</a></p></section>${foot()}`;}
+ const sel=(a,cur)=>a.map(([v,t])=>`<option value="${esc(v)}" ${cur===v?'selected':''}>${esc(t)}</option>`).join('');
+ const cfg=getCfg();
+ if(okUrl(cfg.formPerguntas))return `${edbar()}<section><p class="eyebrow">Sala Dúvidas</p><h1>Fazer uma pergunta</h1></section><section>${RULES}</section><section class="card" style="display:grid;gap:10px"><p class="lead">A pergunta é enviada pelo formulário da equipe e chega às responsáveis técnicas. Só a resposta aprovada é publicada aqui, em Dúvidas frequentes.</p><p><a class="btn" href="${esc(cfg.formPerguntas)}" target="_blank" rel="noopener">Abrir o formulário de perguntas ↗</a></p></section>${foot()}`;
+ return `${edbar()}<section><p class="eyebrow">Sala Dúvidas</p><h1>Fazer uma pergunta</h1></section><section>${RULES}</section><section><form data-form="perguntar" class="ed" style="display:grid;gap:12px"><label>Tipo<select name="tipo">${sel([['dúvida de norma','Dúvida de norma'],['dúvida de sistema','Dúvida de sistema'],['sugestão de tema','Sugestão de tema'],['problema na sala','Problema na sala']],p.tipo)}</select></label><label>Sala<select name="sala">${sel(Object.entries(SALAS),p.sala||'vacina')}</select></label><label>Sua pergunta<textarea name="texto" maxlength="600" required>${esc(p.texto||'')}</textarea></label><label>Nome (opcional)<input name="nome" autocomplete="off" placeholder="Pode deixar em branco"></label><label style="display:flex;gap:10px;align-items:flex-start;color:var(--fg)"><input type="checkbox" name="ok" required style="width:auto;margin-top:5px">Li as regras: não é urgência e não contém dado de paciente.</label><div id="form-msg" class="note" hidden></div><div><button class="btn" type="submit">Enviar pergunta</button></div></form></section>${foot()}`;}
+/* ---------- escuta / painel / conquistas ---------- */
+function vEscuta(){
+ const cfg=getCfg();
+ if(okUrl(cfg.formEscuta))return `${edbar()}<section><p class="eyebrow">Escuta da equipe</p><h1>O que você quer ver primeiro?</h1><p class="lead">Questionário anônimo, sem nome e sem dado de paciente. A educação permanente começa pelo problema que a equipe vive.</p></section><section class="card" style="display:grid;gap:10px"><p><a class="btn" href="${esc(cfg.formEscuta)}" target="_blank" rel="noopener">Responder ao questionário ↗</a></p></section>${foot()}`;
+ if(UI.msg==='escuta'){UI.msg='';return `${edbar()}<section class="card" style="display:grid;gap:10px"><h1>Obrigada por responder</h1><p class="lead">Suas respostas orientam quais temas entram primeiro. No protótipo, elas ficam só neste navegador.</p><p><a class="btn" href="#inicio">Voltar ao início</a></p></section>${foot()}`;}
+ return `${edbar()}<section><p class="eyebrow">Escuta da equipe</p><h1>O que você quer ver primeiro?</h1><p class="lead">Questionário anônimo, sem nome e sem dado de paciente. A educação permanente começa pelo problema que a equipe vive.</p></section><section><form data-form="escuta" class="ed" style="display:grid;gap:14px"><label>Momento<select name="momento"><option>Antes do piloto</option><option>Depois do piloto</option></select></label><label>Categoria profissional<select name="cat"><option>Técnico(a) de enfermagem</option><option>Enfermeiro(a)</option><option>Outro profissional da APS</option></select></label><fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:10px 14px"><legend style="font-weight:900;padding:0 6px">Temas que gostaria de ver primeiro</legend><div style="display:grid;gap:6px">${TEMAS.map(t=>`<label style="display:flex;gap:10px;align-items:flex-start;color:var(--fg)"><input type="checkbox" name="tema" value="${esc(t)}" style="width:auto;margin-top:5px">${esc(t)}</label>`).join('')}</div></fieldset><label>Maior dificuldade no seu trabalho (sem identificar pacientes)<textarea name="dif" maxlength="500"></textarea></label><fieldset style="border:1.5px solid var(--line);border-radius:12px;padding:10px 14px"><legend style="font-weight:900;padding:0 6px">Como prefere aprender</legend><div style="display:grid;gap:6px">${['Lição curta no celular','Jogo','Consulta rápida','Vídeo','Roda de conversa'].map(t=>`<label style="display:flex;gap:10px;align-items:flex-start;color:var(--fg)"><input type="checkbox" name="pref" value="${t}" style="width:auto;margin-top:5px">${t}</label>`).join('')}</div></fieldset><div><button class="btn" type="submit">Enviar respostas</button></div></form></section>${foot()}`;}
+const DEMO_TEMAS=[4,12,6,3,5,5,9,7,8,4,3,2,3];
+function vPainel(){
+ const local={};S.escuta.forEach(e=>(e.temas||[]).forEach(t=>local[t]=(local[t]||0)+1));
+ const rows=TEMAS.map((t,i)=>({t,n:DEMO_TEMAS[i]+(local[t]||0)})).sort((a,b)=>b.n-a.n);const max=Math.max(...rows.map(r=>r.n),1);
+ const porSala={};S.perguntas.forEach(p=>porSala[p.sala]=(porSala[p.sala]||0)+1);
+ const antes=S.escuta.filter(e=>e.momento==='Antes do piloto').length,depois=S.escuta.filter(e=>e.momento==='Depois do piloto').length;
+ return `${edbar()}<section><p class="eyebrow">Painel da gestão</p><h1>Necessidades da equipe</h1><div class="note" style="margin-top:10px"><b>Dados fictícios de demonstração.</b> As barras somam números inventados para mostrar o painel com as respostas reais enviadas neste navegador. Nada aqui representa uma equipe de verdade.</div></section>
+ <section class="grid2"><div class="card"><h3>Neste navegador</h3><ul class="list" style="margin-top:8px"><li>Respostas da escuta: <b>${S.escuta.length}</b> (antes: ${antes}, depois: ${depois})</li><li>Perguntas enviadas: <b>${S.perguntas.length}</b></li><li>Módulos da trilha concluídos: <b>${modsDone()}</b> de ${getD('mods').length}</li><li>Escape room concluído: <b>${S.jogo.done?'sim':'não'}</b></li></ul></div><div class="card"><h3>Perguntas por sala</h3><ul class="list" style="margin-top:8px">${Object.keys(porSala).length?Object.entries(porSala).map(([k,n])=>`<li>${esc(SALAS[k]||k)}: <b>${n}</b></li>`).join(''):'<li class="src">Nenhuma pergunta enviada ainda.</li>'}</ul></div></section>
+ <section class="card"><h2>Temas mais pedidos</h2><div style="display:grid;gap:8px;margin-top:12px">${rows.map(r=>`<div class="bar"><span>${esc(r.t)}</span><span class="t"><i style="width:${Math.round(r.n/max*100)}%"></i></span><b>${r.n}</b></div>`).join('')}</div></section>${foot()}`;}
+function vConquistas(){const L=lights();
+ const st=[`Arquivo: ${L[0]?'visitado':'visite o Arquivo para acender'}`,'Registro: sala em elaboração','Procedimentos: sala em elaboração',`Vacina: ${L[3]?'trilha concluída':`${modsDone()} de ${getD('mods').length} módulos concluídos`}`,`Dúvidas: ${L[4]?'primeira pergunta enviada':'envie uma pergunta'}`,`Novas salas: ${L[5]?'tema sugerido':'sugira um tema novo'}`];
+ return `${edbar()}<section><p class="eyebrow">Minhas conquistas</p><h1>O anel mostra o seu caminho</h1><p class="lead">Cada sala acende o segmento da sua cor. Sem ranking: só você vê, e o anel fica neste aparelho.</p></section><section class="card" style="display:grid;gap:14px;justify-items:center">${ring(L)}<ul class="list" style="width:100%">${st.map((t,i)=>`<li style="display:flex;gap:10px;align-items:center"><i style="width:14px;height:14px;border-radius:4px;background:${L[i]?COL[i]:'var(--off)'};display:block;flex:none"></i>${esc(t)}</li>`).join('')}</ul><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn ghost" data-act="toggle-demo">${S.demoAll?'Voltar ao meu progresso':'Ver como fica completo (demonstração)'}</button><button class="btn ghost" data-act="reset-prog">Zerar meu progresso</button></div></section>${foot()}`;}
+function vEmElab(id){
+ const r=ROOMS.find(x=>x.id===id),m=MODULOS[id]||[];
+ return `${edbar()}<div class="sala" style="--c:var(--${r.cor})">${salaHead(id,'Sala '+r.nome,id==='novas'?'Em obras: temas pedidos pela equipe':'Em elaboração')}<div class="sala-b"><p class="lead">${id==='novas'?'Estes temas aparecem aqui conforme a equipe pede. A escuta e as perguntas definem a ordem.':'Esta sala ainda não tem fichas nem lições. Os módulos e as fontes abaixo vêm da proposta do projeto.'}</p><ul class="list">${m.map(x=>`<li class="card" style="display:grid;gap:8px"><b>${esc(x.t)}</b><span class="src">Base técnica: ${esc(x.b)}</span><span><button class="btn sm ghost" data-act="want" data-t="${esc(x.t)}">Quero este tema primeiro</button></span></li>`).join('')}</ul>${id!=='novas'?`<p><button class="btn ghost" data-act="go" data-r="arquivo" data-sala="${id}">Ver os documentos desta sala no Arquivo</button></p>`:''}</div></div>${foot()}`;}
+function vSobre(){return `${edbar()}<section><p class="eyebrow">Sobre este protótipo</p><h1>O que é real e o que ainda falta</h1></section>
+ <section class="card autoria-card" style="display:grid;gap:10px"><h3>Autoria e créditos</h3><p><b>Idealização e autoria:</b> ${esc(AUTORIA.nome)}.</p><div><b>Vínculos acadêmicos:</b><ul class="list" style="margin-top:4px">${AUTORIA.vinculos.map(v=>`<li>${esc(v)}</li>`).join('')}</ul></div><p><b>Contato:</b> ${AUTORIA.contatos.map(c=>`<a href="mailto:${esc(c)}">${esc(c)}</a>`).join(' · ')}</p><p>${esc(AUTORIA.ia)}</p><p>A autoria vale para a ideia, a marca MEDIAR, o desenho do portal e a adaptação do conteúdo. O texto do Manual de Rede de Frio continua sendo do Ministério da Saúde, citado com a página. Projeto de autoria individual, ainda sem validação da gestão municipal de saúde.</p><p class="src">© ${AUTORIA.ano} ${esc(AUTORIA.nome)}. Todos os direitos reservados.</p></section>
+ <section class="card" style="display:grid;gap:10px"><h3>O que já é real</h3><ul class="list"><li>A estrutura do portal: portas, salas, busca, Arquivo, Dúvidas, escuta, painel, anel de progresso e modo edição.</li><li><b>Sala de Vacina.</b> Os sete módulos, os cartões e o jogo foram escritos a partir do texto do Manual de Rede de Frio do PNI (6ª ed., 2025), lido no PDF enviado, com a página de cada informação (numeração impressa).</li><li>O Arquivo: as referências da proposta, com os links dos documentos oficiais.</li><li>Dois avisos: as Portarias GM/MS nº 8.284/2025 e nº 3.232/2024, conferidas em trechos.</li></ul></section>
+ <section class="card" style="display:grid;gap:10px"><h3>O que ainda falta</h3><ul class="list"><li><b>Conferência técnica.</b> Pendente. Quem confere é a responsável da CAF ou da imunização.</li><li><b>Outros documentos.</b> A Nota Técnica nº 351/2025, citada pelo manual para excursões, não foi lida. Os formulários e fluxos do município também não.</li><li><b>Outras salas.</b> Registro e Procedimentos estão em elaboração. Falta ler os manuais indicados em cada uma.</li><li><b>Painel.</b> As barras usam números fictícios, somados às respostas deste navegador.</li></ul></section>
+ <section class="card" style="display:grid;gap:10px"><h3>Limites do protótipo</h3><ul class="list"><li>Tudo o que você digita (perguntas, escuta, edições) fica só neste navegador.</li><li>O modo edição não tem senha. No site final, só as responsáveis editam, pela planilha. As ilustrações são fixas: o modo edição muda os textos e as perguntas.</li><li>Nesta página de demonstração, sem internet o portal não abre. O pacote do site já vem preparado para ser instalado no celular e abrir sem internet depois de hospedado em endereço seguro (https).</li></ul></section>${foot()}`;}
+
+/* ---------- salas ---------- */
+const ROOMCOL={arquivo:'teal',registro:'blue',procedimentos:'purple',vacina:'orange',duvidas:'magenta',novas:'green'};
+function salaHead(id,titulo,sub){return `<div class="sala-h" style="--c:var(--${ROOMCOL[id]||'teal'})"><div class="txt"><p class="eyebrow-w">Você abriu a porta</p><h1>${esc(titulo)}</h1><small>${esc(sub)}</small></div><div class="hero-door" aria-hidden="true"><span class="in">${ico(id,1.9)}</span><span class="leaf"></span></div></div>`;}
+function tabs(cur){const T=[['consultar','vacina','Consultar'],['aprender','vacina-aprender','Aprender'],['jogar','vacina-jogar','Jogar'],['perguntar','vacina-perguntar','Perguntar']];return `<nav class="tabs" aria-label="Seções da sala">${T.map(([k,h,t])=>`<a href="#${h}" ${cur===k?'aria-current="page"':''}>${t}</a>`).join('')}</nav>`;}
+function opts(o,name,sel,locked,right,wrongSel){return `<div class="list" role="radiogroup">${o.map((t,i)=>{const n=i+1;let c='opt';if(sel===n)c+=' sel';if(locked&&right===n)c+=' right';if(wrongSel===n)c+=' wrong';return `<label class="${c}"><input type="radio" name="${name}" value="${n}" ${sel===n?'checked':''} ${locked?'disabled':''}><span>${esc(t)}</span></label>`;}).join('')}</div>`;}
+function vVacina(tab){
+ let b='';
+ if(tab==='consultar')b=`<div class="note info">${esc(AVISO_FONTE)}</div><div class="list">${getD('cartoes').map((c,i)=>`<div>${cartaoHTML(c,i<2)}</div>`).join('')}</div><h2>Outros módulos da sala (em elaboração)</h2><ul class="list">${MODULOS.vacina.map(m=>`<li class="card"><b>${esc(m.t)}</b><br><span class="src">Base técnica: ${esc(m.b)}</span></li>`).join('')}</ul>`;
+ else if(tab==='aprender')b=vAprender();
+ else if(tab==='jogar')b=vJogo();
+ else b=`<p class="lead">Dúvidas desta sala, respondidas por quem responde pela rede.</p><div class="list">${getD('faq').filter(f=>f.sala==='vacina').map(f=>`<div>${faqCard(f)}</div>`).join('')||'<p class="lead">Ainda não há respostas publicadas para esta sala.</p>'}</div>${RULES}<p><a class="btn" href="#perguntar">Fazer uma pergunta</a></p>`;
+ return `${edbar()}<div class="sala" style="--c:var(--orange)">${salaHead('vacina','Sala de Vacina','Cartões de consulta, trilha em sete estações, jogo e perguntas')}${tabs(tab)}<div class="sala-b">${b}</div></div>${foot()}`;}
+function vAprender(){
+ const L=getD('mods'),n=modsDone();
+ return `<p class="lead">Sete estações, uma por assunto do manual. Em cada uma: um minuto de leitura, uma ilustração para mexer, os pontos do manual com a página e um desafio.</p>
+ <div><div class="prog" aria-hidden="true"><i style="width:${Math.round(n/L.length*100)}%"></i></div><p class="src" style="margin-top:4px">${n} de ${L.length} estações concluídas</p></div>
+ <div class="pathmap">${L.map((m,i)=>{const d=S.mods[m.id]&&S.mods[m.id].ok;return `<a class="st${d?' done':''}" style="--c:var(--${m.cor})" href="${modHref(m)}"><span class="num">${d?'✓':i+1}</span><span><b>${ico(m.icone).replace('<svg ','<svg class="mi" ')}${esc(m.titulo)}</b><small>${d?'Concluída':'A fazer'}</small></span><span class="go" aria-hidden="true">›</span></a>`;}).join('')}</div>
+ ${S.trilha.done?`<div class="note info"><b>Trilha concluída.</b> O segmento laranja do seu anel acendeu. Agora jogue o "Plantão na Sala de Vacina" com a equipe.<p style="margin-top:8px"><a class="btn sm" href="#vacina-jogar">Ir para o jogo</a> <a class="btn sm ghost" href="#conquistas">Ver meu anel</a></p></div>`:''}`;}
+/* ---------- ilustrações ---------- */
+const zf=(c,p)=>`style="fill:color-mix(in srgb,var(--${c}) ${p}%,var(--surface))"`;
+function vizFaixa(){
+ const x=t=>20+t*32;
+ const ticks=[[2,'2'],[3,'3'],[5,'5'],[7,'7'],[8,'8']].map(([t,l])=>`<path d="M${x(t)} 80v6" stroke="currentColor" stroke-width="1.5"/><text x="${x(t)}" y="104" text-anchor="middle" font-size="16" font-weight="700">${l}</text>`).join('');
+ return `<div class="viz"><h3>A escala de temperatura (°C)</h3><svg viewBox="0 0 360 170" role="img" aria-label="Escala de 0 a 10 graus. Faixa de armazenamento de 2 a 8 graus. Alarme programado entre 3 e 7 graus. Set point desejável de 5 graus.">
+ <path d="M${x(2)} 46v-6H${x(8)}v6" fill="none" stroke="currentColor" stroke-width="2"/><text x="${x(5)}" y="30" text-anchor="middle" font-size="16" font-weight="900">Armazenamento: 2 a 8 °C</text>
+ <rect x="${x(0)}" y="52" width="${x(2)-x(0)}" height="28" rx="6" ${zf('blue',45)}/><rect x="${x(2)}" y="52" width="${x(3)-x(2)}" height="28" ${zf('warn',45)}/><rect x="${x(3)}" y="52" width="${x(7)-x(3)}" height="28" ${zf('ok',45)}/><rect x="${x(7)}" y="52" width="${x(8)-x(7)}" height="28" ${zf('warn',45)}/><rect x="${x(8)}" y="52" width="${x(10)-x(8)}" height="28" rx="6" ${zf('bad',45)}/>
+ <text x="${x(1)}" y="72" text-anchor="middle" font-size="16" font-weight="700">fora</text><text x="${x(5)}" y="72" text-anchor="middle" font-size="16" font-weight="900">dentro do alarme</text><text x="${x(9)}" y="72" text-anchor="middle" font-size="16" font-weight="700">fora</text>
+ ${ticks}
+ <path d="M${x(5)} 76l-5 -8h10z" style="fill:var(--head)" transform="translate(0 14)"/><text x="${x(5)}" y="124" text-anchor="middle" font-size="16">set point desejável</text>
+ <path d="M${x(3)} 134v6H${x(7)}v-6" fill="none" stroke="currentColor" stroke-width="2"/><text x="${x(5)}" y="162" text-anchor="middle" font-size="16" font-weight="900">Alarme programado: 3 a 7 °C</text></svg>
+ <div class="legend"><span><i style="background:color-mix(in srgb,var(--ok) 55%,var(--surface))"></i>dentro da faixa e do alarme</span><span><i style="background:color-mix(in srgb,var(--warn) 55%,var(--surface))"></i>margem de segurança</span><span><i style="background:color-mix(in srgb,var(--bad) 55%,var(--surface))"></i>fora da faixa</span></div></div>`;}
+const HUNT=[
+ {id:'sol',x:16.7,y:18.5,t:'Sol direto sobre a câmara',d:'A câmara deve ficar longe da luz solar direta, em local ventilado.',p:'66'},
+ {id:'mapa',x:26.4,y:61.5,t:'Sem mapa de monitoramento',d:'A temperatura é checada e registrada diariamente no mapa de monitoramento, no mínimo duas vezes ao dia, e a câmara tem um mapa ilustrativo do que guarda.',p:'67'},
+ {id:'porta',x:51.7,y:50,t:'Porta entreaberta',d:'A cada abertura, confira se a porta fechou direito.',p:'66'},
+ {id:'bebida',x:72.8,y:53.8,t:'Bebida e lanche na câmara',d:'Guardar vacinas junto de alimentos, bebidas ou medicamentos está entre as falhas mais comuns. A câmara é de uso exclusivo para imunobiológicos.',p:'30,66'},
+ {id:'folga',x:91,y:75,t:'Encostada na parede, sem 15 cm de folga',d:'Deixe no mínimo 15 cm de espaço ao redor da câmara.',p:'66'}];
+function cenaCamara(){
+ const vial=(x,y,k)=>`<rect x="${x}" y="${y}" width="12" height="20" rx="2" fill="${COL[k%6]}"/><rect x="${x+2}" y="${y-4}" width="8" height="5" rx="1.5" style="fill:var(--head)"/>`;
+ let v='';for(let k=0;k<5;k++){v+=vial(212+k*20,90,k);v+=vial(212+k*20,172,k+2);}
+ return `<svg viewBox="0 0 360 260" role="img" aria-label="Cena de uma sala de vacina: uma janela com sol batendo na parede, uma prancheta vazia, uma câmara refrigerada com a porta entreaberta e encostada na parede lateral, com uma bebida e um lanche numa prateleira. Quem não enxerga a imagem pode usar o botão Revelar os 5 problemas.">
+ <rect width="360" height="260" ${zf('blue',9)}/><rect y="226" width="360" height="34" ${zf('head',16)}/><rect x="330" width="30" height="226" ${zf('head',22)}/>
+ <polygon points="40,76 84,76 196,168 196,226 150,226" fill="#FFC83D" opacity=".2"/>
+ <rect x="22" y="18" width="76" height="58" rx="3" fill="#CFE8F5" style="stroke:var(--head);stroke-width:3"/><path d="M60 18v58M22 47h76" style="stroke:var(--head);stroke-width:2"/>
+ <circle cx="40" cy="36" r="9" fill="#FFC83D"/><path d="M40 20v4M40 48v4M24 36h4M52 36h4M29 25l3 3M51 25l-3 3" stroke="#FFC83D" stroke-width="2" stroke-linecap="round"/>
+ <rect x="70" y="128" width="50" height="64" rx="4" style="fill:var(--surface);stroke:var(--head);stroke-width:2.5"/><rect x="86" y="122" width="18" height="10" rx="2" style="fill:var(--head)"/><path d="M80 148h30M80 160h30M80 172h30" style="stroke:var(--line);stroke-width:2;stroke-dasharray:2 5"/>
+ <rect x="196" y="44" width="130" height="184" rx="6" style="fill:var(--surface2);stroke:var(--head);stroke-width:4"/>
+ <rect x="204" y="76" width="114" height="144" rx="3" ${zf('blue',12)} stroke="var(--line)" stroke-width="1.5"/>
+ <rect x="212" y="50" width="64" height="20" rx="3" fill="#0E3B4F"/><text x="244" y="65" text-anchor="middle" font-size="14" font-weight="900" style="fill:#9BE7B1">+5,2 °C</text>
+ <path d="M204 112h114M204 152h114M204 192h114" style="stroke:var(--head);stroke-width:2.5"/>${v}
+ <rect x="232" y="124" width="14" height="28" rx="3" fill="#B03A64"/><rect x="236" y="114" width="6" height="10" fill="#B03A64"/><rect x="235" y="111" width="8" height="4" rx="1" style="fill:var(--head)"/><rect x="232" y="134" width="14" height="8" fill="#fff" opacity=".8"/>
+ <polygon points="256,152 292,152 274,128" fill="#E9B44C" stroke="#8B5E00" stroke-width="2"/><path d="M262 146h24" stroke="#8B5E00" stroke-width="2"/>
+ <polygon points="196,44 178,58 178,214 196,228" style="fill:var(--surface);stroke:var(--head);stroke-width:3"/><rect x="181" y="122" width="4" height="36" rx="2" style="fill:var(--head)"/></svg>`;}
+function vizCamara(){
+ const found=S.hunt||[],n=found.length;
+ const marks=HUNT.filter(h=>found.includes(h.id)).map(h=>`<span class="hs found" style="left:${h.x}%;top:${h.y}%" aria-hidden="true">✓</span>`).join('');
+ return `<div class="viz"><h3>Ache os 5 problemas nesta sala de vacina</h3><p class="sub">Toque na imagem onde achar que algo está errado. Sem pontos e sem tempo: cada achado mostra a página do manual.</p>
+ <div class="hunt">${cenaCamara()}<button class="hunt-pad" data-act="hunt-tap" aria-label="Área da imagem: toque onde há um problema"></button>${marks}</div>
+ <p class="hs-note" id="hunt-msg" role="status" aria-live="polite">${UI.huntMsg?esc(UI.huntMsg):(n===HUNT.length?'Você encontrou os 5 problemas.':'')}</p>
+ <p class="src"><b>${n} de ${HUNT.length}</b> encontrados</p>
+ ${n?`<ul class="list">${HUNT.filter(h=>found.includes(h.id)).map(h=>`<li class="card"><b>${esc(h.t)}</b> ${pgs(h.p)}<br>${esc(h.d)}</li>`).join('')}</ul>`:''}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm ghost" data-act="hunt-all">Revelar os 5 problemas</button>${n?'<button class="btn sm ghost" data-act="hunt-reset">Recomeçar</button>':''}</div></div>`;}
+function tempZone(t){
+ if(t<2)return {c:'z-cold',h:'Abaixo de 2 °C',x:'Fora da faixa de armazenamento. É uma possível excursão de temperatura: siga o fluxo do módulo 5.',p:'29,31'};
+ if(t<3)return {c:'z-edge',h:'Entre 2 e 3 °C',x:'Ainda dentro da faixa de 2 a 8 °C, mas abaixo do limite do alarme (3 °C). A margem de segurança existe para avisar antes de a temperatura sair da faixa.',p:'61'};
+ if(t<=7)return {c:'z-safe',h:'Entre 3 e 7 °C',x:'Dentro da faixa e dentro do alarme. Registre no mapa de monitoramento.',p:'61,67'};
+ if(t<=8)return {c:'z-edge',h:'Entre 7 e 8 °C',x:'Ainda dentro da faixa de 2 a 8 °C, mas acima do limite do alarme (7 °C). Numa queda de energia, aproximar-se de +7 °C é o sinal para transferir os imunobiológicos (módulo 4).',p:'61,119'};
+ return {c:'z-hot',h:'Acima de 8 °C',x:'Fora da faixa de armazenamento. É uma possível excursão de temperatura: siga o fluxo do módulo 5.',p:'29,31'};}
+const fmt=t=>t.toFixed(1).replace('.',',');
+function tempOut(){const z=tempZone(UI.temp);return `<div class="zone ${z.c}"><p class="big" style="font-size:36px">${fmt(UI.temp)} °C</p><p style="margin-top:6px"><b>${z.h}.</b> ${esc(z.x)} ${pgs(z.p)}</p></div>`;}
+function vizRegistro(m){
+ return `<div class="viz"><h3>O dia de registro</h3><svg viewBox="0 0 360 150" role="img" aria-label="Linha do dia com duas leituras obrigatórias: no início e no final da jornada.">
+ <path d="M44 56H316" style="stroke:var(--line);stroke-width:4" stroke-dasharray="2 8" stroke-linecap="round"/>
+ <circle cx="44" cy="56" r="16" style="fill:var(--c)"/><text x="44" y="62" text-anchor="middle" font-size="17" font-weight="900" style="fill:#fff">1</text>
+ <circle cx="316" cy="56" r="16" style="fill:var(--c)"/><text x="316" y="62" text-anchor="middle" font-size="17" font-weight="900" style="fill:#fff">2</text>
+ <text x="180" y="30" text-anchor="middle" font-size="16">na caixa térmica do dia:</text><text x="180" y="86" text-anchor="middle" font-size="16" font-weight="700">ler de hora em hora</text>
+ <text x="14" y="112" font-size="16" font-weight="900">Início da jornada</text><text x="14" y="134" font-size="16">checar e registrar</text>
+ <text x="346" y="112" text-anchor="end" font-size="16" font-weight="900">Final da jornada</text><text x="346" y="134" text-anchor="end" font-size="16">checar e registrar</text></svg>
+ <p class="src">No final da jornada, conferir também porta, alarmes e energia (p. 67). Mapa de monitoramento: duas leituras no mínimo (p. 67). Caixa térmica de uso diário: leitura preferencialmente a cada hora (p. 58).</p></div>
+ <div class="viz"><h3>Simulador: leia o visor</h3><p class="sub">Arraste e veja o que a faixa do manual diz para cada leitura.</p><label for="temp-r" class="sr">Temperatura lida no visor, em graus Celsius</label><input id="temp-r" type="range" min="0" max="10" step="0.1" value="${UI.temp}" data-live="temp" style="width:100%" aria-valuetext="${fmt(UI.temp)} graus"><div id="temp-out" role="status" aria-live="polite" style="margin-top:8px">${tempOut()}</div><p class="src" style="margin-top:8px">Simulador didático das faixas do manual. Em um caso real, siga o protocolo da unidade e avise o enfermeiro.</p></div>`;}
+const CHK=[
+ ['Contato de mais de uma pessoa da unidade, da concessionária de energia e da empresa de manutenção dos equipamentos e do gerador','118'],
+ ['Telefone do responsável técnico, inclusive para fins de semana, feriados e noite','118'],
+ ['Aviso NÃO DESLIGAR na chave do circuito da Rede de Frio, no quadro de distribuição','119'],
+ ['Bobinas reutilizáveis congeladas, em quantidade suficiente','119'],
+ ['Caixas térmicas em quantidade suficiente, dimensionadas pelo mês de maior armazenamento','119'],
+ ['Datalogger de backup externo, para monitorar se o visor apagar','118'],
+ ['Outro equipamento adequado ou unidade mais próxima definidos para receber os imunobiológicos','119'],
+ ['Equipe treinada, plano testado e revisado (no mínimo uma vez por ano)','120']];
+function vizEnergia(m){
+ const c3=getD('cartoes').find(c=>c.id==='c3'),ck=S.checks.energia||{},nOk=CHK.filter((_,i)=>ck[i]).length;
+ return `<div class="viz"><h3>Passo a passo da queda de energia</h3><div class="callout info" style="margin-bottom:10px">${ico('info')}<div><b>Gatilho para transferir</b>A energia não voltou, ou a temperatura se aproximou de +7 °C. ${pgs('119')}</div></div>
+ <ol class="steps">${c3?c3.itens.map(it=>{const [t,p]=parts(it);return `<li><span>${esc(t)} ${pgs(p)}</span></li>`;}).join(''):''}</ol></div>
+ <div class="viz"><h3>Antes da crise: a sua unidade está pronta?</h3><p class="sub">Um lembrete para conferir na sala de verdade. Marcar aqui não substitui conferir lá.</p><div class="prog" aria-hidden="true"><i style="width:${Math.round(nOk/CHK.length*100)}%"></i></div><p class="src" style="margin:4px 0 10px">${nOk} de ${CHK.length} conferidos</p>
+ <div class="chk">${CHK.map(([t,p],i)=>`<label class="${ck[i]?'on':''}"><input type="checkbox" data-chk="${i}" ${ck[i]?'checked':''}><span>${esc(t)} ${pgs(p)}</span></label>`).join('')}</div></div>`;}
+const MFV_A=[238,243,245],MFV_B=[46,60,68];
+function mfvCol(t){return 'rgb('+MFV_A.map((a,i)=>Math.round(a+(MFV_B[i]-a)*t/100)).join(',')+')';}
+function mfvOut(){
+ const t=UI.mfv,sq=mfvCol(t),ci=mfvCol(50);
+ const rel=t<50?'mais clara':t===50?'igual':'mais escura',ok=t<50;
+ return `<svg viewBox="0 0 220 100" role="img" aria-label="Monitor de frasco: círculo externo e quadrado central. O quadrado está ${rel} que o círculo." style="max-width:260px;margin:0 auto"><circle cx="110" cy="50" r="40" style="fill:${ci};stroke:var(--head);stroke-width:2"/><rect x="92" y="32" width="36" height="36" style="fill:${sq};stroke:rgba(14,59,79,.45);stroke-width:1"/></svg>
+ <div class="zone ${ok?'z-safe':'z-hot'}" style="margin-top:8px"><p><b>O quadrado central está ${rel} que o círculo externo.</b></p><p style="margin-top:4px">${ok?'A vacina ainda pode ser utilizada.':'A vacina foi comprometida pela exposição ao calor e deve ser descartada.'} ${pgs('32')}</p><p class="src" style="margin-top:6px">Sempre que uma alteração crítica no MFV for identificada, comunique imediatamente o responsável pela avaliação de ocorrências ou o responsável técnico da Central da Rede de Frio.</p></div>`;}
+function vizExcursao(){
+ const F=[['Percebeu uma variação fora do intervalo recomendado pelo fabricante? É uma possível excursão.','29'],['Segregar e identificar de forma clara os imunobiológicos envolvidos.','31'],['Manter sob a temperatura de conservação recomendada, até a decisão de liberação ou descarte.','31'],['Notificar às Coordenações Estaduais de Imunização, pelo formulário oficial do Ministério da Saúde.','30']];
+ return `<div class="viz"><h3>O fluxo da excursão</h3><div class="flow">${F.map(([t,p])=>`<div><span>${esc(t)} ${pgs(p)}</span></div>`).join('')}</div></div>
+ <div class="viz"><h3>Monitor de frasco (MFV)</h3><p class="sub">Arraste o calor acumulado. O quadrado central escurece com o tempo de exposição.</p><label for="mfv-r" class="sr">Calor acumulado, de 0 a 100</label><input id="mfv-r" type="range" min="0" max="100" step="1" value="${UI.mfv}" data-live="mfv" style="width:100%"><div id="mfv-out" role="status" aria-live="polite">${mfvOut()}</div><p class="src" style="margin-top:8px">Ilustração didática: os tons reais variam. Compare sempre o quadrado com o círculo do próprio monitor.</p></div>`;}
+function vizCaixa(){
+ const vials=[136,155,193,212].map((x,k)=>`<rect x="${x}" y="124" width="13" height="30" rx="2" fill="${COL[k+1]}"/><rect x="${x+2}" y="119" width="9" height="6" rx="1.5" style="fill:var(--head)"/>`).join('');
+ const mk=(n,x,y)=>`<circle cx="${x}" cy="${y}" r="11.5" style="fill:var(--head)"/><text x="${x}" y="${y+5.5}" text-anchor="middle" font-size="16" font-weight="900" style="fill:var(--surface)">${n}</text>`;
+ const ld=(x1,y,x2)=>`<path d="M${x1} ${y}H${x2}" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3"/>`;
+ const amb=['Manter as bobinas no congelador pelo período mínimo indicado pelo fabricante.','Definir a quantidade de bobinas conforme o tamanho da caixa e a quantidade de imunobiológico.','Retirar as bobinas do freezer.','Deixá-las sobre a superfície até a névoa desaparecer, monitorando uma bobina com termômetro de cabo extensor até chegar a 0 °C.','Com a névoa desfeita e o 0 °C confirmado, secar e acondicionar nas caixas térmicas.'];
+ return `<div class="viz"><h3>A caixa térmica por dentro</h3><svg viewBox="0 0 360 236" role="img" aria-label="Corte de uma caixa térmica: bobinas ambientadas no fundo, nas laterais e sob a tampa, uma barreira entre as bobinas e as vacinas, as vacinas no centro e o sensor do termômetro no meio da caixa.">
+ <rect x="56" y="34" width="248" height="20" rx="6" ${zf('head',70)}/><rect x="64" y="54" width="232" height="156" rx="10" style="fill:var(--surface2);stroke:var(--head);stroke-width:4"/><rect x="80" y="70" width="200" height="128" rx="4" style="fill:var(--surface)"/>
+ <g fill="#7DB8E6" stroke="#2563A8" stroke-width="1.5"><rect x="84" y="74" width="14" height="120" rx="3"/><rect x="262" y="74" width="14" height="120" rx="3"/><rect x="84" y="74" width="192" height="12" rx="3"/><rect x="84" y="182" width="192" height="12" rx="3"/></g>
+ <path d="M102 90H258V178H102Z" fill="none" style="stroke:var(--warn);stroke-width:3;stroke-dasharray:6 4"/><rect x="126" y="108" width="108" height="62" rx="4" fill="none" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 3"/>${vials}
+ <path d="M180 140V96Q180 38 250 22" fill="none" style="stroke:var(--head);stroke-width:2.5"/><circle cx="180" cy="140" r="5" fill="#D93B30" stroke="#fff" stroke-width="1.5"/><rect x="250" y="6" width="64" height="26" rx="4" fill="#0E3B4F"/><text x="282" y="25" text-anchor="middle" font-size="16" font-weight="900" style="fill:#9BE7B1">°C</text>
+ ${ld(304,44,320)}${mk(5,330,44)}${ld(276,100,320)}${mk(1,330,100)}${ld(258,134,320)}${mk(2,330,134)}${ld(234,164,320)}${mk(3,330,164)}${ld(40,140,174)}${mk(4,30,140)}</svg>
+ <ol class="steps" style="margin-top:10px"><li><span>Bobinas ambientadas (0 °C): no fundo, nas laterais e entre as vacinas e a tampa. ${pgs('81')}</span></li><li><span>Barreira (plástico bolha, papelão, berço) entre as vacinas e as bobinas. ${pgs('81')}</span></li><li><span>Imunobiológicos no centro da caixa, em recipiente. ${pgs('81')}</span></li><li><span>Sensor do termômetro no centro, sem tocar nas bobinas, até atingir o mínimo de 1 °C. ${pgs('57,81')}</span></li><li><span>Tampa fechada, caixa longe do sol e de fontes de calor. ${pgs('81')}</span></li></ol></div>
+ <div class="viz"><h3>Como ambientar a bobina</h3><ol class="steps">${amb.map(t=>`<li><span>${esc(t)} ${pgs('80')}</span></li>`).join('')}</ol></div>`;}
+function calcOut(){
+ const [a,b,c,d]=UI.calc,perda=(a+b-c)-d;
+ return `<p class="src">(${a} + ${b} − ${c}) − ${d}</p><p class="big">${perda}<span style="font-size:18px;font-weight:700"> doses</span></p><p style="margin-top:6px">${perda<0?'Resultado negativo: revise os números digitados. A conta compara o que deveria sobrar com o que restou.':perda===0?'Nenhuma perda: o que deveria sobrar é igual ao que restou.':'Total de perdas do mês. Toda perda deve ser registrada no Sies.'} ${pgs('109')}</p>`;}
+function vizPerdas(){
+ const lbl=['Estoque anterior','Doses recebidas','Doses utilizadas','Estoque atual'];
+ return `<div class="viz"><h3>Perda física × perda técnica</h3><div class="grid2"><div class="card" style="border-top:5px solid var(--c)"><b>Física</b><p style="margin-top:4px">Com a embalagem primária <b>fechada</b>. Vem de armazenamento, conservação, manipulação ou transporte inadequados: frasco quebrado, validade vencida, excursão por falha do equipamento. ${pgs('107')}</p></div><div class="card" style="border-top:5px solid var(--orange)"><b>Técnica</b><p style="margin-top:4px">Depois de <b>abrir</b> a embalagem primária. É essencialmente das salas de vacinação, em grande parte pelo curto prazo de validade após a abertura. ${pgs('108')}</p></div></div></div>
+ <div class="viz"><h3>Calcule a perda do mês</h3><p class="sub">Perda = (estoque anterior + doses recebidas − doses utilizadas) − estoque atual. O exemplo do manual já vem preenchido. ${pgs('109')}</p><div class="calc">${lbl.map((l,i)=>`<label>${l}<input type="number" inputmode="numeric" min="0" step="1" value="${UI.calc[i]}" data-live="calc" data-i="${i}"></label>`).join('')}</div><div id="calc-out" role="status" aria-live="polite" style="margin-top:12px">${calcOut()}</div><p class="src" style="margin-top:6px">"Utilizadas" inclui as doses distribuídas, remanejadas e/ou aplicadas no mês.</p></div>`;}
+const VIZ={faixa:vizFaixa,camara:vizCamara,registro:vizRegistro,energia:vizEnergia,excursao:vizExcursao,caixa:vizCaixa,perdas:vizPerdas};
+/* ---------- módulo ---------- */
+const ordInit=n=>{const o=[];for(let i=1;i<n;i+=2)o.push(i);for(let i=0;i<n;i+=2)o.push(i);return o;};
+function desafioHTML(m){
+ const d=m.desafio,st=S.mods[m.id]||{},ok=!!st.ok;
+ if(d.tipo==='ordem'){
+  const n=d.passos.length,ord=ok?d.passos.map((_,i)=>i):(S.order[m.id]||ordInit(n));
+  const chk=UI.ordChk&&UI.ordChk.id===m.id?UI.ordChk.rows:null;
+  return `<section class="desafio"><span class="tg">Desafio</span><h2 style="font-size:18px">${esc(d.pergunta)}</h2><ol class="ord">${ord.map((v,k)=>`<li class="${ok?'ok':chk?(chk[k]?'ok':'no'):''}"><span>${esc(d.passos[v])}</span><span class="mv"><button class="btn sm ghost" data-act="ord-up" data-id="${m.id}" data-i="${k}" aria-label="Subir: ${esc(d.passos[v])}" ${ok||k===0?'disabled':''}>▲</button><button class="btn sm ghost" data-act="ord-down" data-id="${m.id}" data-i="${k}" aria-label="Descer: ${esc(d.passos[v])}" ${ok||k===n-1?'disabled':''}>▼</button></span></li>`).join('')}</ol>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="ord-check" data-id="${m.id}" ${ok?'disabled':''}>Conferir a ordem</button></div>
+  ${ok?`<div class="fb ok" role="status"><b>Na ordem certa.</b> ${esc(d.feedback)} ${pgs(d.p)}</div>`:chk?`<div class="fb no" role="status"><b>Ainda não.</b> Os passos marcados em vermelho estão fora do lugar. Releia "O que o manual diz" e reordene.</div>`:''}</section>`;}
+ const sel=UI.sel!=null?UI.sel:(st.sel||null);
+ return `<section class="desafio"><span class="tg">Desafio</span><h2 style="font-size:18px">${esc(d.pergunta)}</h2>${opts(d.opcoes,'opt',sel,ok,d.correta,(!ok&&st.sel)?st.sel:null)}
+ <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="m-answer" data-id="${m.id}" ${ok?'disabled':''}>Responder</button></div>
+ ${ok?`<div class="fb ok" role="status"><b>Certo.</b> ${esc(d.feedback)} ${pgs(d.p)}</div>`:st.sel?`<div class="fb no" role="status"><b>Ainda não.</b> Releia "O que o manual diz" e tente de novo.</div>`:''}</section>`;}
+function vMod(id){
+ const L=getD('mods'),i=L.findIndex(m=>m.id===id);
+ if(i<0)return vVacina('aprender');
+ const m=L[i],prev=L[i-1],next=L[i+1],ok=S.mods[m.id]&&S.mods[m.id].ok;
+ return `${edbar()}<nav class="crumb" aria-label="Você está em"><a href="#inicio">Planta</a> › <a href="#vacina">Sala de Vacina</a> › <a href="#vacina-aprender">Aprender</a></nav>
+ <article class="mod" style="--c:var(--${m.cor})"><header class="mod-h"><span class="badge">${ico(m.icone,1.9)}</span><div><small>Estação ${i+1} de ${L.length}${ok?' · concluída':''}</small><h1>${esc(m.titulo)}</h1></div></header>
+ <div class="minuto"><b>Em 1 minuto</b>${esc(m.min)}</div>
+ ${(VIZ[m.viz]||(()=>''))(m)}
+ <section><h2>O que o manual diz</h2><ul class="pontos" style="margin-top:10px">${m.pontos.map((p,k)=>`<li><i>${k+1}</i><span>${esc(p.t)} ${pgs(p.p)}</span></li>`).join('')}</ul><p class="src" style="margin-top:8px">Fonte: ${esc(FONTE_RF)}. Páginas pela numeração impressa.</p></section>
+ <div class="callout">${ico('alerta')}<div><b>Atenção</b>${esc(m.atencao.t)} ${pgs(m.atencao.p)}</div></div>
+ ${desafioHTML(m)}
+ <div class="modnav">${prev?`<a class="btn ghost" href="${modHref(prev)}">‹ ${esc(prev.titulo)}</a>`:`<a class="btn ghost" href="#vacina-aprender">‹ Trilha</a>`}${next?`<a class="btn" href="${modHref(next)}">${esc(next.titulo)} ›</a>`:`<a class="btn" href="#vacina-aprender">Ver a trilha ›</a>`}</div></article>${foot()}`;}
+/* ---------- jogo ---------- */
+function camaraSVG(st,disp){
+ const ok=st==='seguro',off=disp==='off',lamp=ok?'#2E9B52':(off?'#5C7A88':'#E0457B');
+ const d=off?`<text x="75" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#8FB0BF">sem energia</text>`:`<text x="75" y="36" text-anchor="middle" font-size="16" font-weight="900" fill="${ok?'#9BE7B1':'#FFC8D6'}">${ok?'+5,0':'+'+disp} °C</text><text x="75" y="49" text-anchor="middle" font-size="12" font-weight="900" letter-spacing=".5" fill="${ok?'#9BE7B1':'#FF9DB8'}">${ok?'SEGURO':'ALARME'}</text>`;
+ let v='';[104,138,172].forEach((y,r)=>{for(let k=0;k<5;k++)v+=`<rect x="${38+k*16}" y="${y-18}" width="10" height="18" rx="2" fill="${COL[(k+r)%6]}"/>`;});
+ return `<svg viewBox="0 0 150 200" role="img" aria-label="Câmara refrigerada da sala de vacina. Visor: ${off?'sem energia':ok?'seguro':'alarme'}" font-family="Lato,Carlito,sans-serif"><rect x="18" y="6" width="114" height="188" rx="9" style="fill:var(--surface2);stroke:var(--head);stroke-width:4"/><rect x="30" y="16" width="90" height="44" rx="6" fill="#0E3B4F"/>${d}<circle cx="110" cy="23" r="3.5" fill="${lamp}"/><rect x="30" y="66" width="90" height="118" rx="4" ${zf('blue',12)} stroke="var(--line)" stroke-width="2"/><path d="M30 104H120M30 138H120M30 172H120" style="stroke:var(--head);stroke-width:2"/>${v}<rect x="123" y="96" width="5" height="46" rx="2.5" style="fill:var(--head)"/><rect x="34" y="194" width="14" height="5" rx="2" style="fill:var(--head)"/><rect x="102" y="194" width="14" height="5" rx="2" style="fill:var(--head)"/></svg>`;}
+const DISP=['off','off','off','6,8','6,8','5,0','5,0'];
+function vJogo(){
+ const E=getD('enigmas'),n=E.length,j=S.jogo;
+ const op=j.i<0?0:Math.min(j.i,n);
+ const locks=`<div class="locks" aria-label="Cadeados">${E.map((e,k)=>{const o=k<op||j.done;return `<span class="lock ${o?'open':''} ${k===j.i?'cur':''}">${ico(o?'unlock':'lock')}</span>`;}).join('')}</div>`;
+ if(j.i<0)return `<div class="note info">${esc(AVISO_FONTE)}</div><article class="card" style="display:grid;gap:12px"><div class="fridge cam">${camaraSVG('alarme','off')}</div><h2>Plantão na Sala de Vacina</h2><p>Sexta-feira, 15h. A energia da unidade cai e o visor da câmara refrigerada apaga. Você e a equipe têm ${n} cadeados para abrir, um de cada vez, seguindo o que o manual diz. Joguem sozinhas ou em dupla: conversem antes de responder.</p><p class="src">Sem ranking e sem cronômetro. Errar faz parte: o feedback aponta a página do manual.</p><p><button class="btn" data-act="j-start">Começar o plantão</button></p></article>`;
+ if(j.i>=n){const R=[['r1','Na nossa unidade, onde está o plano de contingência e quem sabe usá-lo?'],['r2','Os contatos de emergência e o local alternativo de armazenamento estão registrados e atualizados?'],['r3','Qual passo gerou dúvida? Anote para levar às responsáveis.']];
+  return `<article class="card" style="display:grid;gap:12px"><div class="fridge cam">${camaraSVG('seguro','5,0')}</div>${locks}<h2>Plantão encerrado</h2><p>Vocês abriram os ${n} cadeados. Agora o mais importante: transformar o jogo em pauta para a equipe.</p></article><article class="card" style="display:grid;gap:12px"><h3>Para refletir em equipe</h3>${R.map(([k,t])=>`<label style="display:grid;gap:4px">${esc(t)}<textarea data-reflex="${k}" maxlength="500">${esc(S.reflex[k]||'')}</textarea></label>`).join('')}<p class="src">Suas anotações ficam só neste navegador.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#perguntar">Levar uma dúvida às responsáveis</a><a class="btn ghost" href="#vacina-mod-m4">Rever o módulo da queda de energia</a><button class="btn ghost" data-act="j-restart">Jogar de novo</button></div></article>`;}
+ const e=E[j.i],a=j.ans[e.id],sel=UI.sel!=null?UI.sel:(a?a.sel:null),ok=a&&a.ok;
+ let fb='';if(a&&!a.ok)fb=`<div class="fb no" role="status"><b>O cadeado não abriu.</b> Releia o enunciado e tente outra opção.</div>`;
+ if(ok)fb=`<div class="fb ok" role="status"><b>Cadeado aberto.</b> ${esc(e.feedback)} ${pgs(e.p)}</div>`;
+ return `<article class="card" style="display:grid;gap:12px"><div class="fridge cam">${camaraSVG('alarme',DISP[j.i]||'5,0')}</div>${locks}<h2>${esc(e.titulo)}</h2><p>${esc(e.texto)}</p><h3>${esc(e.pergunta)}</h3>${opts(e.opcoes,'opt',sel,ok,e.correta,(a&&!a.ok)?a.sel:null)}<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="j-answer" ${ok?'disabled':''}>Tentar abrir o cadeado</button>${ok?`<button class="btn" data-act="j-next">${j.i===n-1?'Encerrar o plantão':'Próximo cadeado'}</button>`:''}</div>${fb}</article>`;}
+/* ---------- editor ---------- */
+const T=(k,l,x)=>Object.assign({k,l},x||{});
+const SCH={
+ avisos:{label:'Quadro de avisos',f:[T('tag','Etiqueta'),T('titulo','Título'),T('texto','Texto',{ta:1}),T('fonte','Fonte'),T('link','Link')],tp:{tag:'Aviso',titulo:'Novo aviso',texto:'',fonte:'',link:''},tt:x=>x.titulo},
+ cartoes:{label:'Cartões de consulta (Sala de Vacina)',f:[T('titulo','Título'),T('itens','Itens, um por linha: "texto || página" (números-chave: "valor || descrição || página")',{ta:1,lines:1})],tp:{tipo:'passos',icone:'livro',cor:'teal',titulo:'Novo cartão',itens:[]},tt:x=>x.titulo},
+ mods:{label:'Trilha: estações',noadd:1,f:[T('titulo','Título'),T('min','Em 1 minuto',{ta:1}),T('pontos','Pontos do manual, um por linha: "texto || página"',{ta:1,tpl:1}),T('atencao.t','Atenção',{ta:1}),T('atencao.p','Atenção: página'),T('desafio.pergunta','Desafio: pergunta'),T('desafio.opcoes','Desafio: opções (uma por linha)',{ta:1,lines:1,if:x=>x.desafio&&x.desafio.opcoes}),T('desafio.correta','Desafio: número da opção correta',{num:1,if:x=>x.desafio&&x.desafio.opcoes}),T('desafio.passos','Desafio: passos na ordem certa (um por linha)',{ta:1,lines:1,if:x=>x.desafio&&x.desafio.passos}),T('desafio.feedback','Desafio: feedback',{ta:1}),T('desafio.p','Desafio: página')],tt:x=>x.titulo},
+ enigmas:{label:'Escape room: cadeados',f:[T('titulo','Título'),T('texto','Cena',{ta:1}),T('pergunta','Pergunta'),T('opcoes','Opções (uma por linha)',{ta:1,lines:1}),T('correta','Número da opção correta',{num:1}),T('feedback','Feedback',{ta:1}),T('p','Página do manual')],tp:{titulo:'Novo cadeado',texto:'',pergunta:'',opcoes:['Opção 1','Opção 2'],correta:1,feedback:'',p:''},tt:x=>x.titulo},
+ faq:{label:'Dúvidas frequentes',f:[T('pergunta','Pergunta'),T('resposta','Resposta',{ta:1}),T('fonte','Fonte'),T('respondidoPor','Respondido por'),T('data','Data'),T('sala','Sala (vacina, registro, procedimentos, geral)')],tp:{sala:'vacina',pergunta:'',resposta:'',fonte:'',respondidoPor:'',data:''},tt:x=>x.pergunta},
+ arquivo:{label:'Arquivo de documentos',f:[T('titulo','Título'),T('tipo','Tipo'),T('orgao','Órgão'),T('ano','Ano',{num:1}),T('sala','Sala (geral, vacina, registro, procedimentos)'),T('status','Status (a confirmar, vigente, substituído)'),T('link','Link oficial'),T('resumo','O que muda na prática',{ta:1}),T('conferencia','Última conferência')],tp:{titulo:'Novo documento',tipo:'Nota técnica',orgao:'',ano:null,sala:'geral',status:'a confirmar',link:'',resumo:'',conferencia:''},tt:x=>x.titulo}
+};
+function edVal(f,it){const v=getP(it,f.k);if(f.tpl&&Array.isArray(v))return v.map(x=>x.t+' || '+(x.p||'')).join('\n');if(f.lines&&Array.isArray(v))return v.join('\n');return v==null?'':v;}
+function edField(k,i,f,it){if(f.if&&!f.if(it))return '';const val=edVal(f,it),id=`ed-${k}-${i}-${f.k}`;const at=`data-ed="${k}:${i}:${f.k}" ${f.lines?'data-lines="1"':''} ${f.tpl?'data-tpl="1"':''} ${f.num?'data-num="1"':''}`;
+ return `<label for="${id}">${esc(f.l)}${f.ta?`<textarea id="${id}" ${at}>${esc(val)}</textarea>`:`<input id="${id}" ${at} value="${esc(val)}">`}</label>`;}
+function edSection(k){const sc=SCH[k],arr=getD(k);return `<details class="acc"><summary>${sc.label} (${arr.length})</summary><div class="body ed">${arr.map((it,i)=>`<fieldset><legend>${esc(sc.tt(it)||'Item '+(i+1))}</legend>${sc.f.map(f=>edField(k,i,f,it)).join('')}${sc.noadd?'':`<div><button class="btn sm ghost" data-act="ed-del" data-k="${k}" data-i="${i}">Remover</button></div>`}</fieldset>`).join('')}${sc.noadd?'<p class="src">As ilustrações e simuladores de cada estação são fixos: aqui se editam os textos e o desafio.</p>':`<div><button class="btn sm" data-act="ed-add" data-k="${k}">Adicionar</button></div>`}</div></details>`;}
+function inbox(){const ps=S.perguntas;if(!ps.length)return '<p class="src">Nenhuma pergunta recebida neste navegador. Envie uma pela sala Dúvidas para testar o fluxo.</p>';
+ return ps.map((p,i)=>`<fieldset><legend>${esc(p.tipo)} · ${esc(SALAS[p.sala]||p.sala)}${p.pub?' · publicada':''}</legend><p>${esc(p.texto)}</p>${p.pub?'<p class="src">Resposta já publicada em Dúvidas frequentes.</p>':`<label>Pergunta reescrita (pública)<input id="in-q-${i}" value="${esc(p.texto)}"></label><label>Resposta<textarea id="in-r-${i}"></textarea></label><label>Fonte<input id="in-f-${i}"></label><label>Respondido por (perfil)<input id="in-p-${i}" placeholder="Ex.: CAF, imunização, coordenação da AB"></label><div><button class="btn sm" data-act="pub" data-i="${i}">Publicar resposta</button></div>`}</fieldset>`).join('');}
+function planilhaNote(){
+ const id=String(getCfg().planilha||'').trim(),lnk=id?`https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/edit`:'';
+ if(!window.MEDIAR_SITE)return '<section><div class="note">A leitura da planilha Google só funciona no site hospedado.</div></section>';
+ if(!id)return '<section><div class="note">Planilha de conteúdo não configurada. Cole o endereço dela em "Endereços dos formulários e da planilha".</div></section>';
+ if(SHEETMETA&&SHEETMETA.ok){const c=SHEETMETA.counts||{};return `<section><div class="note info"><b>Planilha conectada.</b> Avisos, dúvidas frequentes e Arquivo vêm dela: ${c.avisos||0} avisos, ${c.faq||0} dúvidas e ${c.arquivo||0} documentos publicados. Última leitura: ${hhmm(SHEETMETA.at)}.${SHEETMETA.cache?' <b>Agora sem conexão com a planilha: usando a última leitura salva.</b>':''}<p style="margin-top:8px"><a class="btn sm" href="${esc(lnk)}" target="_blank" rel="noopener">Abrir a planilha ↗</a> <button class="btn sm ghost" data-act="sheet-reload">Ler de novo agora</button></p></div></section>`;}
+ return `<section><div class="note"><b>Não consegui ler a planilha.</b> ${esc((SHEETMETA&&SHEETMETA.err)||'sem resposta')}. O portal está usando o conteúdo do conteudo.json. Confira se o compartilhamento da planilha está como "Qualquer pessoa com o link: Leitor".<p style="margin-top:8px"><a class="btn sm" href="${esc(lnk)}" target="_blank" rel="noopener">Abrir a planilha ↗</a> <button class="btn sm ghost" data-act="sheet-reload">Tentar de novo</button></p></div></section>`;
+}
+function vEditar(){
+ if(!S.editMode)return `<section class="card" style="display:grid;gap:10px"><h1>Modo edição desligado</h1><p class="lead">Aqui as responsáveis atualizam avisos, cartões, estações, o jogo, as dúvidas frequentes e o Arquivo, sem mexer em código.</p><p><button class="btn" data-act="edit-on">Ligar modo edição</button></p></section>${foot()}`;
+ const cfg=getCfg(),canDl=!!window.MEDIAR_SITE||location.protocol==='file:';
+ return `${edbar()}<section><p class="eyebrow">Modo edição</p><h1>Editar o conteúdo do portal</h1><p class="lead">O que você muda aqui aparece só neste navegador, até você publicar.</p><div class="note info"><b>Como publicar para todos:</b><ol style="margin:6px 0 0;padding-left:20px"><li>Faça as alterações nas seções abaixo.</li><li>Abra "Publicar" no fim da página e toque em <b>Baixar conteudo.json</b>.</li><li>Envie esse arquivo para a hospedagem do site, no lugar do conteudo.json antigo.</li><li>Volte aqui e toque em <b>Limpar edições deste navegador</b>.</li></ol></div></section>
+ ${planilhaNote()}<section class="list">${(SHEETMETA&&SHEETMETA.ok?['cartoes','mods','enigmas']:['avisos','cartoes','mods','enigmas','faq','arquivo']).map(edSection).join('')}
+ <details class="acc"><summary>Endereços dos formulários e da planilha</summary><div class="body ed"><p class="src">Se você colar o endereço de um Formulário Google, os botões do portal levam a ele, e as respostas chegam na sua planilha. Deixe em branco para usar o formulário de demonstração, que não envia nada.</p><label>Formulário de perguntas<input data-cfg="formPerguntas" value="${esc(cfg.formPerguntas)}" placeholder="https://forms.gle/..."></label><label>Formulário de escuta da equipe<input data-cfg="formEscuta" value="${esc(cfg.formEscuta)}" placeholder="https://forms.gle/..."></label><label>Planilha Google de conteúdo (endereço ou ID)<input data-cfg="planilha" value="${esc(cfg.planilha)}" placeholder="https://docs.google.com/spreadsheets/d/..."></label></div></details>
+ <details class="acc"><summary>Perguntas recebidas neste navegador (${S.perguntas.length})</summary><div class="body ed">${inbox()}</div></details>
+ <details class="acc" open><summary>Publicar, importar e limpar</summary><div class="body">${canDl?'<p><button class="btn" data-act="dl-json">Baixar conteudo.json</button></p><p class="src">O arquivo reúne todo o conteúdo atual do portal: o publicado mais as suas edições.</p>':'<div class="note">Esta é a página de demonstração, e ela não permite baixar arquivos. No site hospedado, o botão <b>Baixar conteudo.json</b> aparece aqui. Nesta página, use <b>Copiar</b>.</div>'}<label>Ver ou copiar o conteúdo (JSON)<textarea id="exp" readonly>${esc(JSON.stringify(allContent(),null,1))}</textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" data-act="copy-json">Copiar</button></div><label>Colar um conteúdo para importar<textarea id="imp"></textarea></label><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="import">Importar</button><button class="btn sm ghost" data-act="restore">Limpar edições deste navegador</button></div><div id="ed-msg" class="note info" hidden></div></div></details></section>${foot()}`;}
+/* ---------- roteador ---------- */
+const R={inicio:vInicio,consulta:vConsulta,arquivo:vArquivo,duvidas:vDuvidas,conquistas:vConquistas,vacina:()=>vVacina('consultar'),'vacina-aprender':()=>vVacina('aprender'),'vacina-jogar':()=>vVacina('jogar'),'vacina-perguntar':()=>vVacina('perguntar'),registro:()=>vEmElab('registro'),procedimentos:()=>vEmElab('procedimentos'),novas:()=>vEmElab('novas'),perguntar:vPerguntar,escuta:vEscuta,painel:vPainel,editar:vEditar,sobre:vSobre};
+function resolve(h){if(R[h])return R[h];const m=/^vacina-mod-([a-z0-9]+)$/.exec(h);return m?(()=>vMod(m[1])):null;}
+function cur(){const h=(location.hash||'#inicio').slice(1);return resolve(h)?h:'inicio';}
+function navOf(r){if(r==='inicio'||r.startsWith('vacina')||['registro','procedimentos','novas'].includes(r))return 'inicio';if(r==='perguntar')return 'duvidas';return r;}
+function render(keepScroll){
+ const r=cur();UI.sel=null;
+ const app=$('#app');app.classList.toggle('still',!!keepScroll);
+ app.innerHTML=resolve(r)();
+ document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',a.dataset.r===navOf(r)?'page':'false'));
+ if(!keepScroll){window.scrollTo(0,0);const h=$('#app h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}}
+}
+function go(r){if(location.hash==='#'+r)render();else location.hash=r;}
+window.addEventListener('hashchange',()=>{UI.ordChk=null;UI.huntMsg='';render();});
+/* ---------- eventos ---------- */
+function note(id,t){const n=$(id);if(n){n.textContent=t;n.hidden=false;}}
+function refocus(sel){const el=document.querySelector(sel);if(el)el.focus({preventScroll:true});}
+function checkTrilha(){if(getD('mods').every(m=>S.mods[m.id]&&S.mods[m.id].ok))S.trilha.done=true;}
+document.addEventListener('click',e=>{
+ const d=e.target.closest('a[data-door]');
+ if(d&&e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!REDUCED()){
+  e.preventDefault();d.classList.add('opening');const h=d.getAttribute('href');setTimeout(()=>{location.hash=h.slice(1);},430);return;}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='go'){if(b.dataset.q){UI.arq={q:b.dataset.q,sala:'',tipo:'',status:''};}if(b.dataset.sala){UI.arq={q:'',sala:b.dataset.sala,tipo:'',status:''};}go(b.dataset.r);}
+ else if(a==='pill'){S.perfil=S.perfil===b.dataset.v?'':b.dataset.v;save();render(true);}
+ else if(a==='edit-on'){S.editMode=true;save();render(true);}
+ else if(a==='edit-off'){S.editMode=false;save();render(true);}
+ else if(a==='m-answer'){const m=getD('mods').find(x=>x.id===b.dataset.id);if(!m||UI.sel==null)return;const ok=UI.sel===m.desafio.correta,st=S.mods[m.id]||{};S.mods[m.id]={sel:UI.sel,ok:ok||!!st.ok,tries:(st.tries||0)+1};checkTrilha();save();const s=UI.sel;render(true);if(!ok)UI.sel=s;}
+ else if(a==='ord-up'||a==='ord-down'){const id=b.dataset.id,m=getD('mods').find(x=>x.id===id);if(!m)return;const n=m.desafio.passos.length,o=(S.order[id]||ordInit(n)).slice(),i=Number(b.dataset.i),j=a==='ord-up'?i-1:i+1;if(j<0||j>=n)return;[o[i],o[j]]=[o[j],o[i]];S.order[id]=o;UI.ordChk=null;save();render(true);refocus(`[data-act="${a}"][data-id="${id}"][data-i="${j}"]:not(:disabled)`);}
+ else if(a==='ord-check'){const id=b.dataset.id,m=getD('mods').find(x=>x.id===id);if(!m)return;const n=m.desafio.passos.length,o=S.order[id]||ordInit(n),rows=o.map((v,k)=>v===k),ok=rows.every(Boolean),st=S.mods[id]||{};S.order[id]=o;UI.ordChk={id,rows};S.mods[id]={ok:ok||!!st.ok,tries:(st.tries||0)+1};checkTrilha();save();render(true);}
+ else if(a==='hunt-tap'){const r=b.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;const hit=HUNT.find(h=>!S.hunt.includes(h.id)&&Math.hypot(px-h.x*r.width/100,py-h.y*r.height/100)<40);
+  if(hit){S.hunt.push(hit.id);UI.huntMsg='Achou: '+hit.t+'.';}else if(!e.clientX&&!e.clientY){UI.huntMsg='Toque ou clique na imagem. Quem usa teclado pode usar o botão Revelar os 5 problemas.';}else UI.huntMsg='Nada de errado aí. Olhe a janela, a parede, a câmara e o que está dentro dela.';
+  save();render(true);}
+ else if(a==='hunt-all'){S.hunt=HUNT.map(h=>h.id);UI.huntMsg='';save();render(true);}
+ else if(a==='hunt-reset'){S.hunt=[];UI.huntMsg='';save();render(true);}
+ else if(a==='j-start'){S.jogo={i:0,ans:{},done:false};save();render();}
+ else if(a==='j-restart'){S.jogo={i:-1,ans:{},done:false};save();render();}
+ else if(a==='j-answer'){const en=getD('enigmas')[S.jogo.i];if(UI.sel==null)return;const ok=UI.sel===en.correta;S.jogo.ans[en.id]={sel:UI.sel,ok};save();const s=UI.sel;render(true);if(!ok)UI.sel=s;}
+ else if(a==='j-next'){S.jogo.i+=1;if(S.jogo.i>=getD('enigmas').length)S.jogo.done=true;save();render();}
+ else if(a==='toggle-demo'){S.demoAll=!S.demoAll;save();render(true);}
+ else if(a==='reset-prog'){const k=S.data,ed=S.editMode,pf=S.perfil;S=defS();S.data=k;S.editMode=ed;S.perfil=pf;save();render(true);}
+ else if(a==='want'){UI.prefill={tipo:'sugestão de tema',sala:'geral',texto:'Quero ver primeiro: '+b.dataset.t};go('perguntar');}
+ else if(a==='ed-add'){const k=b.dataset.k;const it=JSON.parse(JSON.stringify(SCH[k].tp));it.id=uid();ownD(k).push(it);save();render(true);}
+ else if(a==='ed-del'){const k=b.dataset.k;ownD(k).splice(Number(b.dataset.i),1);save();render(true);}
+ else if(a==='pub'){const i=Number(b.dataset.i),p=S.perguntas[i];const q=$('#in-q-'+i).value.trim(),r=$('#in-r-'+i).value.trim();if(!q||!r){return;}ownD('faq').push({id:uid(),sala:p.sala,pergunta:q,resposta:r,fonte:$('#in-f-'+i).value.trim()||'a informar',respondidoPor:$('#in-p-'+i).value.trim()||'responsável técnica',data:today()});p.pub=true;save();render(true);}
+ else if(a==='copy-json'){const t=$('#exp');try{navigator.clipboard.writeText(t.value).then(()=>note('#ed-msg','Copiado.'),()=>{t.select();note('#ed-msg','Selecione e copie o texto acima.');});}catch(_){t.select();note('#ed-msg','Selecione e copie o texto acima.');}}
+ else if(a==='import'){try{const o=JSON.parse($('#imp').value);if(typeof o!=='object'||Array.isArray(o)||o===null)throw 0;S.data=o;save();render(true);}catch(_){note('#ed-msg','Não consegui ler esse texto. Cole a cópia completa.');}}
+ else if(a==='restore'){S.data={};save();render(true);}
+ else if(a==='sheet-reload'){b.disabled=true;b.textContent='Lendo...';loadSheet().then(()=>render(true));}
+ else if(a==='dl-json'){try{const blob=new Blob([JSON.stringify(allContent(),null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download='conteudo.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);note('#ed-msg','Arquivo conteudo.json baixado. Envie-o para a hospedagem, no lugar do antigo.');}catch(_){note('#ed-msg','Não consegui baixar. Use "Copiar" e cole o texto em um arquivo chamado conteudo.json.');}}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='opt'){UI.sel=Number(t.value);document.querySelectorAll('.opt').forEach(l=>{l.classList.toggle('sel',l.contains(t));l.classList.remove('wrong');});return;}
+ if(t.dataset.chk!==undefined){const i=t.dataset.chk;S.checks.energia=S.checks.energia||{};S.checks.energia[i]=t.checked;save();render(true);refocus(`[data-chk="${i}"]`);return;}
+ if(t.dataset.ed){const [k,i,f]=t.dataset.ed.split(':');const it=ownD(k)[Number(i)];if(!it)return;let v=t.value;
+  if(t.dataset.tpl)v=v.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const ix=l.lastIndexOf('||');return ix<0?{t:l,p:''}:{t:l.slice(0,ix).trim(),p:l.slice(ix+2).trim()};});
+  else if(t.dataset.lines)v=v.split('\n').map(x=>x.trim()).filter(Boolean);else if(t.dataset.num)v=v===''?null:Number(v);
+  setP(it,f,v);save();return;}
+ if(t.dataset.cfg){let v=t.value.trim();
+  if(t.dataset.cfg==='planilha'){const m=/\/d\/([A-Za-z0-9_-]{20,})/.exec(v);if(m)v=m[1];if(v&&!/^[A-Za-z0-9_-]{20,}$/.test(v)){alert('Cole o endereço da planilha (começa com https://docs.google.com/spreadsheets/) ou o ID dela.');return;}}
+  else if(v&&!okUrl(v)){alert('Cole um endereço que comece com https://');return;}
+  S.data.config=Object.assign({},getCfg(),{[t.dataset.cfg]:v});save();if(t.dataset.cfg==='planilha')loadSheet().then(()=>render(true));return;}
+ if(t.dataset.reflex){S.reflex[t.dataset.reflex]=t.value;save();return;}
+ if(t.dataset.filter){UI.arq[t.dataset.filter]=t.value;$('#arq-list').innerHTML=arqList();}
+});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset)return;
+ if(t.dataset.filter==='q'){UI.arq.q=t.value;$('#arq-list').innerHTML=arqList();}
+ else if(t.dataset.live==='temp'){UI.temp=Number(t.value);t.setAttribute('aria-valuetext',fmt(UI.temp)+' graus');$('#temp-out').innerHTML=tempOut();}
+ else if(t.dataset.live==='mfv'){UI.mfv=Number(t.value);$('#mfv-out').innerHTML=mfvOut();}
+ else if(t.dataset.live==='calc'){const v=Number(t.value);UI.calc[Number(t.dataset.i)]=isFinite(v)?v:0;$('#calc-out').innerHTML=calcOut();}
+});
+const PII=/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b|\b\d{15}\b|\(?\b\d{2}\)?\s?9?\d{4}-?\d{4}\b/;
+document.addEventListener('submit',e=>{
+ const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const kind=f.dataset.form,fd=new FormData(f);
+ if(kind==='busca'){UI.q=String(fd.get('q')||'');if(cur()==='consulta')render(true);else go('consulta');}
+ else if(kind==='perguntar'){const texto=String(fd.get('texto')||'').trim();
+  if(texto.length<10){note('#form-msg','Escreva a pergunta com um pouco mais de detalhe.');return;}
+  if(PII.test(texto)){note('#form-msg','Parece haver CPF, cartão do SUS ou telefone no texto. Retire dados pessoais e envie de novo.');return;}
+  S.perguntas.push({id:uid(),tipo:String(fd.get('tipo')),sala:String(fd.get('sala')),texto,nome:String(fd.get('nome')||'').trim(),quando:today()});save();UI.msg='enviada';render();}
+ else if(kind==='escuta'){S.escuta.push({momento:String(fd.get('momento')),cat:String(fd.get('cat')),temas:fd.getAll('tema'),dif:String(fd.get('dif')||''),pref:fd.getAll('pref')});save();UI.msg='escuta';render();}
+});
+let BOOTED=false;
+function boot(){BOOTED=true;render(true);$('#app').classList.remove('still');}
+const typing=()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName);};
+const softRefresh=()=>{if(!typing())render(true);};
+if(window.MEDIAR_SITE&&/^https?:$/.test(location.protocol)){
+ const wt=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
+ const pub=fetch('conteudo.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(o&&typeof o==='object'&&!Array.isArray(o))PUB=o;}).catch(()=>{});
+ const full=pub.then(()=>loadSheet());
+ wt(full,3500).then(boot);
+ full.then(()=>{if(BOOTED)softRefresh();});
+ const again=async()=>{const before=sheetSig();await loadSheet();if(sheetSig()!==before)softRefresh();};
+ setInterval(()=>{if(document.visibilityState==='visible')again();},300000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SHEETMETA&&Date.now()-SHEETMETA.at>120000)again();});
+} else boot();
+</script>
+<script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body></html>

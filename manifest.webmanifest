@@ -1,0 +1,15 @@
+{
+  "name": "MEDIAR",
+  "short_name": "MEDIAR",
+  "description": "Educação permanente e saúde digital na Atenção Primária à Saúde",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F8F9",
+  "theme_color": "#0E3B4F",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

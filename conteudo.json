@@ -1,0 +1,965 @@
+{
+  "avisos": [
+    {
+      "id": "a1",
+      "tag": "Norma",
+      "titulo": "Formação e educação permanente fazem parte do trabalho na APS",
+      "texto": "A Portaria GM/MS nº 8.284/2025 inclui a formação e a educação permanente no processo de trabalho das equipes de APS e prevê a liberação de profissionais por até 16 horas mensais da carga horária, desde que a gestão local avalie e evite desassistência à população.",
+      "fonte": "Portaria GM/MS nº 8.284/2025",
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt8284_03_10_2025.html"
+    },
+    {
+      "id": "a2",
+      "tag": "Norma",
+      "titulo": "SUS Digital: formação e educação permanente em saúde digital",
+      "texto": "O Programa SUS Digital (Portaria GM/MS nº 3.232/2024) organiza as ações em três eixos. O Eixo 1 trata da cultura de saúde digital, da formação e da educação permanente em saúde.",
+      "fonte": "Portaria GM/MS nº 3.232/2024",
+      "link": "https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2024/U_PT-MS-GM-3232_010324.pdf"
+    },
+    {
+      "id": "a3",
+      "tag": "Rede de frio",
+      "titulo": "Teste o plano de contingência da sua sala",
+      "texto": "O Manual de Rede de Frio diz que a equipe deve ser treinada regularmente e que o plano de contingência deve ser testado e revisado periodicamente. Que tal jogar o \"Plantão na Sala de Vacina\" em equipe e conferir a checklist da unidade?",
+      "fonte": "Manual de Rede de Frio do PNI, 6ª ed. (2025), p. 120",
+      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/vigilancia-em-saude/infopefi/Manual%20de%20Rede%20de%20Frio%202025.pdf"
+    }
+  ],
+  "faq": [
+    {
+      "id": "q1",
+      "sala": "vacina",
+      "exemplo": true,
+      "pergunta": "Pergunta reescrita pela equipe responsável",
+      "resposta": "Resposta curta, com o trecho da fonte. Só entram aqui respostas aprovadas por quem responde pela rede.",
+      "fonte": "documento · item",
+      "respondidoPor": "perfil · data"
+    }
+  ],
+  "cartoes": [
+    {
+      "id": "c1",
+      "tipo": "numeros",
+      "icone": "termometro",
+      "cor": "teal",
+      "titulo": "Números-chave da sala",
+      "itens": [
+        "2 a 8 °C || faixa de armazenamento da câmara refrigerada || 61",
+        "3 e 7 °C || limites do alarme programado || 61",
+        "+5 °C || set point desejável no mapa ilustrativo || 209",
+        "2× por dia || leitura e registro no mínimo: início e final da jornada || 67",
+        "15 cm || espaço mínimo ao redor da câmara || 66",
+        "12 L || capacidade mínima da caixa térmica de uso diário || 81",
+        "0 °C || temperatura das bobinas ambientadas || 81",
+        "1 °C || mínimo no centro da caixa antes de colocar as vacinas || 81",
+        "7 °C || trocar as bobinas ao atingir a máxima || 81",
+        "2 anos || guarda mínima dos registros de temperatura || 57",
+        "−0,5 °C || o indicador de congelamento alerta abaixo disso || 60",
+        "12 meses || revisão do POP, no mínimo || 117"
+      ]
+    },
+    {
+      "id": "c2",
+      "tipo": "passos",
+      "icone": "registro",
+      "cor": "purple",
+      "titulo": "A rotina do dia",
+      "itens": [
+        "Início da jornada: checar a temperatura e registrar no mapa de monitoramento diário || 67",
+        "Preparar a caixa térmica de uso diário: bobinas ambientadas (0 °C), barreira, sensor no centro || 81",
+        "Ao longo do dia: com o termômetro de máxima e mínima, ler preferencialmente a cada hora, registrar as três temperaturas e dar reset || 58",
+        "Trocar as bobinas quando necessário ou quando a máxima chegar a 7 °C || 81",
+        "Final da jornada: checar e registrar a temperatura || 67",
+        "Verificar porta, alarmes e alimentação elétrica da câmara || 67",
+        "Devolver os imunizantes à câmara, avaliando o prazo do frasco aberto e as condições dos fechados || 81",
+        "Lavar as bobinas, enxugar e congelar; lavar e secar as caixas, guardando-as abertas || 81"
+      ]
+    },
+    {
+      "id": "c3",
+      "tipo": "passos",
+      "icone": "energia",
+      "cor": "orange",
+      "titulo": "Queda de energia: passo a passo",
+      "itens": [
+        "Manter o equipamento fechado e monitorar a temperatura interna. Se o visor apagar, monitorar pelo datalogger de backup externo || 118",
+        "Avisar imediatamente o responsável técnico. Se ele estiver ausente, ou for fim de semana, feriado ou noite, contatá-lo por telefone || 118",
+        "Contatar a concessionária de energia e verificar a previsão de retorno || 118",
+        "Se a energia não voltar ou a temperatura se aproximar de +7 °C, transferir imediatamente para outro equipamento adequado (câmara científica refrigerada) ou caixa térmica, monitorando sempre a temperatura || 119",
+        "Se for levar à unidade mais próxima ou à Central de Rede de Frio, listar imunobiológicos, frascos e lotes, evitar choques e monitorar no transporte || 119",
+        "O local que recebe confere a temperatura de chegada, guarda separado do seu estoque e identifica corretamente || 119",
+        "Comunicar a ocorrência à instância superior imediata || 119"
+      ]
+    },
+    {
+      "id": "c4",
+      "tipo": "passos",
+      "icone": "excursao",
+      "cor": "magenta",
+      "titulo": "Excursão de temperatura",
+      "itens": [
+        "Excursão é qualquer variação fora do intervalo recomendado pelo fabricante, mantida por determinado período, capaz de comprometer qualidade, eficácia e segurança || 29",
+        "Segregar os imunobiológicos envolvidos e identificá-los de forma clara || 31",
+        "Mantê-los sob a temperatura de conservação recomendada até a decisão final de liberação ou descarte || 31",
+        "Notificar às Coordenações Estaduais de Imunização, pelo formulário oficial do Ministério da Saúde || 30",
+        "A análise segue a Nota Técnica nº 351/2025-CGGI/DPNI/SVSA/MS e a NT-PB/INCQS/Fiocruz || 30",
+        "Os períodos de exposição são cumulativos. Quem foi avaliado e liberado tem prioridade de uso || 31"
+      ]
+    },
+    {
+      "id": "c5",
+      "tipo": "glossario",
+      "icone": "livro",
+      "cor": "blue",
+      "titulo": "Glossário",
+      "itens": [
+        "Excursão de temperatura || variação fora do intervalo recomendado pelo fabricante, mantida por determinado período || 29",
+        "PVPS || Primeiro que Vence, Primeiro que Sai: o prazo mais curto fica na frente e sai primeiro || 108",
+        "MFV || Monitor de Frascos de Vacina: etiqueta que muda de cor conforme o calor acumulado || 31",
+        "Datalogger || registrador que grava a temperatura em intervalos programados e mostra o histórico || 58",
+        "Perda física || ocorre com a embalagem primária ainda fechada || 107",
+        "Perda técnica || ocorre após a abertura da embalagem primária, essencialmente nas salas de vacinação || 108",
+        "POP || Procedimento Operacional Padrão, revisado no mínimo a cada 12 meses || 116",
+        "Mapa ilustrativo || quadro do equipamento com nome, lote, laboratório, validade, quantidade e fluxo de entrada e saída || 67"
+      ]
+    }
+  ],
+  "mods": [
+    {
+      "id": "m1",
+      "cor": "teal",
+      "icone": "termometro",
+      "viz": "faixa",
+      "titulo": "A faixa de temperatura",
+      "min": "Os imunobiológicos ficam entre +2 °C e +8 °C. O alarme da câmara refrigerada é programado entre +3 °C e +7 °C: uma margem de segurança que avisa antes de a temperatura sair da faixa.",
+      "pontos": [
+        {
+          "t": "A câmara científica refrigerada armazena em temperaturas positivas, entre 2 °C e 8 °C.",
+          "p": "61"
+        },
+        {
+          "t": "O alarme deve ser programado entre 3 °C e 7 °C, para dar margem de segurança contra flutuações e prevenir a excursão de temperatura.",
+          "p": "61"
+        },
+        {
+          "t": "No mapa ilustrativo do equipamento, os valores desejáveis são set point de +5 °C, máxima de +7 °C e mínima de +3 °C.",
+          "p": "209"
+        },
+        {
+          "t": "O indicador de congelamento alerta se a vacina foi exposta a temperatura inferior a −0,5 °C.",
+          "p": "60"
+        }
+      ],
+      "atencao": {
+        "t": "Os imunobiológicos exigem condições específicas de armazenamento, manuseio e transporte. Siga sempre as recomendações dos fabricantes e as diretrizes do Ministério da Saúde.",
+        "p": "29"
+      },
+      "desafio": {
+        "pergunta": "O alarme da câmara refrigerada deve ser programado entre quais valores?",
+        "opcoes": [
+          "2 °C e 8 °C",
+          "3 °C e 7 °C",
+          "4 °C e 6 °C",
+          "0 °C e 10 °C"
+        ],
+        "correta": 2,
+        "feedback": "Entre 3 °C e 7 °C: uma margem de segurança dentro da faixa de 2 °C a 8 °C.",
+        "p": "61"
+      }
+    },
+    {
+      "id": "m2",
+      "cor": "blue",
+      "icone": "camara",
+      "viz": "camara",
+      "titulo": "O equipamento e a organização",
+      "min": "Vacina só em câmara científica refrigerada de uso exclusivo. Refrigerador doméstico e frigobar são proibidos. Longe do sol, com 15 cm de espaço ao redor e a porta sempre bem fechada.",
+      "pontos": [
+        {
+          "t": "Na sala de vacinação, a câmara de armazenamento é de uso exclusivo para imunobiológicos (RDC nº 197/2017).",
+          "p": "66"
+        },
+        {
+          "t": "É proibido usar refrigerador doméstico ou frigobar: a espessura não isola bem, e a temperatura interna oscila.",
+          "p": "66"
+        },
+        {
+          "t": "Posicionar longe da luz solar direta, em local ventilado, com no mínimo 15 cm de espaço ao redor.",
+          "p": "66"
+        },
+        {
+          "t": "A cada abertura, conferir se a porta fechou direito.",
+          "p": "66"
+        },
+        {
+          "t": "Organizar sem diferenciar por tipo ou prateleira: a câmara refrigerada tem temperatura uniforme no interior.",
+          "p": "67"
+        },
+        {
+          "t": "PVPS: prazo de validade mais curto na frente. Manter um mapa ilustrativo com nome, lote, laboratório, validade, quantidade e fluxo de entrada e saída.",
+          "p": "67"
+        },
+        {
+          "t": "Entre as falhas mais comuns está guardar vacinas junto a medicamentos, alimentos, bebidas ou materiais biológicos.",
+          "p": "30"
+        }
+      ],
+      "atencao": {
+        "t": "Caso algum refrigerador doméstico seja identificado no armazenamento de imunobiológicos, a substituição por equipamento apropriado deve ser feita imediatamente.",
+        "p": "66"
+      },
+      "desafio": {
+        "pergunta": "Qual equipamento pode guardar vacinas na sala de vacinação?",
+        "opcoes": [
+          "Refrigerador doméstico em bom estado",
+          "Frigobar, desde que bem regulado",
+          "Câmara científica refrigerada, regularizada na Anvisa e de uso exclusivo",
+          "Qualquer geladeira, se houver termômetro"
+        ],
+        "correta": 3,
+        "feedback": "Só a câmara regularizada na Anvisa e de uso exclusivo para imunobiológicos. Refrigerador doméstico e frigobar são proibidos.",
+        "p": "66"
+      }
+    },
+    {
+      "id": "m3",
+      "cor": "purple",
+      "icone": "registro",
+      "viz": "registro",
+      "titulo": "Ler e registrar a temperatura",
+      "min": "Checar e registrar no mínimo duas vezes ao dia: no início e no final da jornada. No fim do expediente, conferir porta, alarmes e energia. Os registros ficam guardados por no mínimo dois anos.",
+      "pontos": [
+        {
+          "t": "Checar a temperatura e registrar diariamente no mapa de monitoramento, no mínimo duas vezes ao dia, no início e ao final da jornada de trabalho.",
+          "p": "67"
+        },
+        {
+          "t": "Ao final do expediente, verificar o funcionamento: fechamento da porta, alarmes e alimentação elétrica.",
+          "p": "67"
+        },
+        {
+          "t": "O equipamento de monitoramento tem certificado de calibração, e os registros ficam arquivados no mínimo dois anos.",
+          "p": "57"
+        },
+        {
+          "t": "A calibração é feita por laboratório da Rede Brasileira de Calibração (Inmetro).",
+          "p": "67"
+        },
+        {
+          "t": "Recomenda-se datalogger para monitorar de forma contínua: se houver falha, dá para saber por quanto tempo a vacina ficou fora do padrão.",
+          "p": "182"
+        },
+        {
+          "t": "Não limpar o equipamento na véspera de feriado prolongado nem ao final da jornada.",
+          "p": "67"
+        }
+      ],
+      "atencao": {
+        "t": "Falhas na leitura e no registro das temperaturas estão entre as deficiências mais frequentes na conservação de vacinas.",
+        "p": "30"
+      },
+      "desafio": {
+        "pergunta": "Quantas vezes ao dia, no mínimo, a temperatura da câmara refrigerada da sala de vacina deve ser checada e registrada?",
+        "opcoes": [
+          "Uma vez, pela manhã",
+          "Duas vezes: no início e ao final da jornada",
+          "Três vezes, só em feriados",
+          "Só quando o alarme tocar"
+        ],
+        "correta": 2,
+        "feedback": "No mínimo duas vezes ao dia: no início e ao final da jornada, no mapa de monitoramento.",
+        "p": "67"
+      }
+    },
+    {
+      "id": "m4",
+      "cor": "orange",
+      "icone": "energia",
+      "viz": "energia",
+      "titulo": "Quando falta energia",
+      "min": "Manter a câmara fechada, monitorar, avisar o responsável técnico, acionar a concessionária e, se a energia não voltar ou a temperatura se aproximar de +7 °C, transferir os imunobiológicos. O plano precisa existir antes da crise.",
+      "pontos": [
+        {
+          "t": "O plano de contingência começa pela identificação dos riscos, segue com a avaliação do impacto e das estratégias, e termina num plano de ação ou POP.",
+          "p": "118"
+        },
+        {
+          "t": "A norma da Anvisa (RDC nº 430/2020, art. 80) exige planos para proteger os termolábeis em caso de falha de energia ou dos equipamentos.",
+          "p": "118"
+        },
+        {
+          "t": "No quadro de distribuição, a chave do circuito da Rede de Frio leva o aviso em destaque: NÃO DESLIGAR.",
+          "p": "119"
+        },
+        {
+          "t": "Ter o contato de mais de uma pessoa da unidade, da concessionária e da empresa de manutenção dos equipamentos e do gerador.",
+          "p": "118"
+        },
+        {
+          "t": "Ter bobinas reutilizáveis congeladas e caixas térmicas em quantidade suficiente, dimensionadas pelo mês de maior armazenamento.",
+          "p": "119"
+        },
+        {
+          "t": "Treinar a equipe regularmente, testar o plano periodicamente e revisá-lo. Planos e procedimentos escritos são revisados no mínimo anualmente.",
+          "p": "120"
+        }
+      ],
+      "atencao": {
+        "t": "Finais de semana, feriados e período noturno são os momentos críticos: o responsável técnico deve poder ser contatado por telefone, e quem faz a vigilância deve saber identificar o problema e avisar.",
+        "p": "118"
+      },
+      "desafio": {
+        "tipo": "ordem",
+        "pergunta": "Coloque em ordem as primeiras ações diante de uma queda de energia.",
+        "passos": [
+          "Manter o equipamento fechado e monitorar a temperatura",
+          "Avisar imediatamente o responsável técnico",
+          "Contatar a concessionária e verificar a previsão de retorno",
+          "Se a energia não voltar ou a temperatura chegar perto de +7 °C, transferir os imunobiológicos"
+        ],
+        "feedback": "Fechado e monitorando, depois avisar o responsável, acionar a concessionária e, se preciso, transferir.",
+        "p": "118"
+      }
+    },
+    {
+      "id": "m5",
+      "cor": "magenta",
+      "icone": "excursao",
+      "viz": "excursao",
+      "titulo": "Excursão de temperatura",
+      "min": "Houve variação fora do intervalo recomendado? Segregar e identificar os frascos, mantê-los sob a temperatura de conservação e notificar pelo formulário oficial. A decisão de liberar ou descartar vem da análise.",
+      "pontos": [
+        {
+          "t": "Excursão de temperatura é qualquer variação fora do intervalo recomendado pelo fabricante, mantida por determinado período, capaz de comprometer qualidade, eficácia e segurança.",
+          "p": "29"
+        },
+        {
+          "t": "Enquanto aguardam a análise, os imunobiológicos são segregados, identificados de forma clara e mantidos sob a temperatura de conservação recomendada, até a decisão de liberação ou descarte.",
+          "p": "31"
+        },
+        {
+          "t": "A ocorrência é notificada pela instância local às Coordenações Estaduais de Imunização, pelo formulário oficial do Ministério da Saúde. A análise segue a NT nº 351/2025-CGGI/DPNI/SVSA/MS e a NT-PB/INCQS/Fiocruz.",
+          "p": "30"
+        },
+        {
+          "t": "Os períodos de exposição são cumulativos, e o tempo máximo permitido é limitado. Quem foi avaliado e liberado tem prioridade de distribuição e uso.",
+          "p": "31"
+        },
+        {
+          "t": "Se houver queixa técnica (falsificação suspeita, alteração física, defeito de embalagem), registrar no Notivisa ou conforme a orientação estadual.",
+          "p": "31"
+        }
+      ],
+      "atencao": {
+        "t": "Ocorrendo excursão de temperatura, independente da mudança de cor do MFV, a instância de referência deve ser comunicada.",
+        "p": "32"
+      },
+      "desafio": {
+        "pergunta": "Enquanto se aguarda a análise de uma excursão, o que se faz com os frascos envolvidos?",
+        "opcoes": [
+          "Aplicar primeiro, para não perder",
+          "Segregar, identificar claramente e manter sob a temperatura de conservação recomendada",
+          "Descartar imediatamente todos",
+          "Misturar aos demais para não perder o controle"
+        ],
+        "correta": 2,
+        "feedback": "Segregados, identificados de forma clara e mantidos sob a temperatura recomendada, até a decisão final de liberação ou descarte.",
+        "p": "31"
+      }
+    },
+    {
+      "id": "m6",
+      "cor": "green",
+      "icone": "caixa",
+      "viz": "caixa",
+      "titulo": "A caixa térmica de uso diário",
+      "min": "Caixa de poliuretano de no mínimo 12 litros, bobinas ambientadas a 0 °C nas laterais, no fundo e sob a tampa, barreira entre bobinas e vacinas, sensor no centro e longe do sol.",
+      "pontos": [
+        {
+          "t": "Na sala de vacinação, recomenda-se caixa de poliuretano com capacidade mínima de 12 litros.",
+          "p": "81"
+        },
+        {
+          "t": "Bobinas reutilizáveis ambientadas (0 °C) no fundo, nas laterais e entre as vacinas e a tampa. Barreira (plástico bolha, papelão, berço) entre as vacinas e as bobinas.",
+          "p": "81"
+        },
+        {
+          "t": "Sensor do termômetro no centro da caixa, entre os imunobiológicos, nunca em contato direto com as bobinas. Monitorar até atingir o mínimo de 1 °C.",
+          "p": "57,81"
+        },
+        {
+          "t": "Trocar as bobinas quando necessário ou quando a temperatura máxima atingir 7 °C. Manter a caixa longe do sol e de fontes de calor.",
+          "p": "81"
+        },
+        {
+          "t": "Termômetro de momento, máxima e mínima: reiniciar antes do uso, ler preferencialmente a cada hora, registrar as três temperaturas e dar reset após cada leitura.",
+          "p": "57,58"
+        },
+        {
+          "t": "Ao final: avaliar o prazo do frasco aberto e as condições dos fechados, devolver à câmara, lavar as bobinas e congelar, lavar e secar as caixas abertas.",
+          "p": "81"
+        }
+      ],
+      "atencao": {
+        "t": "Nunca complete a bobina com água e sal: o sal baixa o ponto de congelamento e pode submeter os imunobiológicos a temperatura negativa.",
+        "p": "79"
+      },
+      "desafio": {
+        "pergunta": "Onde o sensor do termômetro deve ficar na caixa térmica?",
+        "opcoes": [
+          "Encostado nas bobinas",
+          "No centro da caixa, entre os imunobiológicos, sem tocar as bobinas",
+          "Do lado de fora da caixa",
+          "No fundo, sob as vacinas"
+        ],
+        "correta": 2,
+        "feedback": "No centro, entre os imunobiológicos, e nunca em contato direto com as bobinas de gelo.",
+        "p": "57"
+      }
+    },
+    {
+      "id": "m7",
+      "cor": "blue",
+      "icone": "perdas",
+      "viz": "perdas",
+      "titulo": "Perdas de vacinas",
+      "min": "Perda física é com o frasco fechado. Perda técnica é depois de abrir o frasco, e acontece quase só nas salas de vacinação. A conta é simples, e toda perda é registrada no Sies.",
+      "pontos": [
+        {
+          "t": "Perdas físicas: com a embalagem primária fechada. Vêm de armazenamento, conservação, manipulação ou transporte inadequados, como frasco quebrado, validade vencida ou excursão por falha do equipamento.",
+          "p": "107"
+        },
+        {
+          "t": "Perdas técnicas: depois de abrir a embalagem primária. São essencialmente das salas de vacinação, em grande parte pelo curto prazo de validade após a abertura.",
+          "p": "108"
+        },
+        {
+          "t": "Ajudam a evitar perdas: PVPS, controle de estoque, equipamentos qualificados, fonte de energia alternativa, plano de contingência, monitorar a temperatura continuamente e acondicionar bem os imunobiológicos.",
+          "p": "108"
+        },
+        {
+          "t": "O inventário do estoque é feito no último dia de cada mês, com contagem das doses, conferência de lote e validade e das condições das embalagens.",
+          "p": "109"
+        },
+        {
+          "t": "Toda perda deve ser registrada no Sies ou em sistema integrado aos sistemas do Ministério da Saúde.",
+          "p": "109"
+        }
+      ],
+      "atencao": {
+        "t": "Frascos abertos submersos em água e frascos com agulha acoplada expõem o produto a contaminantes externos e aumentam a perda.",
+        "p": "108"
+      },
+      "desafio": {
+        "pergunta": "A perda técnica é a que acontece quando?",
+        "opcoes": [
+          "O frasco chegou quebrado ao laboratório",
+          "Depois da abertura da embalagem primária, na própria sala de vacina",
+          "Durante o transporte da central estadual",
+          "Antes de a vacina ser produzida"
+        ],
+        "correta": 2,
+        "feedback": "Perda técnica é a que ocorre após a abertura da embalagem primária, essencialmente nas salas de vacinação.",
+        "p": "108"
+      }
+    }
+  ],
+  "enigmas": [
+    {
+      "id": "e1",
+      "titulo": "Cadeado 1 · O visor apagou",
+      "texto": "Sexta-feira, 15h. A energia da unidade cai e o visor da câmara refrigerada apaga.",
+      "pergunta": "Qual é a primeira atitude?",
+      "opcoes": [
+        "Abrir a câmara para conferir os frascos",
+        "Manter a câmara fechada e monitorar a temperatura pelo datalogger de backup externo",
+        "Transferir tudo para um refrigerador doméstico",
+        "Esperar até segunda-feira"
+      ],
+      "correta": 2,
+      "feedback": "Manter o equipamento fechado e monitorar rigorosamente a temperatura interna. Com o visor desligado, monitorar pelo datalogger de backup externo.",
+      "p": "118"
+    },
+    {
+      "id": "e2",
+      "titulo": "Cadeado 2 · Quem avisar",
+      "texto": "A temperatura ainda está boa, mas a energia não voltou. O responsável técnico não está na unidade.",
+      "pergunta": "O que a equipe faz?",
+      "opcoes": [
+        "Avisa só no próximo dia útil",
+        "Avisa imediatamente o responsável técnico, por telefone, pois é fim de semana",
+        "Avisa apenas a recepção",
+        "Não avisa enquanto a temperatura estiver boa"
+      ],
+      "correta": 2,
+      "feedback": "Avisar imediatamente o responsável técnico. Se ele estiver ausente ou for fim de semana, feriado ou noite, contatá-lo por telefone.",
+      "p": "118"
+    },
+    {
+      "id": "e3",
+      "titulo": "Cadeado 3 · A previsão",
+      "texto": "É preciso saber quanto tempo a unidade pode ficar sem energia.",
+      "pergunta": "Quem a equipe contata para saber a previsão de retorno?",
+      "opcoes": [
+        "A concessionária de energia",
+        "O laboratório produtor",
+        "A vigilância sanitária",
+        "Ninguém: deve-se esperar"
+      ],
+      "correta": 1,
+      "feedback": "Contatar a concessionária de energia e verificar a previsão de retorno. É por isso que o contato dela precisa estar à mão.",
+      "p": "118"
+    },
+    {
+      "id": "e4",
+      "titulo": "Cadeado 4 · +6,8 °C",
+      "texto": "Passaram-se as horas. A energia não voltou e o termômetro de máxima e mínima mostra +6,8 °C, subindo.",
+      "pergunta": "O que fazer agora?",
+      "opcoes": [
+        "Aguardar mais uma hora",
+        "Transferir imediatamente para outro equipamento adequado ou para caixa térmica, monitorando a temperatura",
+        "Desligar o equipamento",
+        "Colocar gelo comum diretamente sobre os frascos"
+      ],
+      "correta": 2,
+      "feedback": "Se a energia não voltar ou a temperatura se aproximar de +7 °C, transferir imediatamente para outro equipamento com temperatura recomendada (câmara científica refrigerada) ou caixa térmica, monitorando sempre.",
+      "p": "119"
+    },
+    {
+      "id": "e5",
+      "titulo": "Cadeado 5 · Montar a caixa",
+      "texto": "As bobinas congeladas estão prontas. É hora de montar a caixa térmica.",
+      "pergunta": "Como montar?",
+      "opcoes": [
+        "Bobinas ambientadas (0 °C) no fundo, nas laterais e sob a tampa, barreira entre bobinas e vacinas e sensor no centro",
+        "Vacinas encostadas nas bobinas congeladas, com o sensor junto delas",
+        "Vacinas soltas na caixa, sem bobinas",
+        "Só bobinas, sem termômetro"
+      ],
+      "correta": 1,
+      "feedback": "Bobinas ambientadas, barreira entre as bobinas e as vacinas e o sensor no centro, entre os imunobiológicos. A temperatura é monitorada o tempo todo.",
+      "p": "81"
+    },
+    {
+      "id": "e6",
+      "titulo": "Cadeado 6 · O monitor de frasco",
+      "texto": "A energia voltou. Num frasco, o quadrado central do monitor (MFV) está com a mesma cor do círculo externo.",
+      "pergunta": "O que isso indica?",
+      "opcoes": [
+        "A vacina ainda pode ser utilizada",
+        "A vacina foi comprometida pelo calor e deve ser descartada; o responsável deve ser informado imediatamente",
+        "Basta aplicar primeiro esse frasco",
+        "O monitor não tem valor"
+      ],
+      "correta": 2,
+      "feedback": "Quadrado igual ou mais escuro que o círculo externo: a vacina foi comprometida pela exposição ao calor e deve ser descartada. Comunique imediatamente o responsável.",
+      "p": "32"
+    },
+    {
+      "id": "e7",
+      "titulo": "Cadeado 7 · Os frascos expostos",
+      "texto": "Último cadeado. Houve exposição fora do intervalo recomendado, e a análise ainda vai acontecer.",
+      "pergunta": "Enquanto isso, o que a equipe faz?",
+      "opcoes": [
+        "Aplica primeiro os frascos expostos",
+        "Segrega e identifica os frascos, mantém sob a temperatura de conservação e notifica pelo formulário oficial, para a análise",
+        "Descarta tudo imediatamente, sem notificar",
+        "Mistura aos demais para não perder a conta"
+      ],
+      "correta": 2,
+      "feedback": "Segregados, identificados de forma clara e mantidos sob a temperatura recomendada até a decisão. A ocorrência é notificada às Coordenações Estaduais pelo formulário oficial.",
+      "p": "30,31"
+    }
+  ],
+  "arquivo": [
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g1",
+      "titulo": "Portaria GM/MS nº 8.284, de 30 de setembro de 2025",
+      "tipo": "Portaria",
+      "orgao": "Ministério da Saúde",
+      "ano": 2025,
+      "sala": "geral",
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt8284_03_10_2025.html",
+      "resumo": "Inclui a formação e a educação permanente no processo de trabalho das equipes de APS e prevê a liberação de até 16 horas mensais, desde que a gestão local avalie e evite desassistência."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g2",
+      "titulo": "Nota Técnica Conjunta nº 425/2025-CGESCO/DESF/SAPS/MS",
+      "tipo": "Nota técnica",
+      "orgao": "SAPS/MS",
+      "ano": 2025,
+      "sala": "geral",
+      "link": "https://www.gov.br/saude/pt-br/composicao/saps/notas-tecnicas-e-informativas/nota-tecnica-conjunta-no-425-2025-cgesco-desf-saps-ms",
+      "resumo": "Cita o limite de 16 horas mensais previsto na Portaria GM/MS nº 8.284."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g3",
+      "titulo": "Portaria GM/MS nº 3.232, de 1º de março de 2024 (Programa SUS Digital)",
+      "tipo": "Portaria",
+      "orgao": "Ministério da Saúde",
+      "ano": 2024,
+      "sala": "geral",
+      "link": "https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2024/U_PT-MS-GM-3232_010324.pdf",
+      "resumo": "O Eixo 1 trata da cultura de saúde digital, da formação e da educação permanente em saúde."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g4",
+      "titulo": "Portaria GM/MS nº 3.632/2020 (Estratégia de Saúde Digital para o Brasil 2020-2028)",
+      "tipo": "Portaria",
+      "orgao": "Ministério da Saúde",
+      "ano": 2020,
+      "sala": "geral",
+      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2020/prt3632_22_12_2020.html",
+      "resumo": "Institui a Estratégia de Saúde Digital para o Brasil 2020-2028 (ESD28). A data da portaria varia entre as fontes (21 ou 22/12/2020): conferir no Diário Oficial."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g5",
+      "titulo": "Portaria GM/MS nº 278, de 27 de fevereiro de 2014 (diretrizes da PNEPS)",
+      "tipo": "Portaria",
+      "orgao": "Ministério da Saúde",
+      "ano": 2014,
+      "sala": "geral",
+      "link": "https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2014/U_PT-MS-GM-278_270214.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g6",
+      "titulo": "Política de formação e educação permanente em saúde no Brasil: bases legais e referências teóricas (Gigante; Campos)",
+      "tipo": "Artigo",
+      "orgao": "Trabalho, Educação e Saúde",
+      "ano": 2016,
+      "sala": "geral",
+      "link": "https://www.redalyc.org/journal/4067/406765101006/406765101006.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g7",
+      "titulo": "Parecer COREN-SP 005/2015 – CT",
+      "tipo": "Parecer",
+      "orgao": "COREN-SP",
+      "ano": 2015,
+      "sala": "geral",
+      "link": "https://ouvidoria.cofen.gov.br/coren-sp/transparencia/19123/download/PDF",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "g8",
+      "titulo": "Parecer Técnico COREN-DF nº 02/2019",
+      "tipo": "Parecer",
+      "orgao": "COREN-DF",
+      "ano": 2019,
+      "sala": "geral",
+      "link": "https://coren-df.gov.br/wp-content/uploads/2019/04/parecer_n2_ubs.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v1",
+      "titulo": "Manual de normas e procedimentos para vacinação, 2ª ed. rev.",
+      "tipo": "Manual",
+      "orgao": "Ministério da Saúde",
+      "ano": 2024,
+      "sala": "vacina",
+      "link": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2024/manual-de-normas-e-procedimentos-para-vacinacao.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v2",
+      "titulo": "Manual de Rede de Frio do Programa Nacional de Imunizações, 6ª ed.",
+      "tipo": "Manual",
+      "orgao": "Ministério da Saúde",
+      "ano": 2025,
+      "sala": "vacina",
+      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/vigilancia-em-saude/infopefi/Manual%20de%20Rede%20de%20Frio%202025.pdf",
+      "resumo": "Fonte da Sala de Vacina deste portal. Os módulos, os cartões e o jogo foram escritos a partir do texto do manual, com as páginas indicadas (numeração impressa)."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v3",
+      "titulo": "Manual de vigilância epidemiológica de eventos adversos pós-vacinação, 4ª ed.",
+      "tipo": "Manual",
+      "orgao": "Ministério da Saúde",
+      "ano": 2020,
+      "sala": "vacina",
+      "link": "https://sbim.org.br/images/files/manual-vigilancia-epidemiologica-eventos-vacinacao-4ed.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v4",
+      "titulo": "Manual dos Centros de Referência para Imunobiológicos Especiais, 6ª ed.",
+      "tipo": "Manual",
+      "orgao": "Ministério da Saúde",
+      "ano": 2023,
+      "sala": "vacina",
+      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/2019/12/manual-crie-6-edicao-f97.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v5",
+      "titulo": "Formulário de registro de desvio de qualidade em imunobiológicos",
+      "tipo": "Formulário",
+      "orgao": "SUVISA/GO",
+      "ano": null,
+      "sala": "vacina",
+      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/2012/05/formulariopni-8ca.pdf",
+      "resumo": "Modelo de Goiás, citado na proposta. O formulário a usar é o do município."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v8",
+      "titulo": "Nota Técnica nº 351/2025-CGGI/DPNI/SVSA/MS e NT-PB/INCQS/Fiocruz (análise e notificação de excursões de temperatura)",
+      "tipo": "Nota técnica",
+      "orgao": "DPNI/SVSA/MS e INCQS",
+      "ano": 2025,
+      "sala": "vacina",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/rede-de-frio",
+      "resumo": "Citada no Manual de Rede de Frio (p. 30) como a diretriz para análise e notificação de excursões. O documento em si não foi lido: localizar na página da Rede de Frio."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v9",
+      "titulo": "Formulários de notificação de desvio de qualidade (Ministério da Saúde)",
+      "tipo": "Formulário",
+      "orgao": "Ministério da Saúde",
+      "ano": null,
+      "sala": "vacina",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/rede-de-frio/formularios-e-sistemas-de-registro",
+      "resumo": "Link indicado no Manual (p. 30) para os formulários oficiais de notificação. As ocorrências locais são notificadas às Coordenações Estaduais de Imunização."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v6",
+      "titulo": "Nota Técnica nº 101/2026-CGGI/DPNI/SVSA/MS",
+      "tipo": "Nota técnica",
+      "orgao": "DPNI/SVSA/MS",
+      "ano": 2026,
+      "sala": "vacina",
+      "link": "https://www.gov.br/saude/pt-br/composicao/svsa/pni/notas-tecnicas/2026/nota-tecnica-no-101-2026-cggi-dpni-svsa-ms",
+      "resumo": "Trata da construção do plano de contingência da rede de frio. Consultada em trecho; ainda não lida por inteiro."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "v7",
+      "titulo": "Nota Técnica nº 34/2024 (SES-ES): notificação de desvio de qualidade por excursão de temperatura",
+      "tipo": "Nota técnica",
+      "orgao": "SES-ES",
+      "ano": 2024,
+      "sala": "vacina",
+      "link": "https://saude.es.gov.br/Media/sesa/Orient.%20Cidadão/INFORMES_TECNICOS_IMUNIZACOES/NOTA_TÉCNICA_34_-_2024_-_REDCAP.docx.pdf",
+      "resumo": "Nota de outro estado, consultada antes de o manual ser lido. O Manual (p. 30) remete à Nota Técnica nº 351/2025 para a análise e a notificação."
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "r1",
+      "titulo": "Nota Técnica nº 77/2025-CGGI/DPNI/SVSA/MS (movimentação e perdas de imunobiológicos no SIES e no SIPNI)",
+      "tipo": "Nota técnica",
+      "orgao": "DPNI/SVSA/MS",
+      "ano": 2025,
+      "sala": "registro",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/notas-tecnicas/nota-tecnica-no-77-2025-cggi-dpni-svsa-ms",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "r2",
+      "titulo": "Ofício-Circular nº 137/2022/SVS/MS (citado na proposta para o e-SUS Notifica)",
+      "tipo": "Ofício",
+      "orgao": "SVS/MS",
+      "ano": 2022,
+      "sala": "registro",
+      "link": "https://www.cosemssc.org.br/wp-content/uploads/2022/08/OFICIO-CIRCULAR-No-137-conasems.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "r3",
+      "titulo": "Websérie explica novos indicadores de cofinanciamento federal da APS",
+      "tipo": "Apresentação",
+      "orgao": "Conasems",
+      "ano": 2025,
+      "sala": "registro",
+      "link": "https://portal.conasems.org.br/noticias/1116_webserie-explica-novos-indicadores-de-cofinanciamento-federal-da-aps",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "r4",
+      "titulo": "Financiamento federal e estadual da APS",
+      "tipo": "Apresentação",
+      "orgao": "COSEMS/SP",
+      "ano": null,
+      "sala": "registro",
+      "link": "https://www.cosemssp.org.br/wp-content/uploads/2025/01/Financiamnto-federal-e-estadual-da-APS.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "r5",
+      "titulo": "Caderno de ações para qualificação dos registros no PEC e-SUS APS: componente de qualidade",
+      "tipo": "Caderno",
+      "orgao": "SES-DF",
+      "ano": 2025,
+      "sala": "registro",
+      "link": "https://info.saude.df.gov.br/wp-content/uploads/2025/10/Caderno_de_acoes_Componente_Qualidade___Versao_1___Publicacao.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p1",
+      "titulo": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+      "tipo": "Diretriz",
+      "orgao": "SBC, SBH e SBN",
+      "ano": 2025,
+      "sala": "procedimentos",
+      "link": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0624_Diretriz_Hipertensao_2025_port.x66747.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p2",
+      "titulo": "PCDT da Hipertensão Arterial Sistêmica (Portaria SECTICS/MS nº 49/2025)",
+      "tipo": "PCDT",
+      "orgao": "Ministério da Saúde",
+      "ano": 2025,
+      "sala": "procedimentos",
+      "link": "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-hipertensao-arterial-sistemica.pdf/@@download/file",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p3",
+      "titulo": "PCDT do Diabete Melito Tipo 2 (Portaria SCTIE/MS nº 13/2026)",
+      "tipo": "PCDT",
+      "orgao": "Ministério da Saúde",
+      "ano": 2026,
+      "sala": "procedimentos",
+      "link": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p4",
+      "titulo": "Caderneta brasileira da pessoa idosa",
+      "tipo": "Caderneta",
+      "orgao": "Ministério da Saúde",
+      "ano": 2026,
+      "sala": "procedimentos",
+      "link": "https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa/@@download/file",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p5",
+      "titulo": "Nota Informativa nº 2/2025-COPID/DGCI/SAPS/MS (IVCF-20)",
+      "tipo": "Nota informativa",
+      "orgao": "SAPS/MS",
+      "ano": 2025,
+      "sala": "procedimentos",
+      "link": "https://www.gov.br/saude/pt-br/composicao/saps/notas-tecnicas-e-informativas/nota-informativa-no-2-2025-copid-dgci-saps-ms",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p6",
+      "titulo": "Nota Informativa nº 1/2026-COPID/DGCI/SAPS/MS",
+      "tipo": "Nota informativa",
+      "orgao": "SAPS/MS",
+      "ano": 2026,
+      "sala": "procedimentos",
+      "link": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/estudos-e-notas-informativas/2026/nota-informativa-no-1-2026-copid-dgci-saps-ms.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p7",
+      "titulo": "Manual de uso: módulo de atendimento à pessoa idosa, com IVCF-20 no PEC e-SUS APS",
+      "tipo": "Manual",
+      "orgao": "Ministério da Saúde",
+      "ano": 2025,
+      "sala": "procedimentos",
+      "link": "https://saude.rs.gov.br/upload/arquivos/202502/05144907-manual-de-uso-ivcf-20-no-pec.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p8",
+      "titulo": "Estratégias para o cuidado da pessoa com doença crônica: obesidade (Cadernos de Atenção Básica nº 38)",
+      "tipo": "Caderno",
+      "orgao": "Ministério da Saúde",
+      "ano": 2014,
+      "sala": "procedimentos",
+      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/2012/12/caderno_38-533.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p9",
+      "titulo": "Registro de dados antropométricos e consumo alimentar no e-SUS APS",
+      "tipo": "Manual",
+      "orgao": "SES-DF",
+      "ano": null,
+      "sala": "procedimentos",
+      "link": "https://www.saude.df.gov.br/documents/37101/55263/Manual__dados_antropometricos_e_consumo_alimentar_no_e_sus.pdf",
+      "resumo": ""
+    },
+    {
+      "status": "a confirmar",
+      "conferencia": "",
+      "id": "p10",
+      "titulo": "Posicionamento da DAPS/SES/SC sobre atualização dos parâmetros de hipertensão arterial 2025",
+      "tipo": "Posicionamento",
+      "orgao": "SES-SC",
+      "ano": 2025,
+      "sala": "procedimentos",
+      "link": "https://saude.sc.gov.br/index.php/pt/atencao-primaria-a-saude/gerencias-da-aps/gapps/posicionamento-sobre-valores-de-pressao-arterial-atualizacoes-2025/download",
+      "resumo": ""
+    }
+  ],
+  "config": {
+    "formPerguntas": "",
+    "formEscuta": "",
+    "planilha": "1HIH9BszZYbft804vVCyirj4SQAMZou_qnXju4sYRGzU"
+  }
+}
