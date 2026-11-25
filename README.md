@@ -1,3 +1,12 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-branco.png">
+    <img src="assets/logo-horizontal.png" alt="MEDIAR: Educação Permanente e Saúde Digital na Atenção Primária à Saúde" width="460">
+  </picture>
+</p>
+
+<p align="center"><img src="assets/faixa.svg" alt="" width="100%" height="8"></p>
+
 # MEDIAR
 
 Portal de educação permanente e saúde digital na Atenção Primária à Saúde. Protótipo funcional, versão 2.
