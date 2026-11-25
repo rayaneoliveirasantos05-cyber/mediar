@@ -1,5 +1,5 @@
 /* MEDIAR: abre sem internet depois da primeira visita. Troque o número da versão a cada atualização do site. */
-const VERSAO = 'mediar-2026-11-v3';
+const VERSAO = 'mediar-2026-11-v4';
 const ARQUIVOS = ['./', 'index.html', 'conteudo.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/lato-400-normal.woff2', 'fonts/lato-700-normal.woff2', 'fonts/lato-900-normal.woff2', 'fonts/lato-400-italic.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS)).then(() => self.skipWaiting())); });
