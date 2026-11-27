@@ -22,7 +22,7 @@
       "titulo": "Teste o plano de contingência da sua sala",
       "texto": "O Manual de Rede de Frio diz que a equipe deve ser treinada regularmente e que o plano de contingência deve ser testado e revisado periodicamente. Que tal jogar o \"Plantão na Sala de Vacina\" em equipe e conferir a checklist da unidade?",
       "fonte": "Manual de Rede de Frio do PNI, 6ª ed. (2025), p. 120",
-      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/vigilancia-em-saude/infopefi/Manual%20de%20Rede%20de%20Frio%202025.pdf"
+      "link": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2025/rede-de-frio-pni.pdf"
     }
   ],
   "faq": [
@@ -689,19 +689,19 @@
       "orgao": "Ministério da Saúde",
       "ano": 2025,
       "sala": "vacina",
-      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/vigilancia-em-saude/infopefi/Manual%20de%20Rede%20de%20Frio%202025.pdf",
+      "link": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2025/rede-de-frio-pni.pdf",
       "resumo": "Fonte da Sala de Vacina deste portal. Os módulos, os cartões e o jogo foram escritos a partir do texto do manual, com as páginas indicadas (numeração impressa)."
     },
     {
       "status": "a confirmar",
       "conferencia": "",
       "id": "v3",
-      "titulo": "Manual de vigilância epidemiológica de eventos adversos pós-vacinação, 4ª ed.",
+      "titulo": "Manual de vigilância epidemiológica de eventos adversos pós-vacinação, 4ª ed. atual.",
       "tipo": "Manual",
       "orgao": "Ministério da Saúde",
-      "ano": 2020,
+      "ano": 2021,
       "sala": "vacina",
-      "link": "https://sbim.org.br/images/files/manual-vigilancia-epidemiologica-eventos-vacinacao-4ed.pdf",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/manuais/manual_eventos-_adversos_pos_vacinacao_4ed_atualizada.pdf",
       "resumo": ""
     },
     {
