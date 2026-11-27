@@ -1,0 +1,50 @@
+name: Links do Arquivo
+
+# Toda segunda-feira confere se os links do Arquivo, dos avisos e do manual ainda abrem.
+# Se algum estiver quebrado, abre (ou atualiza) um aviso na aba Issues do repositório. Quando tudo volta ao normal, fecha o aviso.
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verificar os links
+        id: verificacao
+        run: |
+          set +e
+          node tools/verificar-links.mjs --md links.md --json links.json
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-de-links
+          path: |
+            links.md
+            links.json
+      - name: Abrir ou atualizar o aviso quando houver link quebrado
+        if: steps.verificacao.outputs.codigo != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Links quebrados no Arquivo do portal"
+          numero=$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number')
+          if [ -n "$numero" ]; then gh issue comment "$numero" --body-file links.md; else gh issue create --title "$titulo" --body-file links.md; fi
+      - name: Fechar o aviso quando tudo voltar ao normal
+        if: steps.verificacao.outputs.codigo == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Links quebrados no Arquivo do portal"
+          numero=$(gh issue list --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number')
+          if [ -n "$numero" ]; then gh issue close "$numero" --comment "Todos os links voltaram a abrir na verificação automática."; fi

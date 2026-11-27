@@ -1,0 +1,30 @@
+name: Conferência das citações do manual
+
+# Rodada manual (aba Actions > Conferência das citações > Run workflow).
+# Baixa o Manual de Rede de Frio do endereço oficial, confere cada trecho do portal contra a página citada
+# e guarda o relatório (Markdown e CSV) como arquivo da execução. Não substitui a conferência técnica.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  citacoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar o leitor de PDF
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Conferir as citações
+        run: node tools/verificar-citacoes.mjs --baixar --md citacoes.md --csv citacoes.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-de-citacoes
+          path: |
+            citacoes.md
+            citacoes.csv

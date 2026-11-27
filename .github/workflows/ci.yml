@@ -1,0 +1,36 @@
+name: Verificação do portal
+
+# Roda a cada alteração enviada ao repositório e em pedidos de revisão.
+# Se algo quebrar (conteúdo inválido, versão do cache desatualizada, erro de acessibilidade, jogo ou offline), o resultado fica vermelho.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Instalar as dependências
+        run: npm ci
+      - name: Instalar o navegador de teste
+        run: npx playwright install --with-deps chromium
+      - name: Validar o conteúdo e a versão do cache
+        run: npm run validar
+      - name: Testes unitários
+        run: npm run test:unit
+      - name: Testes no navegador (telas, acessibilidade, jogo, offline, atualização)
+        run: npm run test:e2e

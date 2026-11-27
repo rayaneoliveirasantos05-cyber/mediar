@@ -25,8 +25,31 @@ Portal de educação permanente e saúde digital na Atenção Primária à Saúd
 ## Como o conteúdo é atualizado
 
 - **Avisos, dúvidas frequentes e Arquivo:** vêm de uma planilha Google (abas `avisos`, `faq`, `arquivo` e `config`). Só aparecem as linhas com `SIM` na coluna `publicar`.
-- **Estações, cartões e jogo:** ficam em `conteudo.json`. No portal, rodapé > "Ligar modo edição" > "Abrir editor" > "Baixar conteudo.json", e depois enviar o arquivo para este repositório no lugar do antigo.
+- **Estações, cartões e jogo:** ficam em `conteudo.json`. No portal, rodapé > "Ligar modo edição" > "Abrir editor" > "Baixar conteudo.json", e depois enviar o arquivo para este repositório no lugar do antigo. O GitHub confere o arquivo sozinho (aba Actions).
 - O portal funciona sem internet depois da primeira visita (service worker) e usa a fonte Lato guardada na própria pasta.
+
+## Qualidade e testes
+
+O repositório tem verificações automáticas (aba **Actions** no GitHub). Elas rodam a cada alteração enviada e ficam vermelhas se algo quebrar. Para rodar no computador, é preciso o [Node.js](https://nodejs.org) 20 ou mais novo.
+
+```bash
+npm install                        # uma vez
+npx playwright install chromium    # uma vez (navegador de teste)
+npm test                           # tudo: conteúdo, versão do cache, testes unitários e testes no navegador
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm run validar` | Confere o `conteudo.json` (campos, páginas, links `https://`, opção correta dentro do intervalo, ids únicos) e se a versão do cache em `sw.js` acompanha os arquivos. |
+| `npm run versao` | Atualiza a versão do cache em `sw.js`. **Rode depois de mudar `index.html`, ícones ou fontes.** Mudar só o `conteudo.json` não exige. |
+| `npm run test:unit` | Testes das ferramentas, do filtro de dados pessoais, do manifesto e do service worker. |
+| `npm run test:e2e` | Abre o portal em um navegador de verdade: todas as telas em celular e desktop, tema claro e escuro, acessibilidade (axe-core, WCAG 2.1 AA), jogo e trilha do início ao fim, perguntas, modo edição, planilha Google simulada, uso sem internet e aviso de versão nova. |
+| `npm run links` | Confere se os links do Arquivo, dos avisos e do manual abrem. Toda segunda-feira o GitHub faz isso sozinho e abre um aviso (Issue) se algum quebrar. |
+| `npm run citacoes -- --manual manual.pdf --md relatorio.md --csv itens.csv` | Confere cada trecho do portal contra a página citada do Manual de Rede de Frio (precisa do `pdftotext`, do poppler). |
+
+**Conferência das citações.** A ferramenta confere se os números com unidade (2 a 8 °C, 15 cm, 12 L), as normas (RDC 197/2017), as palavras de frequência (anualmente, diariamente) e as palavras de cada trecho aparecem na página citada, e sugere a página certa quando acha outra. **Não substitui a conferência técnica:** não percebe uma frase com sentido trocado que use as mesmas palavras do assunto, nem um número que apareça em outro ponto da mesma página. O manual não é copiado para o repositório.
+
+**Segurança.** Links vindos da planilha ou do `conteudo.json` só viram link se começarem com `https://`. Todo texto passa por `esc()` antes de entrar na página. Próximo passo possível: tirar o JavaScript do `index.html` para poder usar uma política de segurança de conteúdo (CSP) restritiva.
 
 ## Autoria e direitos
 

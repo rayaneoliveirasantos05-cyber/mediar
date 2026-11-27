@@ -1,0 +1,23 @@
+{
+  "name": "mediar",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MEDIAR: portal de educação permanente e saúde digital na Atenção Primária à Saúde (protótipo). Ferramentas de verificação e testes.",
+  "author": "Rayane Oliveira dos Santos",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "versao": "node tools/atualizar-versao.mjs",
+    "validar": "node tools/validar-conteudo.mjs && node tools/atualizar-versao.mjs --verificar",
+    "links": "node tools/verificar-links.mjs",
+    "citacoes": "node tools/verificar-citacoes.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
+    "test": "npm run validar && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,7 @@
+# dependências e arquivos gerados pelas ferramentas
+node_modules/
+.cache/
+relatorios/
+test-results/
+*.log
+.DS_Store
