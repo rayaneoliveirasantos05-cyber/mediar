@@ -57,7 +57,7 @@ Idealização e autoria: **Enfa. Rayane Oliveira dos Santos**
 
 Vínculos acadêmicos: Dados e Sistemas de Informação para o SUS (ICICT / Fiocruz); Saúde Coletiva com Área de Concentração em Monitoramento e Avaliação em Saúde (ISC / UFBA); Saúde Digital no SUS (UNASUS / UFMA); Tecnologias Educacionais (IFCE).
 
-Contato: rayoliveira@aluno.fiocruz.br · rayane.santos07@aluno.ifce.edu.br
+Contato: rayane.os@discente.ufma.br · rayoliveira@aluno.fiocruz.br · rayane.santos07@aluno.ifce.edu.br
 
 Desenvolvido com apoio de IA (Claude), com conferência da autora.
 
