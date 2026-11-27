@@ -1,0 +1,5 @@
+# Mesmas quebras de linha em qualquer computador (a versão do cache é um hash dos arquivos)
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.jpg binary
