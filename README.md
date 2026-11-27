@@ -53,7 +53,7 @@ npm test                           # tudo: conteúdo, versão do cache, testes u
 
 ## Autoria e direitos
 
-Idealização e autoria: **Enfa. Esp. Rayane Oliveira dos Santos**
+Idealização e autoria: **Enfa. Rayane Oliveira dos Santos**
 
 Vínculos acadêmicos: Dados e Sistemas de Informação para o SUS (ICICT / Fiocruz); Saúde Coletiva com Área de Concentração em Monitoramento e Avaliação em Saúde (ISC / UFBA); Saúde Digital no SUS (UNASUS / UFMA); Tecnologias Educacionais (IFCE).
 
@@ -61,6 +61,6 @@ Contato: rayoliveira@aluno.fiocruz.br · rayane.santos07@aluno.ifce.edu.br
 
 Desenvolvido com apoio de IA (Claude), com conferência da autora.
 
-© 2026 Enfa. Esp. Rayane Oliveira dos Santos. Todos os direitos reservados. O código está visível para consulta, mas a reutilização depende de autorização da autora. O texto do Manual de Rede de Frio do PNI é do Ministério da Saúde. Esta marca não é uma marca oficial do SUS, do Ministério da Saúde ou de prefeitura.
+© 2026 Enfa. Rayane Oliveira dos Santos. Todos os direitos reservados. O código está visível para consulta, mas a reutilização depende de autorização da autora. O texto do Manual de Rede de Frio do PNI é do Ministério da Saúde. Esta marca não é uma marca oficial do SUS, do Ministério da Saúde ou de prefeitura.
 
 A fonte Lato é de Łukasz Dziedzic, licença SIL Open Font License 1.1.
