@@ -3,7 +3,7 @@
    guardados abaixo. Não troque o número à mão: a verificação automática (npm test) acusa se ele estiver
    desatualizado. Quando o site muda, o número muda; quem já usa o portal vê o aviso "Há uma versão nova"
    e escolhe quando atualizar. */
-const VERSAO = 'mediar-a682f79885';
+const VERSAO = 'mediar-6ccad15184';
 const ARQUIVOS = ['./', 'index.html', 'conteudo.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png',
   'fonts/lato-400-normal.woff2', 'fonts/lato-700-normal.woff2', 'fonts/lato-900-normal.woff2', 'fonts/lato-400-italic.woff2'];

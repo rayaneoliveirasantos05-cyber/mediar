@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "MEDIAR: portal de educação permanente e saúde digital na Atenção Primária à Saúde (protótipo). Ferramentas de verificação e testes.",
+  "description": "MEDIAR: portal de educação permanente em imunização na Atenção Primária à Saúde (protótipo). Ferramentas de verificação e testes.",
   "author": "Rayane Oliveira dos Santos",
   "license": "UNLICENSED",
   "engines": { "node": ">=20" },

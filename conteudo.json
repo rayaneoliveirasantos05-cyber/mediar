@@ -2,19 +2,19 @@
   "avisos": [
     {
       "id": "a1",
-      "tag": "Norma",
-      "titulo": "Formação e educação permanente fazem parte do trabalho na APS",
-      "texto": "A Portaria GM/MS nº 8.284/2025 inclui a formação e a educação permanente no processo de trabalho das equipes de APS e prevê a liberação de profissionais por até 16 horas mensais da carga horária, desde que a gestão local avalie e evite desassistência à população.",
-      "fonte": "Portaria GM/MS nº 8.284/2025",
-      "link": "https://bvsms.saude.gov.br/bvs/saudelegis/gm/2025/prt8284_03_10_2025.html"
+      "tag": "Calendário",
+      "titulo": "Calendário Nacional de Vacinação 2026: 21 vacinas",
+      "texto": "A Instrução Normativa de 2026 atualiza as 21 vacinas do Calendário Nacional de Vacinação ofertadas nas salas de vacinas do SUS, organizadas pela agenda oportuna, da gestação ao envelhecimento. A página oficial registra atualizações: confira a versão vigente.",
+      "fonte": "Instrução Normativa do Calendário Nacional de Vacinação – 2026 (SVSA/DPNI/MS)",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf/view"
     },
     {
       "id": "a2",
-      "tag": "Norma",
-      "titulo": "SUS Digital: formação e educação permanente em saúde digital",
-      "texto": "O Programa SUS Digital (Portaria GM/MS nº 3.232/2024) organiza as ações em três eixos. O Eixo 1 trata da cultura de saúde digital, da formação e da educação permanente em saúde.",
-      "fonte": "Portaria GM/MS nº 3.232/2024",
-      "link": "https://saude.campinas.sp.gov.br/saude/lista_legislacoes/legis_2024/U_PT-MS-GM-3232_010324.pdf"
+      "tag": "ESAVI",
+      "titulo": "Notifique o ESAVI direto no site do Ministério da Saúde",
+      "texto": "Segundo a ficha oficial de notificação, onde há conexão com a internet os profissionais de saúde notificam diretamente em notifica.saude.gov.br. A ficha em papel serve para localidades sem acesso à internet ou áreas remotas.",
+      "fonte": "Ficha de notificação de ESAVI (SVSA/DPNI/CGFAM/MS)",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/esavi/notificacao-de-esavi/ficha-de-notificacao-esavi"
     },
     {
       "id": "a3",
@@ -676,7 +676,7 @@
       "tipo": "Manual",
       "orgao": "Ministério da Saúde",
       "ano": 2024,
-      "sala": "vacina",
+      "sala": "boas-praticas",
       "link": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/guias-e-manuais/2024/manual-de-normas-e-procedimentos-para-vacinacao.pdf",
       "resumo": ""
     },
@@ -700,7 +700,7 @@
       "tipo": "Manual",
       "orgao": "Ministério da Saúde",
       "ano": 2021,
-      "sala": "vacina",
+      "sala": "esavi",
       "link": "https://www.gov.br/saude/pt-br/vacinacao/manuais/manual_eventos-_adversos_pos_vacinacao_4ed_atualizada.pdf",
       "resumo": ""
     },
@@ -712,7 +712,7 @@
       "tipo": "Manual",
       "orgao": "Ministério da Saúde",
       "ano": 2023,
-      "sala": "vacina",
+      "sala": "boas-praticas",
       "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/2019/12/manual-crie-6-edicao-f97.pdf",
       "resumo": ""
     },
@@ -803,30 +803,6 @@
     {
       "status": "a confirmar",
       "conferencia": "",
-      "id": "r3",
-      "titulo": "Websérie explica novos indicadores de cofinanciamento federal da APS",
-      "tipo": "Apresentação",
-      "orgao": "Conasems",
-      "ano": 2025,
-      "sala": "registro",
-      "link": "https://portal.conasems.org.br/noticias/1116_webserie-explica-novos-indicadores-de-cofinanciamento-federal-da-aps",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "r4",
-      "titulo": "Financiamento federal e estadual da APS",
-      "tipo": "Apresentação",
-      "orgao": "COSEMS/SP",
-      "ano": null,
-      "sala": "registro",
-      "link": "https://www.cosemssp.org.br/wp-content/uploads/2025/01/Financiamnto-federal-e-estadual-da-APS.pdf",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
       "id": "r5",
       "titulo": "Caderno de ações para qualificação dos registros no PEC e-SUS APS: componente de qualidade",
       "tipo": "Caderno",
@@ -839,122 +815,26 @@
     {
       "status": "a confirmar",
       "conferencia": "",
-      "id": "p1",
-      "titulo": "Diretriz Brasileira de Hipertensão Arterial – 2025",
-      "tipo": "Diretriz",
-      "orgao": "SBC, SBH e SBN",
-      "ano": 2025,
-      "sala": "procedimentos",
-      "link": "https://abccardiol.org/wp-content/uploads/2025/09/2025-0624_Diretriz_Hipertensao_2025_port.x66747.pdf",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p2",
-      "titulo": "PCDT da Hipertensão Arterial Sistêmica (Portaria SECTICS/MS nº 49/2025)",
-      "tipo": "PCDT",
-      "orgao": "Ministério da Saúde",
-      "ano": 2025,
-      "sala": "procedimentos",
-      "link": "https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-hipertensao-arterial-sistemica.pdf/@@download/file",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p3",
-      "titulo": "PCDT do Diabete Melito Tipo 2 (Portaria SCTIE/MS nº 13/2026)",
-      "tipo": "PCDT",
-      "orgao": "Ministério da Saúde",
+      "id": "v10",
+      "titulo": "Instrução Normativa do Calendário Nacional de Vacinação – 2026",
+      "tipo": "Instrução normativa",
+      "orgao": "SVSA/DPNI/MS",
       "ano": 2026,
-      "sala": "procedimentos",
-      "link": "https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2",
-      "resumo": ""
+      "sala": "boas-praticas",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf/view",
+      "resumo": "Define o Calendário Nacional de Vacinação do SUS: 21 vacinas, com indicação, idade ou grupo e esquema de cada uma. A página oficial registra atualizações: conferir a versão vigente."
     },
     {
       "status": "a confirmar",
       "conferencia": "",
-      "id": "p4",
-      "titulo": "Caderneta brasileira da pessoa idosa",
-      "tipo": "Caderneta",
-      "orgao": "Ministério da Saúde",
-      "ano": 2026,
-      "sala": "procedimentos",
-      "link": "https://www.gov.br/saude/pt-br/composicao/saps/publicacoes/cadernetas-e-cartoes/caderneta-brasileira-da-pessoa-idosa/@@download/file",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p5",
-      "titulo": "Nota Informativa nº 2/2025-COPID/DGCI/SAPS/MS (IVCF-20)",
-      "tipo": "Nota informativa",
-      "orgao": "SAPS/MS",
-      "ano": 2025,
-      "sala": "procedimentos",
-      "link": "https://www.gov.br/saude/pt-br/composicao/saps/notas-tecnicas-e-informativas/nota-informativa-no-2-2025-copid-dgci-saps-ms",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p6",
-      "titulo": "Nota Informativa nº 1/2026-COPID/DGCI/SAPS/MS",
-      "tipo": "Nota informativa",
-      "orgao": "SAPS/MS",
-      "ano": 2026,
-      "sala": "procedimentos",
-      "link": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/estudos-e-notas-informativas/2026/nota-informativa-no-1-2026-copid-dgci-saps-ms.pdf",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p7",
-      "titulo": "Manual de uso: módulo de atendimento à pessoa idosa, com IVCF-20 no PEC e-SUS APS",
-      "tipo": "Manual",
-      "orgao": "Ministério da Saúde",
-      "ano": 2025,
-      "sala": "procedimentos",
-      "link": "https://saude.rs.gov.br/upload/arquivos/202502/05144907-manual-de-uso-ivcf-20-no-pec.pdf",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p8",
-      "titulo": "Estratégias para o cuidado da pessoa com doença crônica: obesidade (Cadernos de Atenção Básica nº 38)",
-      "tipo": "Caderno",
-      "orgao": "Ministério da Saúde",
-      "ano": 2014,
-      "sala": "procedimentos",
-      "link": "https://goias.gov.br/saude/wp-content/uploads/sites/34/2012/12/caderno_38-533.pdf",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p9",
-      "titulo": "Registro de dados antropométricos e consumo alimentar no e-SUS APS",
-      "tipo": "Manual",
-      "orgao": "SES-DF",
+      "id": "v11",
+      "titulo": "Ficha de notificação de ESAVI (Eventos Supostamente Atribuíveis à Vacinação ou Imunização)",
+      "tipo": "Formulário",
+      "orgao": "SVSA/DPNI/MS",
       "ano": null,
-      "sala": "procedimentos",
-      "link": "https://www.saude.df.gov.br/documents/37101/55263/Manual__dados_antropometricos_e_consumo_alimentar_no_e_sus.pdf",
-      "resumo": ""
-    },
-    {
-      "status": "a confirmar",
-      "conferencia": "",
-      "id": "p10",
-      "titulo": "Posicionamento da DAPS/SES/SC sobre atualização dos parâmetros de hipertensão arterial 2025",
-      "tipo": "Posicionamento",
-      "orgao": "SES-SC",
-      "ano": 2025,
-      "sala": "procedimentos",
-      "link": "https://saude.sc.gov.br/index.php/pt/atencao-primaria-a-saude/gerencias-da-aps/gapps/posicionamento-sobre-valores-de-pressao-arterial-atualizacoes-2025/download",
-      "resumo": ""
+      "sala": "esavi",
+      "link": "https://www.gov.br/saude/pt-br/vacinacao/esavi/notificacao-de-esavi/ficha-de-notificacao-esavi",
+      "resumo": "Ficha em papel para quem atua em localidade sem internet ou em área remota. Onde há conexão, a notificação é feita direto em notifica.saude.gov.br."
     }
   ],
   "config": {

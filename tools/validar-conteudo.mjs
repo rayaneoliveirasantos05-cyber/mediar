@@ -9,7 +9,7 @@ import { paginasDe } from './lib/texto.mjs';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CORES = ['teal', 'blue', 'purple', 'orange', 'magenta', 'green'];
-const SALAS = ['geral', 'vacina', 'registro', 'procedimentos'];
+const SALAS = ['geral', 'vacina', 'registro', 'esavi', 'boas-praticas'];
 const STATUS = ['a confirmar', 'vigente', 'substituído'];
 const okUrl = u => /^https:\/\/[^\s]+$/i.test(String(u ?? '').trim());
 const texto = v => typeof v === 'string' && v.trim().length > 0;

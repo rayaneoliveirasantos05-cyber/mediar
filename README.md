@@ -9,7 +9,7 @@
 
 # MEDIAR
 
-Portal de educação permanente e saúde digital na Atenção Primária à Saúde. Protótipo funcional, versão 2.
+Portal de educação permanente em imunização na Atenção Primária à Saúde. Protótipo funcional, versão 2.
 
 **Título formal:** Metodologias Educacionais Digitais Integradas à Aprendizagem Ativa e Reflexiva para a Educação Permanente e a Saúde Digital na Atenção Primária à Saúde.
 
@@ -18,7 +18,8 @@ Portal de educação permanente e saúde digital na Atenção Primária à Saúd
 ## Situação
 
 - Protótipo para demonstração e piloto. A Sala de Vacina foi escrita a partir do Manual de Rede de Frio do PNI (Ministério da Saúde, 2025), com a página de cada informação, e **ainda aguarda a conferência técnica** da CAF ou da imunização.
-- As salas Registro e Procedimentos estão em elaboração.
+- O portal tem seis portas: Arquivo, Registro e sistemas, ESAVI e urgência, Sala de Vacina, Dúvidas e Boas práticas. Só a Sala de Vacina tem trilha e jogo. Registro e sistemas, ESAVI e urgência e Boas práticas estão em obras: ainda sem fichas nem lições.
+- Os 12 documentos de outros temas (hipertensão, diabetes, pessoa idosa, financiamento da APS e afins) saíram do Arquivo e estão guardados em `conteudo-arquivado.json`.
 - Material educativo baseado em fontes oficiais. Não substitui protocolo municipal nem supervisão do enfermeiro.
 - Enquanto o conteúdo não for validado, as páginas pedem aos buscadores que não as indexem (`noindex` e `robots.txt`).
 

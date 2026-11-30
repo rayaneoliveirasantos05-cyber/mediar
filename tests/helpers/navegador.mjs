@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { RAIZ } from './servidor.mjs';
 
-export const ROTAS = ['inicio', 'consulta', 'vacina', 'vacina-aprender', 'vacina-jogar', 'vacina-perguntar', 'vacina-mod-m1', 'vacina-mod-m2', 'vacina-mod-m3', 'vacina-mod-m4', 'vacina-mod-m5', 'vacina-mod-m6', 'vacina-mod-m7', 'arquivo', 'duvidas', 'perguntar', 'escuta', 'painel', 'conquistas', 'sobre', 'editar', 'registro', 'procedimentos', 'novas'];
+export const ROTAS = ['inicio', 'consulta', 'vacina', 'vacina-aprender', 'vacina-jogar', 'vacina-perguntar', 'vacina-mod-m1', 'vacina-mod-m2', 'vacina-mod-m3', 'vacina-mod-m4', 'vacina-mod-m5', 'vacina-mod-m6', 'vacina-mod-m7', 'arquivo', 'duvidas', 'perguntar', 'escuta', 'painel', 'conquistas', 'sobre', 'editar', 'registro', 'esavi', 'boas-praticas'];
 
 export const conteudoReal = () => JSON.parse(readFileSync(resolve(RAIZ, 'conteudo.json'), 'utf8'));
 

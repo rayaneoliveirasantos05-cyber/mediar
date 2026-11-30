@@ -22,7 +22,7 @@ describe('verificador de links', () => {
   test('coleta os links do Arquivo, dos avisos e do manual, sem repetir', () => {
     const c = JSON.parse(readFileSync(resolve(RAIZ, 'conteudo.json'), 'utf8')); const links = coletarLinks(c, html);
     assert.equal(new Set(links.map(l => l.url)).size, links.length);
-    assert.ok(links.length >= 30); assert.ok(links.every(l => /^https:\/\//.test(l.url) && l.usos.length));
+    assert.ok(links.length >= 20);   // 22 em 30/11/2026, depois que 12 documentos de outros temas saíram do Arquivo assert.ok(links.every(l => /^https:\/\//.test(l.url) && l.usos.length));
     assert.ok(links.some(l => /Manual de Rede de Frio/.test(l.usos.join())));
   });
   test('quando o servidor erra no HEAD, tenta o GET antes de dar o link como quebrado', async () => {
